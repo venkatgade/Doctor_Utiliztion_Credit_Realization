@@ -1,0 +1,194 @@
+{
+  "nodes": [
+    {
+      "no": 1,
+      "key": "billed",
+      "name": "Credit billed",
+      "count": 12104,
+      "value": "₹1.07Cr",
+      "v": 1.07,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 100.0,
+      "sourceBasis": "Current-period Claim rows (submitted_at within run period). Count = claim count; value = SUM(submitted_amount).",
+      "audit": {
+        "basisType": "direct",
+        "sourceEntities": [
+          "Claim"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Current-period Claim rows (submitted_at within run period). Count = claim count; value = SUM(submitted_amount)."
+      }
+    },
+    {
+      "no": 2,
+      "key": "created",
+      "name": "Claim created",
+      "count": 12104,
+      "value": "₹1.07Cr",
+      "v": 1.07,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 100.0,
+      "sourceBasis": "Same current-period Claim rows as 'Credit billed'. The source model has no separate claim-created timestamp, so claim creation is represented by the stored Claim record itself.",
+      "audit": {
+        "basisType": "inferred",
+        "sourceEntities": [
+          "Claim"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Same current-period Claim rows as 'Credit billed'. The source model has no separate claim-created timestamp, so claim creation is represented by the stored Claim record itself."
+      }
+    },
+    {
+      "no": 3,
+      "key": "validated",
+      "name": "Validated",
+      "count": 12104,
+      "value": "₹1.07Cr",
+      "v": 1.07,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 100.0,
+      "sourceBasis": "Current-period Claim rows with payer present (payer IS NOT NULL). This is the implemented validation proxy because no separate validation event is stored in the source data.",
+      "audit": {
+        "basisType": "inferred",
+        "sourceEntities": [
+          "Claim"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Current-period Claim rows with payer present (payer IS NOT NULL). This is the implemented validation proxy because no separate validation event is stored in the source data."
+      }
+    },
+    {
+      "no": 4,
+      "key": "submitted",
+      "name": "Submitted",
+      "count": 306,
+      "value": "₹10.00L",
+      "v": 0.1,
+      "status": "critical",
+      "statusText": "Backlog · critical",
+      "conv": 2.5,
+      "sourceBasis": "Current-period Claim rows that have ClaimStatusEvent.status_code = 'submitted'. Count/value are taken from the matching Claim rows, not from event count.",
+      "audit": {
+        "basisType": "direct",
+        "sourceEntities": [
+          "Claim",
+          "ClaimStatusEvent"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Current-period Claim rows that have ClaimStatusEvent.status_code = 'submitted'. Count/value are taken from the matching Claim rows, not from event count."
+      }
+    },
+    {
+      "no": 5,
+      "key": "acknowledged",
+      "name": "Payer acknowledged",
+      "count": 306,
+      "value": "₹10.00L",
+      "v": 0.1,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 100.0,
+      "sourceBasis": "Submitted claims that later show a payer-side downstream event in ClaimStatusEvent.status_code ∈ {'payment_posted','partially_paid','paid','denied'}. This acts as the payer-acknowledgement proxy because there is no dedicated 'acknowledged' event code in the source data.",
+      "audit": {
+        "basisType": "inferred",
+        "sourceEntities": [
+          "Claim",
+          "ClaimStatusEvent"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Submitted claims that later show a payer-side downstream event in ClaimStatusEvent.status_code ∈ {'payment_posted','partially_paid','paid','denied'}. This acts as the payer-acknowledgement proxy because there is no dedicated 'acknowledged' event code in the source data."
+      }
+    },
+    {
+      "no": 6,
+      "key": "adjudicated",
+      "name": "Adjudicated",
+      "count": 306,
+      "value": "₹10.00L",
+      "v": 0.1,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 100.0,
+      "sourceBasis": "Acknowledged claims whose current Claim.status is one of {'partially_paid','paid','denied'}. This uses real claim status, restricted to the acknowledged subset.",
+      "audit": {
+        "basisType": "hybrid",
+        "sourceEntities": [
+          "Claim",
+          "ClaimStatusEvent"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Acknowledged claims whose current Claim.status is one of {'partially_paid','paid','denied'}. This uses real claim status, restricted to the acknowledged subset."
+      }
+    },
+    {
+      "no": 7,
+      "key": "paid",
+      "name": "Paid / partially paid",
+      "count": 306,
+      "value": "₹10.00L",
+      "v": 0.1,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 100.0,
+      "sourceBasis": "Claims in status {'partially_paid','paid'} with paid_amount > 0. Count/value come from the Claim rows meeting those payment conditions.",
+      "audit": {
+        "basisType": "hybrid",
+        "sourceEntities": [
+          "Claim"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Claims in status {'partially_paid','paid'} with paid_amount > 0. Count/value come from the Claim rows meeting those payment conditions."
+      }
+    },
+    {
+      "no": 8,
+      "key": "reconciled",
+      "name": "Reconciled",
+      "count": 305,
+      "value": "₹10.00L",
+      "v": 0.1,
+      "status": "ok",
+      "statusText": "Within configured workflow",
+      "conv": 99.7,
+      "sourceBasis": "Current-period Claim rows that have at least one RemittanceAllocation. Reconciliation is evidenced by cash-allocation linkage, not by a synthetic stage flag.",
+      "audit": {
+        "basisType": "direct",
+        "sourceEntities": [
+          "Claim",
+          "RemittanceAllocation"
+        ],
+        "countField": "Claim.id",
+        "valueField": "Claim.submitted_amount",
+        "sourceBasis": "Current-period Claim rows that have at least one RemittanceAllocation. Reconciliation is evidenced by cash-allocation linkage, not by a synthetic stage flag."
+      }
+    }
+  ],
+  "biggestLeak": "Submitted shows the steepest drop at 2.5% conversion.",
+  "meta": {
+    "heading": "Claim-process funnel",
+    "snapshot": {
+      "runId": "run_payout_sync_20260725_110653",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-07-31",
+      "asOfDate": "2026-07-25",
+      "dataAsOfDate": "2026-07-25"
+    },
+    "period": "monthly",
+    "audit": {
+      "enabled": true,
+      "nodeField": "sourceBasis",
+      "detailField": "audit",
+      "note": "Each node carries an exact source-basis note explaining which stored entities, fields, and filters produced its count and value."
+    }
+  }
+}

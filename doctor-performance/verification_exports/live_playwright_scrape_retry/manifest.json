@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-07-25T22:19:19+08:00",
+  "appUrl": "http://192.168.1.111/icthealth/#/",
+  "apiBaseUrl": "http://192.168.1.111:8444/api/v1",
+  "headless": true,
+  "timeoutMs": 30000,
+  "login": {
+    "username_selector": "input:not([type=\"password\"])",
+    "password_selector": "input[type=\"password\"]",
+    "submit_selector": "button[type=\"submit\"]"
+  },
+  "tokenCaptured": true,
+  "tokenSource": "auth_response",
+  "browserApiResponsesCaptured": 11,
+  "apiResponseFiles": 35,
+  "combinedCsvRows": 3042,
+  "uiRows": 358,
+  "clickedTabs": [
+    "90",
+    "90 -> Add KPIs"
+  ],
+  "visitedUiStates": [
+    {
+      "page_name": "dashboard_after_login",
+      "page_url": "http://192.168.1.111/icthealth/#/",
+      "row_count": "66",
+      "captured_at": "2026-07-25T22:15:40+08:00",
+      "state_excerpt": "{\"href\": \"http://192.168.1.111/icthealth/#/\", \"headings\": [\"Enterprise health today\", \"Business objective performance\", \"Operational group performance\"], \"visibleNumbers\": [\"EDNS 360\", \"M1\", \"M2\", \"773,465 transactions · 9 groups · 126 processes · 1 facilities · 1015 timestamp milestones\", \"95.0%\", \"22:15:40\", \"90\", \"8,765\", \"25 Jul 26\", \"09\", \"02\", \"33\", \"285\", \"75\", \"81.0%\", \"current Group 1 exe"
+    },
+    {
+      "page_name": "view_seed_90",
+      "page_url": "http://192.168.1.111/icthealth/#/",
+      "row_count": "92",
+      "captured_at": "2026-07-25T22:15:41+08:00",
+      "state_excerpt": "{\"href\": \"http://192.168.1.111/icthealth/#/\", \"headings\": [\"Enterprise health today\", \"Business objective performance\", \"Operational group performance\"], \"visibleNumbers\": [\"EDNS 360\", \"M1\", \"M2\", \"773,465 transactions · 9 groups · 126 processes · 1 facilities · 1015 timestamp milestones\", \"95.0%\", \"22:15:40\", \"90\", \"90 active · 90 high severity\", \"90\", \"Module 1\", \"Module 1\", \"Module 1\", \"Module "
+    }
+  ],
+  "outputs": {
+    "combinedCsv": "combined_live_numbers.csv",
+    "rawApiDir": "raw_api",
+    "uiSnapshotsDir": "ui_snapshots"
+  }
+}

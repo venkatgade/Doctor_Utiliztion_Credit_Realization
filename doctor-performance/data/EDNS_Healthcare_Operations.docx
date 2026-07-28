@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDNS Healthcare Operations 360 — Decision Intelligence Console</title>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --ink:#0A1020;            /* sidebar / deepest */
+  --ink-2:#111A2E;
+  --ink-3:#1A2740;
+  --canvas:#EEF2F8;         /* app canvas */
+  --surface:#FFFFFF;
+  --surface-2:#F7F9FC;
+  --line:#E2E8F2;
+  --line-2:#D2DCEA;
+  --text:#141C2E;
+
+  --text-2:#48566C;
+  --text-3:#7E8CA3;
+  --text-inv:#EAF0FA;
+  --text-inv-2:#9DB0CE;
+
+  --blue:#2F74D0;           /* primary signal */
+  --blue-soft:#E7F0FC;
+  --teal:#0E9F8E;           /* healthy / on-track */
+  --teal-soft:#E1F5F1;
+  --amber:#DE8A2C;          /* at-risk */
+  --amber-soft:#FBEFDD;
+  --coral:#DE4C42;          /* breached / critical */
+  --coral-soft:#FBE7E5;
+  --violet:#6B5CF0;         /* AI / intelligence */
+  --violet-2:#8A7DF5;
+  --violet-soft:#ECE9FE;
+  --violet-ink:#241E5C;
+
+  --r-s:8px; --r-m:12px; --r-l:18px; --r-xl:26px;
+  --sh-s:0 1px 2px rgba(16,28,54,.06),0 1px 3px rgba(16,28,54,.05);
+  --sh-m:0 4px 14px rgba(16,28,54,.08);
+  --sh-l:0 18px 48px rgba(16,28,54,.16);
+  --sh-xl:0 30px 80px rgba(10,16,32,.30);
+  --mono:"SF Mono",ui-monospace,"Roboto Mono",Menlo,monospace;
+  --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--canvas);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+.tab-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ============ APP SHELL ============ */
+.app{display:grid;grid-template-columns:262px 1fr;height:100vh;width:100vw}
+
+/* ---- SIDEBAR ---- */
+.sidebar{background:linear-gradient(178deg,#0D1730,#0A1020);color:var(--text-inv);display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid #1a2338}
+.sidebar::-webkit-scrollbar{width:0}
+.brand{padding:20px 18px 14px;display:flex;gap:12px;align-items:center}
+.brand .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#48A0E8 90%);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;box-shadow:0 6px 18px rgba(47,116,208,.5);letter-spacing:.5px;flex-shrink:0}
+.brand .bt{font-weight:700;font-size:15.5px;letter-spacing:-.2px;color:#fff}
+.brand .bs{font-size:11px;color:var(--text-inv-2);margin-top:1px}
+.nav{padding:6px 12px;flex:1}
+.nav-group{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#59688a;padding:16px 10px 7px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;cursor:pointer;color:var(--text-inv-2);font-size:13.3px;font-weight:500;transition:all .16s;margin-bottom:1px;position:relative}
+.nav-item .ic{width:19px;height:19px;flex-shrink:0;opacity:.85}
+.nav-item:hover{background:#141f38;color:#dce6f7}
+.nav-item.active{background:linear-gradient(96deg,#1b2c4d,#16233e);color:#fff;box-shadow:inset 0 0 0 1px #2a3c5e}
+.nav-item.active::before{content:"";position:absolute;left:-12px;top:50%;transform:translateY(-50%);width:3px;height:22px;background:var(--blue);border-radius:0 3px 3px 0}
+.nav-item .badge{margin-left:auto;font-size:10.5px;font-weight:700;background:#22314f;color:#9fb4d8;padding:1px 7px;border-radius:20px;min-width:20px;text-align:center}
+.nav-item .badge.hot{background:var(--coral);color:#fff}
+.nav-item .badge.warn{background:var(--amber);color:#fff}
+.dataset-card{margin:10px 14px 16px;padding:13px 14px;background:#0f1a30;border:1px solid #1e2b45;border-radius:14px}
+.dataset-card .dh{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#cfe0f7}
+.dataset-card .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.22);animation:pulse 2.4s infinite}
+.dataset-card .dd{font-size:11px;color:#7f8fae;line-height:1.55;margin-top:8px}
+.dataset-card .bar{height:5px;border-radius:5px;background:#1c2942;margin-top:10px;overflow:hidden}
+.dataset-card .bar i{display:block;height:100%;width:92.5%;background:linear-gradient(90deg,var(--teal),#37c9b6);border-radius:5px}
+.dataset-card .dq{font-size:11px;color:#8fa0be;margin-top:7px}
+.dataset-card .dq b{color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(14,159,142,.22)}50%{box-shadow:0 0 0 5px rgba(14,159,142,.05)}}
+
+/* ---- MAIN ---- */
+.main{display:flex;flex-direction:column;overflow:hidden;background:var(--canvas)}
+.topbar{height:62px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:18px;flex-shrink:0;z-index:40}
+.tb-title{font-weight:700;font-size:15px;letter-spacing:-.2px}
+.tb-sub{font-size:11.5px;color:var(--text-3);margin-top:0}
+.tb-status{display:flex;align-items:center;gap:7px;background:var(--teal-soft);color:#0a7a6c;font-size:12px;font-weight:600;padding:5px 12px;border-radius:30px;border:1px solid #bfe9e1}
+.tb-status .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2.4s infinite}
+.tb-clock{font-family:var(--mono);font-size:12px;color:var(--text-2);font-weight:500;background:var(--surface-2);padding:5px 11px;border-radius:8px;border:1px solid var(--line)}
+.tb-spacer{flex:1}
+.search{position:relative;width:330px}
+.search input{width:100%;height:38px;border:1px solid var(--line-2);border-radius:10px;padding:0 14px 0 38px;font-size:13px;font-family:var(--sans);background:var(--surface);color:var(--text);transition:.16s}
+.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.search .si{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.4}
+.btn{height:38px;padding:0 15px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;display:flex;align-items:center;gap:7px;transition:.16s;font-family:var(--sans)}
+.btn:hover{border-color:var(--line-2);background:var(--surface-2);color:var(--text)}
+.btn.ai{background:linear-gradient(120deg,var(--violet),var(--violet-2));color:#fff;border:none;box-shadow:0 6px 16px rgba(107,92,240,.36)}
+.btn.ai:hover{filter:brightness(1.06)}
+.btn.primary{background:var(--blue);color:#fff;border:none}
+.btn.primary:hover{background:#2668bf}
+.avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#334463,#4a5f85);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;cursor:pointer}
+
+/* ---- SCROLL AREA ---- */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
+.scroll::-webkit-scrollbar{width:10px}
+.scroll::-webkit-scrollbar-thumb{background:#c8d3e4;border-radius:10px;border:3px solid var(--canvas)}
+.scroll::-webkit-scrollbar-track{background:transparent}
+.page{padding:24px 28px 60px;max-width:1440px;margin:0 auto;display:none}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- INFO "i" AFFORDANCE ---- */
+.info{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-3);font-size:10px;font-weight:700;cursor:help;font-style:normal;position:relative;vertical-align:middle;transition:.14s;flex-shrink:0}
+.info:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.info .tip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--ink-2);color:#e6eefc;font-size:11.5px;font-weight:400;line-height:1.5;padding:10px 12px;border-radius:10px;width:250px;opacity:0;pointer-events:none;transition:.18s;z-index:100;box-shadow:var(--sh-l);text-align:left}
+.info .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink-2)}
+.info .tip b{color:#fff;font-weight:600}
+.info:hover .tip{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.info.rgt .tip{left:auto;right:-6px;transform:translateY(4px)}
+.info.rgt .tip::after{left:auto;right:10px}
+.info.rgt:hover .tip{transform:translateY(0)}
+
+/* ---- SECTION HEADERS ---- */
+.sec{margin:30px 0 14px;display:flex;align-items:flex-end;gap:9px}
+.sec:first-child{margin-top:4px}
+.sec h2{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.sec .sub{font-size:12.5px;color:var(--text-3);margin-left:2px;padding-bottom:1px}
+.sec .right{margin-left:auto;display:flex;gap:8px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+
+/* ---- HERO ---- */
+.hero{background:linear-gradient(120deg,#0E1B34 0%,#12223F 48%,#183054 100%);border-radius:var(--r-xl);padding:32px 34px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh-m)}
+.hero::before{content:"";position:absolute;right:-80px;top:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(47,116,208,.34),transparent 68%);pointer-events:none}
+.hero::after{content:"";position:absolute;right:16%;bottom:-40%;width:360px;height:360px;background:radial-gradient(circle,rgba(107,92,240,.22),transparent 66%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;position:relative;z-index:2}
+.hero .eyebrow{color:#6ea8ec}
+.hero h1{font-size:30px;line-height:1.16;font-weight:700;letter-spacing:-.7px;margin:12px 0 14px;max-width:560px}
+.hero p{color:#b6c8e4;font-size:13.5px;line-height:1.62;max-width:520px}
+.hero-cta{display:flex;gap:11px;margin-top:22px}
+.hero-cta .btn{height:42px;padding:0 20px}
+.hero-cta .btn.ghost{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff}
+.hero-cta .btn.ghost:hover{background:rgba(255,255,255,.16)}
+.hero-panel{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-l);padding:18px 20px;backdrop-filter:blur(6px)}
+.hero-panel .hp-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:12.5px;color:#aabfdf}
+.hero-panel .hp-row:last-child{border-bottom:none}
+.hero-panel .hp-row b{font-family:var(--mono);font-size:15px;font-weight:600;color:#fff;letter-spacing:-.3px}
+.hero-panel .hp-row b.coral{color:#ff8a80}
+.hero-panel .hp-row b.teal{color:#4fd6c4}
+
+/* ---- KPI CARDS ---- */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:17px 18px;position:relative;overflow:hidden;transition:.18s;cursor:default}
+.kpi:hover{box-shadow:var(--sh-m);transform:translateY(-2px);border-color:var(--line-2)}
+.kpi .tag{position:absolute;top:15px;right:15px;font-size:9.5px;font-weight:700;letter-spacing:.6px;padding:3px 8px;border-radius:6px;background:var(--blue-soft);color:var(--blue)}
+.kpi .kl{font-size:12px;color:var(--text-3);font-weight:500;display:flex;align-items:center;gap:6px;max-width:78%}
+.kpi .kv{font-size:30px;font-weight:700;letter-spacing:-1px;margin:9px 0 5px;font-variant-numeric:tabular-nums}
+.kpi .kf{font-size:11.5px;font-weight:600}
+.kpi .kf.up{color:var(--teal)}.kpi .kf.dn{color:var(--coral)}.kpi .kf.warn{color:var(--amber)}
+.kpi .spark{position:absolute;bottom:0;left:0;right:0;height:34px;opacity:.5}
+.kpi.accent-coral .tag{background:var(--coral-soft);color:var(--coral)}
+.kpi.accent-teal .tag{background:var(--teal-soft);color:var(--teal)}
+.kpi.accent-amber .tag{background:var(--amber-soft);color:#b56d13}
+.kpi.accent-violet .tag{background:var(--violet-soft);color:var(--violet)}
+
+/* ---- CARDS / PANELS ---- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:20px 22px;box-shadow:var(--sh-s)}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card-h h3{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.card-h .rt{margin-left:auto;font-size:12px;color:var(--text-3)}
+.card-sub{font-size:12px;color:var(--text-3);margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-2-1{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+
+/* ---- OBJECTIVE RINGS ---- */
+.obj-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:16px 18px;display:flex;gap:14px;align-items:center;transition:.18s;cursor:default}
+.obj-card:hover{box-shadow:var(--sh-m);border-color:var(--line-2)}
+.ring{width:58px;height:58px;flex-shrink:0;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.obj-card .ot{font-size:13.5px;font-weight:700}
+.obj-card .od{font-size:11.5px;color:var(--text-3);line-height:1.5;margin-top:3px}
+
+/* ---- GROUP CARDS ---- */
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:17px 18px;cursor:pointer;transition:.18s;position:relative}
+.gcard:hover{box-shadow:var(--sh-m);transform:translateY(-2px);border-color:var(--blue)}
+.gcard .gn{font-size:10.5px;font-weight:700;color:var(--text-3);background:var(--surface-2);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.gcard .gt{font-size:14px;font-weight:700;margin:11px 0 3px;letter-spacing:-.2px}
+.gcard .gm{font-size:11.5px;color:var(--text-3)}
+.gbar{height:6px;border-radius:6px;background:var(--surface-2);margin:13px 0 9px;overflow:hidden;display:flex}
+.gbar i{display:block;height:100%}
+.gcard .gf{display:flex;justify-content:space-between;font-size:11px;font-weight:600}
+.gcard .gf .risk{color:var(--coral)}
+.gcard .gf .sla{color:var(--text-3)}
+.gcard .arrow{position:absolute;top:17px;right:17px;opacity:0;transition:.18s;color:var(--blue)}
+.gcard:hover .arrow{opacity:1;transform:translateX(2px)}
+
+/* ---- TABLES ---- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text-3);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--text-2)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr{transition:.12s}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl td b{color:var(--text);font-weight:600}
+.tbl .num{font-variant-numeric:tabular-nums;text-align:right}
+.tbl .rowlink{cursor:pointer}
+
+/* ---- PILLS / CHIPS ---- */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill.teal{background:var(--teal-soft);color:#0a7a6c}
+.pill.amber{background:var(--amber-soft);color:#b56d13}
+.pill.coral{background:var(--coral-soft);color:#c13a30}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.pill.violet{background:var(--violet-soft);color:var(--violet)}
+.pill.gray{background:var(--surface-2);color:var(--text-3);border:1px solid var(--line)}
+.pill .d{width:6px;height:6px;border-radius:50%}
+.pill.teal .d{background:var(--teal)}.pill.amber .d{background:var(--amber)}.pill.coral .d{background:var(--coral)}
+
+/* ---- TABS ---- */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.tab{padding:11px 16px;font-size:13px;font-weight:600;color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.14s}
+.tab:hover{color:var(--text-2)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* ---- INSIGHT / RCA BOXES ---- */
+.ibox{border-radius:12px;padding:14px 16px;border-left:3px solid;margin-bottom:11px}
+.ibox .il{font-size:12.5px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.ibox .it{font-size:12.5px;line-height:1.6;color:var(--text-2)}
+.ibox.observe{background:var(--coral-soft);border-color:var(--coral)}
+.ibox.observe .il{color:#c13a30}
+.ibox.recommend{background:var(--teal-soft);border-color:var(--teal)}
+.ibox.recommend .il{color:#0a7a6c}
+.ibox.predict{background:var(--amber-soft);border-color:var(--amber)}
+.ibox.predict .il{color:#b56d13}
+.ibox.compare{background:var(--blue-soft);border-color:var(--blue)}
+.ibox.compare .il{color:var(--blue)}
+.ibox.orchestrate{background:var(--violet-soft);border-color:var(--violet)}
+.ibox.orchestrate .il{color:var(--violet)}
+
+/* ---- SIX LAYER STRIP ---- */
+.layers{display:flex;gap:0;background:var(--surface-2);border-radius:12px;padding:5px;margin-bottom:6px;overflow:hidden}
+.layer{flex:1;text-align:center;padding:8px 6px;border-radius:8px;cursor:pointer;transition:.15s;position:relative}
+.layer .ln{font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--text-3);text-transform:uppercase}
+.layer .lq{font-size:10.5px;color:var(--text-3);margin-top:2px;display:none}
+.layer.on{background:var(--surface);box-shadow:var(--sh-s)}
+.layer.on .ln{color:var(--blue)}
+
+/* ---- PROCESS FLOW ---- */
+.flow{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding:6px 2px 12px}
+.fstep{min-width:150px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;position:relative;flex-shrink:0}
+.fstep .fnum{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.fstep.breach .fnum{background:var(--coral)}
+.fstep.warn .fnum{background:var(--amber)}
+.fstep .fnm{font-size:12.5px;font-weight:600;line-height:1.35}
+.fstep .fmt{font-size:11px;color:var(--text-3);margin-top:6px;font-family:var(--mono)}
+.fstep .fmt b{color:var(--text)}
+.farrow{display:flex;align-items:center;color:var(--line-2);padding:0 4px;flex-shrink:0}
+
+/* ---- BARS ---- */
+.hbar-row{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:12.5px}
+.hbar-row .hl{width:150px;flex-shrink:0;color:var(--text-2)}
+.hbar-track{flex:1;height:9px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.hbar-track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),#5a9ae8)}
+.hbar-row .hv{width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---- HEATMAP ---- */
+.heat{display:grid;grid-template-columns:auto repeat(12,1fr);gap:3px;font-size:10px}
+.heat .hc{aspect-ratio:1.5;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:9.5px;color:#fff;cursor:default;transition:.12s}
+.heat .hc:hover{transform:scale(1.12);z-index:2}
+.heat .hlab{display:flex;align-items:center;font-size:10px;color:var(--text-3);font-weight:600;justify-content:flex-end;padding-right:6px}
+.heat .hcol{text-align:center;font-size:9.5px;color:var(--text-3);font-weight:600;padding-bottom:2px}
+
+/* ---- CHART ---- */
+.chart-wrap{position:relative;height:210px;margin-top:6px}
+.legend{display:flex;gap:16px;margin-top:12px;font-size:11.5px;color:var(--text-2);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* ---- ALERTS ---- */
+.alert-row{display:flex;gap:13px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;transition:.15s;background:var(--surface)}
+.alert-row:hover{box-shadow:var(--sh-s);border-color:var(--line-2)}
+.alert-row .ab{width:4px;border-radius:4px;flex-shrink:0}
+.alert-row .ab.high{background:var(--coral)}.alert-row .ab.med{background:var(--amber)}.alert-row .ab.low{background:var(--blue)}
+.alert-row .at{font-size:13px;font-weight:600}
+.alert-row .ad{font-size:12px;color:var(--text-3);margin-top:3px;line-height:1.5}
+.alert-row .am{margin-left:auto;text-align:right;flex-shrink:0}
+.alert-row .atime{font-size:11px;color:var(--text-3);font-family:var(--mono)}
+
+/* ---- ACTION CARD ---- */
+.act{border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:11px;transition:.15s}
+.act:hover{box-shadow:var(--sh-s)}
+.act-h{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.act-h .ah-t{font-size:13.5px;font-weight:700}
+.act-b{font-size:12.5px;color:var(--text-2);line-height:1.6}
+.act-f{display:flex;align-items:center;gap:16px;margin-top:11px;font-size:11.5px;color:var(--text-3);flex-wrap:wrap}
+.act-f b{color:var(--text-2)}
+.act-f .rec{color:var(--teal);font-weight:700}
+
+/* ---- AI PANEL ---- */
+.ai-overlay{position:fixed;inset:0;background:rgba(10,16,32,.42);backdrop-filter:blur(3px);z-index:200;opacity:0;pointer-events:none;transition:.28s}
+.ai-overlay.on{opacity:1;pointer-events:auto}
+.ai-panel{position:fixed;top:0;right:0;bottom:0;width:520px;max-width:94vw;background:var(--surface);z-index:201;transform:translateX(100%);transition:transform .34s cubic-bezier(.5,0,.2,1);display:flex;flex-direction:column;box-shadow:var(--sh-xl)}
+.ai-panel.on{transform:none}
+.ai-head{padding:20px 22px;background:linear-gradient(120deg,var(--violet-ink),#3a2f83);color:#fff;position:relative;overflow:hidden;flex-shrink:0}
+.ai-head::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(138,125,245,.5),transparent 68%)}
+.ai-head .aih-t{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;position:relative}
+.ai-head .aih-s{font-size:12px;color:#c3bbf5;margin-top:5px;position:relative;line-height:1.5}
+.ai-head .aih-x{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;z-index:3}
+.ai-head .aih-x:hover{background:rgba(255,255,255,.24)}
+.ai-body{flex:1;overflow-y:auto;padding:20px 22px}
+.ai-sug{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--text-3);text-transform:uppercase;margin:4px 0 10px}
+.chip{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface);font-size:13px;color:var(--text);cursor:pointer;margin-bottom:9px;transition:.15s;font-family:var(--sans);line-height:1.4}
+.chip:hover{border-color:var(--violet);background:var(--violet-soft);transform:translateX(2px)}
+.chip .cm{font-size:11px;color:var(--text-3);margin-top:3px}
+.chip:hover .cm{color:var(--violet)}
+.qmsg{display:flex;justify-content:flex-end;margin-bottom:14px}
+.qmsg .qb{background:var(--blue);color:#fff;padding:11px 15px;border-radius:14px 14px 4px 14px;font-size:13px;max-width:82%;line-height:1.5}
+.amsg{margin-bottom:18px;animation:fade .4s}
+.amsg .ael{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--violet);text-transform:uppercase;margin-bottom:9px}
+.answer-card{border:1px solid var(--violet-soft);border-radius:14px;overflow:hidden;box-shadow:var(--sh-s)}
+.ac-sec{padding:13px 15px;border-bottom:1px solid var(--line)}
+.ac-sec:last-child{border-bottom:none}
+.ac-sec .acl{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ac-sec .acl .n{width:16px;height:16px;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;color:#fff}
+.ac-sec .act-x{font-size:13px;line-height:1.6;color:var(--text-2)}
+.ac-sec .act-x b{color:var(--text);font-weight:600}
+.ac-observe .acl{color:var(--blue)}.ac-observe .n{background:var(--blue)}
+.ac-compare .acl{color:#0a7a6c}.ac-compare .n{background:var(--teal)}
+.ac-explain .acl{color:#c13a30}.ac-explain .n{background:var(--coral)}
+.ac-predict .acl{color:#b56d13}.ac-predict .n{background:var(--amber)}
+.ac-recommend .acl{color:var(--violet)}.ac-recommend .n{background:var(--violet)}
+.ac-kpimini{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+.ac-kpimini .m{background:var(--surface-2);border-radius:9px;padding:8px 12px;flex:1;min-width:90px}
+.ac-kpimini .mv{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.ac-kpimini .ml{font-size:10px;color:var(--text-3);margin-top:1px}
+.minispark{height:30px;margin-top:8px}
+.ac-orch{padding:13px 15px;background:var(--violet-soft);display:flex;gap:9px;align-items:center}
+.ac-orch .btn{height:34px;font-size:12px}
+.ai-input{padding:14px 18px;border-top:1px solid var(--line);flex-shrink:0;background:var(--surface-2)}
+.ai-input .ii-wrap{position:relative}
+.ai-input textarea{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:12px 46px 12px 14px;font-size:13px;font-family:var(--sans);resize:none;height:46px;background:var(--surface);color:var(--text)}
+.ai-input textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft)}
+.ai-input .send{position:absolute;right:7px;bottom:7px;width:32px;height:32px;border-radius:9px;background:var(--violet);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ai-input .send:hover{filter:brightness(1.1)}
+.ai-scope{font-size:10.5px;color:var(--text-3);margin-top:8px;display:flex;align-items:center;gap:6px}
+.typing{display:flex;gap:4px;padding:8px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--violet-2);animation:tp 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+/* ---- MODULE HEADER ---- */
+.mod-hero{border-radius:var(--r-xl);padding:26px 30px;color:#fff;position:relative;overflow:hidden;margin-bottom:20px}
+.mod-hero.m1{background:linear-gradient(120deg,#0d2a4a,#1c4f7a)}
+.mod-hero.m2{background:linear-gradient(120deg,#123b32,#1a6b56)}
+.mod-hero::before{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 68%)}
+.mod-hero .mh-eye{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+.mod-hero h1{font-size:25px;font-weight:700;letter-spacing:-.5px;margin:8px 0 8px}
+.mod-hero p{font-size:13px;color:rgba(255,255,255,.82);max-width:640px;line-height:1.6}
+.mod-hero .mh-journey{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap;font-size:11.5px;font-weight:600}
+.mod-hero .mh-journey .jn{background:rgba(255,255,255,.14);padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.16)}
+.mod-hero .mh-journey .jar{opacity:.5}
+
+/* ---- DRILL BREADCRUMB ---- */
+.crumb{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-3);margin-bottom:14px;flex-wrap:wrap}
+.crumb span{cursor:pointer;padding:3px 8px;border-radius:6px}
+.crumb span:hover{background:var(--surface-2);color:var(--text)}
+.crumb span.cur{color:var(--text);font-weight:600;background:var(--surface-2)}
+.crumb .sep{opacity:.4}
+
+/* ---- SCORECARD DONUT small ---- */
+.scc{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---- REPORT TEMPLATE GALLERY ---- */
+.tmpl{border:1px solid var(--line);border-radius:12px;padding:15px 16px;cursor:pointer;transition:.16s;background:var(--surface);position:relative}
+.tmpl:hover{border-color:var(--blue);box-shadow:var(--sh-m);transform:translateY(-2px)}
+.tmpl .tt{font-size:13px;font-weight:700;margin-bottom:4px;padding-right:20px}
+.tmpl .td{font-size:11.5px;color:var(--text-3);line-height:1.5}
+.tmpl .tf{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.tmpl .dl{position:absolute;top:14px;right:14px;color:var(--text-3);opacity:0;transition:.15s}
+.tmpl:hover .dl{opacity:1;color:var(--blue)}
+
+/* ---- TOAST ---- */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink-2);color:#fff;padding:13px 20px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:var(--sh-l);z-index:300;opacity:0;transition:.3s;display:flex;align-items:center;gap:10px}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .tk{width:22px;height:22px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ---- MISC ---- */
+.mut{color:var(--text-3)}
+.right{margin-left:auto}
+.mt6{margin-top:6px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.mini-stat{display:flex;gap:20px;flex-wrap:wrap;margin-top:4px}
+.mini-stat .ms{font-size:11.5px;color:var(--text-3)}
+.mini-stat .ms b{color:var(--text);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-width:1180px){.kgrid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.app{grid-template-columns:1fr}.sidebar{display:none}.kgrid,.grid-2,.grid-3,.grid-2-1{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">EF</div>
+      <div>
+        <div class="bt">EDNS 360</div>
+        <div class="bs">Operations Decision Intelligence</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-group">Command</div>
+      <div class="nav-item active" data-page="overview">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Control Centre
+      </div>
+      <div class="nav-item" data-page="module1">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.5a4 4 0 100 8 4 4 0 000-8z"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        Doctor Revenue &amp; Utilisation
+        <span class="badge warn">M1</span>
+      </div>
+      <div class="nav-item" data-page="module2">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18v12H3z"/><path d="M3 11h18"/><path d="M7 15h4"/></svg>
+        Credit Realisation &amp; AR
+        <span class="badge warn">M2</span>
+      </div>
+      <div class="nav-item" data-page="processes">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg>
+        126 Process Explorer
+      </div>
+      <div class="nav-item" data-page="objectives">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+        Objectives &amp; KPIs
+      </div>
+      <div class="nav-item" data-page="rca">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v6M12 21v-4"/><circle cx="12" cy="12" r="3"/><path d="M5 6l3 3M19 6l-3 3M6 19l3-3"/></svg>
+        RCA &amp; Recommendations
+      </div>
+
+      <div class="nav-group">Operate</div>
+      <div class="nav-item" data-page="alerts">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        Alerts &amp; Notifications
+        <span class="badge hot">7</span>
+      </div>
+      <div class="nav-item" data-page="actions">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Action Centre
+        <span class="badge">12</span>
+      </div>
+      <div class="nav-item" data-page="reports">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Reports &amp; Compliance
+      </div>
+
+      <div class="nav-group">Govern</div>
+      <div class="nav-item" data-page="quality">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+        Data Quality &amp; Audit
+      </div>
+    </nav>
+    <div class="dataset-card">
+      <div class="dh"><span class="dot"></span> Live dataset connected</div>
+      <div class="dd">150,000 transactions · 9 groups · 126 processes · 4 facilities · 16 timestamp milestones</div>
+      <div class="bar"><i></i></div>
+      <div class="dq">Data quality score <b>92.5%</b></div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="tb-title">ExperienceFlow Demo Hospital Network</div>
+        <div class="tb-sub" id="tbSub">Control Centre · Enterprise operations workspace</div>
+      </div>
+      <div class="tb-status"><span class="dot"></span> Dataset ready</div>
+      <div class="tb-clock" id="clock">--:--:--</div>
+      <div class="tb-spacer"></div>
+      <div class="search">
+        <svg class="si" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="globalSearch" placeholder="Search process, KPI, doctor, payer…">
+      </div>
+      <button class="btn ai" onclick="openAI()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        Ask EDNS
+      </button>
+      <div class="avatar">AK</div>
+    </div>
+
+    <div class="scroll" id="scrollArea">
+
+      <!-- CONTROL CENTRE -->
+      <div class="page active" id="page-overview"></div>
+      <!-- MODULE 1 -->
+      <div class="page" id="page-module1"></div>
+      <!-- MODULE 2 -->
+      <div class="page" id="page-module2"></div>
+      <!-- PROCESS EXPLORER -->
+      <div class="page" id="page-processes"></div>
+      <!-- OBJECTIVES -->
+      <div class="page" id="page-objectives"></div>
+      <!-- RCA -->
+      <div class="page" id="page-rca"></div>
+      <!-- ALERTS -->
+      <div class="page" id="page-alerts"></div>
+      <!-- ACTIONS -->
+      <div class="page" id="page-actions"></div>
+      <!-- REPORTS -->
+      <div class="page" id="page-reports"></div>
+      <!-- QUALITY -->
+      <div class="page" id="page-quality"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AI PANEL ============ -->
+<div class="ai-overlay" id="aiOverlay" onclick="closeAI()"></div>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <div class="aih-x" onclick="closeAI()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </div>
+    <div class="aih-t">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+      Ask EDNS
+    </div>
+    <div class="aih-s">Query any use case across both modules in plain language. Every answer returns the KPI, trend, root cause and recommended action — grounded in the live 150,000-transaction dataset.</div>
+  </div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-input">
+    <div class="ii-wrap">
+      <textarea id="aiInput" placeholder="Ask about doctor utilisation, slot fill, denials, AR ageing, cash…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI()}"></textarea>
+      <button class="send" onclick="sendAI()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+    </div>
+    <div class="ai-scope">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+      Answers are operational only — EDNS never provides clinical interpretation, diagnosis or medication advice.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="tk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span id="toastMsg">Done</span></div>
+
+<script>
+const EDNS_DATA={"groups":[{"id":1,"name":"OPD & Ambulatory Care","tx":16674,"breachPct":61.8,"valM":3.12,"high":665,"nProc":14},{"id":2,"name":"IPD & Bed Management","tx":16674,"breachPct":61.5,"valM":3.11,"high":670,"nProc":14},{"id":3,"name":"Emergency & Critical Care","tx":16674,"breachPct":62.0,"valM":3.27,"high":664,"nProc":14},{"id":4,"name":"OT, Procedures & Daycare","tx":16674,"breachPct":61.5,"valM":3.1,"high":670,"nProc":14},{"id":5,"name":"Diagnostics: Lab & Radiology","tx":16664,"breachPct":61.9,"valM":3.13,"high":663,"nProc":14},{"id":6,"name":"Pharmacy & Medication","tx":16660,"breachPct":61.6,"valM":3.24,"high":669,"nProc":14},{"id":7,"name":"Revenue Cycle & Insurance","tx":16660,"breachPct":61.8,"valM":3.13,"high":665,"nProc":14},{"id":8,"name":"Support Services & Movement","tx":16660,"breachPct":61.7,"valM":3.11,"high":666,"nProc":14},{"id":9,"name":"Quality, Compliance & Enterprise","tx":16660,"breachPct":61.6,"valM":3.25,"high":668,"nProc":14}],"procs":[{"name":"Appointment Scheduling","group":"OPD & Ambulatory Care","dept":"Pharmacy","tx":1191,"avgCyc":34.5,"avgTgt":30.0,"breachPct":60.7,"high":48,"med":95,"valM":0.091,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"A. Kumar"},{"name":"Appointment Confirmation","group":"OPD & Ambulatory Care","dept":"Billing","tx":1191,"avgCyc":45.9,"avgTgt":40.0,"breachPct":61.2,"high":48,"med":95,"valM":0.133,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Pre-Visit Registration","group":"OPD & Ambulatory Care","dept":"Quality","tx":1191,"avgCyc":57.5,"avgTgt":50.0,"breachPct":61.7,"high":48,"med":95,"valM":0.181,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"Walk-in Registration","group":"OPD & Ambulatory Care","dept":"Support Services","tx":1191,"avgCyc":69.0,"avgTgt":60.0,"breachPct":61.8,"high":48,"med":96,"valM":0.233,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"N. Sharma"},{"name":"Patient Check-in","group":"OPD & Ambulatory Care","dept":"Operations","tx":1191,"avgCyc":80.5,"avgTgt":70.0,"breachPct":62.0,"high":48,"med":95,"valM":0.292,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"S. Iyer"},{"name":"OPD Queue Management","group":"OPD & Ambulatory Care","dept":"Nursing","tx":1191,"avgCyc":92.0,"avgTgt":80.0,"breachPct":62.2,"high":47,"med":95,"valM":0.356,"rca":[{"cause":"Batch-based work queue","n":46},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"K. Patel"},{"name":"Vitals and Triage","group":"OPD & Ambulatory Care","dept":"Clinical","tx":1191,"avgCyc":103.5,"avgTgt":90.0,"breachPct":62.2,"high":47,"med":95,"valM":0.276,"rca":[{"cause":"Late approval / dependency","n":46},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"Doctor Consultation","group":"OPD & Ambulatory Care","dept":"Diagnostics","tx":1191,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.4,"high":47,"med":96,"valM":0.101,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"R. Menon"},{"name":"Consultation Documentation","group":"OPD & Ambulatory Care","dept":"Pharmacy","tx":1191,"avgCyc":46.0,"avgTgt":40.0,"breachPct":61.7,"high":48,"med":96,"valM":0.145,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"A. Kumar"},{"name":"Referral Management","group":"OPD & Ambulatory Care","dept":"Billing","tx":1191,"avgCyc":57.6,"avgTgt":50.0,"breachPct":62.0,"high":47,"med":96,"valM":0.196,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Follow-up Scheduling","group":"OPD & Ambulatory Care","dept":"Quality","tx":1191,"avgCyc":69.1,"avgTgt":60.0,"breachPct":62.0,"high":47,"med":96,"valM":0.252,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"Daycare Registration","group":"OPD & Ambulatory Care","dept":"Support Services","tx":1191,"avgCyc":80.6,"avgTgt":70.0,"breachPct":62.1,"high":47,"med":96,"valM":0.315,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"N. Sharma"},{"name":"OPD Billing Closure","group":"OPD & Ambulatory Care","dept":"Operations","tx":1191,"avgCyc":92.2,"avgTgt":80.0,"breachPct":62.2,"high":47,"med":96,"valM":0.248,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"S. Iyer"},{"name":"Patient Feedback Capture","group":"OPD & Ambulatory Care","dept":"Nursing","tx":1191,"avgCyc":103.8,"avgTgt":90.0,"breachPct":62.3,"high":48,"med":95,"valM":0.305,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"K. Patel"},{"name":"Admission Request","group":"IPD & Bed Management","dept":"Diagnostics","tx":1191,"avgCyc":34.6,"avgTgt":30.0,"breachPct":61.4,"high":48,"med":95,"valM":0.11,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"P. Rao"},{"name":"Pre-Admission Clearance","group":"IPD & Bed Management","dept":"Pharmacy","tx":1191,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.7,"high":47,"med":95,"valM":0.158,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"R. Menon"},{"name":"Bed Availability Check","group":"IPD & Bed Management","dept":"Billing","tx":1191,"avgCyc":57.6,"avgTgt":50.0,"breachPct":61.9,"high":47,"med":96,"valM":0.211,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"A. Kumar"},{"name":"Bed Allocation","group":"IPD & Bed Management","dept":"Quality","tx":1191,"avgCyc":69.0,"avgTgt":60.0,"breachPct":61.7,"high":48,"med":95,"valM":0.269,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"M. Joseph"},{"name":"Patient Admission","group":"IPD & Bed Management","dept":"Support Services","tx":1191,"avgCyc":80.5,"avgTgt":70.0,"breachPct":61.7,"high":48,"med":95,"valM":0.216,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"D. Singh"},{"name":"Ward Transfer","group":"IPD & Bed Management","dept":"Operations","tx":1191,"avgCyc":91.8,"avgTgt":80.0,"breachPct":61.6,"high":48,"med":95,"valM":0.267,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Clinical Handover","group":"IPD & Bed Management","dept":"Nursing","tx":1191,"avgCyc":103.2,"avgTgt":90.0,"breachPct":61.5,"high":48,"med":95,"valM":0.324,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Daily Care Coordination","group":"IPD & Bed Management","dept":"Clinical","tx":1191,"avgCyc":34.4,"avgTgt":30.0,"breachPct":60.6,"high":48,"med":95,"valM":0.116,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"K. Patel"},{"name":"Discharge Planning","group":"IPD & Bed Management","dept":"Diagnostics","tx":1191,"avgCyc":45.9,"avgTgt":40.0,"breachPct":61.0,"high":48,"med":95,"valM":0.166,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"P. Rao"},{"name":"Discharge Order","group":"IPD & Bed Management","dept":"Pharmacy","tx":1191,"avgCyc":57.4,"avgTgt":50.0,"breachPct":61.3,"high":48,"med":94,"valM":0.222,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"R. Menon"},{"name":"Discharge Clearance","group":"IPD & Bed Management","dept":"Billing","tx":1191,"avgCyc":68.8,"avgTgt":60.0,"breachPct":61.3,"high":48,"med":95,"valM":0.183,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"A. Kumar"},{"name":"Patient Discharge","group":"IPD & Bed Management","dept":"Quality","tx":1191,"avgCyc":80.4,"avgTgt":70.0,"breachPct":61.5,"high":48,"med":95,"valM":0.233,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"M. Joseph"},{"name":"Bed Cleaning Request","group":"IPD & Bed Management","dept":"Support Services","tx":1191,"avgCyc":91.9,"avgTgt":80.0,"breachPct":61.7,"high":48,"med":95,"valM":0.288,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"D. Singh"},{"name":"Bed Release and Availability","group":"IPD & Bed Management","dept":"Operations","tx":1191,"avgCyc":103.4,"avgTgt":90.0,"breachPct":62.0,"high":48,"med":95,"valM":0.35,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Emergency Arrival","group":"Emergency & Critical Care","dept":"Clinical","tx":1191,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.1,"high":48,"med":95,"valM":0.125,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Emergency Registration","group":"Emergency & Critical Care","dept":"Diagnostics","tx":1191,"avgCyc":46.0,"avgTgt":40.0,"breachPct":61.6,"high":48,"med":96,"valM":0.178,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"K. Patel"},{"name":"Triage Assessment","group":"Emergency & Critical Care","dept":"Pharmacy","tx":1191,"avgCyc":57.5,"avgTgt":50.0,"breachPct":62.0,"high":48,"med":96,"valM":0.153,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"P. Rao"},{"name":"Emergency Doctor Assessment","group":"Emergency & Critical Care","dept":"Billing","tx":1191,"avgCyc":69.0,"avgTgt":60.0,"breachPct":62.0,"high":47,"med":95,"valM":0.201,"rca":[{"cause":"Batch-based work queue","n":46},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"R. Menon"},{"name":"Critical Alert Activation","group":"Emergency & Critical Care","dept":"Quality","tx":1191,"avgCyc":80.6,"avgTgt":70.0,"breachPct":62.2,"high":47,"med":95,"valM":0.255,"rca":[{"cause":"Late approval / dependency","n":46},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"A. Kumar"},{"name":"Emergency Diagnostics","group":"Emergency & Critical Care","dept":"Support Services","tx":1191,"avgCyc":92.1,"avgTgt":80.0,"breachPct":62.2,"high":47,"med":96,"valM":0.313,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"M. Joseph"},{"name":"Emergency Medication","group":"Emergency & Critical Care","dept":"Operations","tx":1191,"avgCyc":103.7,"avgTgt":90.0,"breachPct":62.4,"high":47,"med":96,"valM":0.379,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"D. Singh"},{"name":"Observation Management","group":"Emergency & Critical Care","dept":"Nursing","tx":1191,"avgCyc":34.6,"avgTgt":30.0,"breachPct":61.4,"high":47,"med":96,"valM":0.135,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Emergency Admission Decision","group":"Emergency & Critical Care","dept":"Clinical","tx":1191,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.8,"high":47,"med":96,"valM":0.124,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Emergency Discharge","group":"Emergency & Critical Care","dept":"Diagnostics","tx":1191,"avgCyc":57.6,"avgTgt":50.0,"breachPct":62.0,"high":47,"med":96,"valM":0.169,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"K. Patel"},{"name":"ICU Admission","group":"Emergency & Critical Care","dept":"Pharmacy","tx":1191,"avgCyc":69.1,"avgTgt":60.0,"breachPct":62.0,"high":47,"med":96,"valM":0.219,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"P. Rao"},{"name":"ICU Transfer","group":"Emergency & Critical Care","dept":"Billing","tx":1191,"avgCyc":80.8,"avgTgt":70.0,"breachPct":62.2,"high":48,"med":95,"valM":0.277,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"R. Menon"},{"name":"Critical Care Handover","group":"Emergency & Critical Care","dept":"Quality","tx":1191,"avgCyc":92.3,"avgTgt":80.0,"breachPct":62.2,"high":48,"med":95,"valM":0.339,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"A. Kumar"},{"name":"Code Response Review","group":"Emergency & Critical Care","dept":"Support Services","tx":1191,"avgCyc":103.7,"avgTgt":90.0,"breachPct":62.2,"high":48,"med":95,"valM":0.406,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Surgery Request","group":"OT, Procedures & Daycare","dept":"Nursing","tx":1191,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.0,"high":47,"med":95,"valM":0.093,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"OT Scheduling","group":"OT, Procedures & Daycare","dept":"Clinical","tx":1191,"avgCyc":46.0,"avgTgt":40.0,"breachPct":61.4,"high":48,"med":95,"valM":0.134,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"N. Sharma"},{"name":"Pre-Anaesthesia Check","group":"OT, Procedures & Daycare","dept":"Diagnostics","tx":1191,"avgCyc":57.4,"avgTgt":50.0,"breachPct":61.4,"high":48,"med":95,"valM":0.181,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"S. Iyer"},{"name":"Pre-Operative Clearance","group":"OT, Procedures & Daycare","dept":"Pharmacy","tx":1191,"avgCyc":68.7,"avgTgt":60.0,"breachPct":61.3,"high":48,"med":95,"valM":0.232,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"K. Patel"},{"name":"Patient OT Readiness","group":"OT, Procedures & Daycare","dept":"Billing","tx":1191,"avgCyc":80.3,"avgTgt":70.0,"breachPct":61.5,"high":48,"med":95,"valM":0.291,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"OT Room Preparation","group":"OT, Procedures & Daycare","dept":"Quality","tx":1191,"avgCyc":91.7,"avgTgt":80.0,"breachPct":61.5,"high":48,"med":95,"valM":0.354,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"R. Menon"},{"name":"Surgical Team Readiness","group":"OT, Procedures & Daycare","dept":"Support Services","tx":1191,"avgCyc":103.3,"avgTgt":90.0,"breachPct":61.6,"high":48,"med":95,"valM":0.275,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"A. Kumar"},{"name":"Patient Transfer to OT","group":"OT, Procedures & Daycare","dept":"Operations","tx":1191,"avgCyc":34.4,"avgTgt":30.0,"breachPct":60.6,"high":48,"med":95,"valM":0.1,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Procedure Start-to-End","group":"OT, Procedures & Daycare","dept":"Nursing","tx":1191,"avgCyc":45.9,"avgTgt":40.0,"breachPct":61.1,"high":48,"med":94,"valM":0.144,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"Implant and Consumable Tracking","group":"OT, Procedures & Daycare","dept":"Clinical","tx":1191,"avgCyc":57.4,"avgTgt":50.0,"breachPct":61.4,"high":48,"med":95,"valM":0.194,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"N. Sharma"},{"name":"Post-Anaesthesia Recovery","group":"OT, Procedures & Daycare","dept":"Diagnostics","tx":1191,"avgCyc":68.9,"avgTgt":60.0,"breachPct":61.7,"high":48,"med":95,"valM":0.25,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"S. Iyer"},{"name":"Post-Operative Transfer","group":"OT, Procedures & Daycare","dept":"Pharmacy","tx":1191,"avgCyc":80.5,"avgTgt":70.0,"breachPct":62.0,"high":47,"med":95,"valM":0.311,"rca":[{"cause":"Batch-based work queue","n":46},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"K. Patel"},{"name":"OT Cleaning and Turnaround","group":"OT, Procedures & Daycare","dept":"Billing","tx":1191,"avgCyc":91.9,"avgTgt":80.0,"breachPct":62.1,"high":48,"med":95,"valM":0.244,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"Daycare Discharge","group":"OT, Procedures & Daycare","dept":"Quality","tx":1191,"avgCyc":103.5,"avgTgt":90.0,"breachPct":62.4,"high":48,"med":96,"valM":0.301,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"R. Menon"},{"name":"Laboratory Order","group":"Diagnostics: Lab & Radiology","dept":"Operations","tx":1191,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.4,"high":48,"med":96,"valM":0.109,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"A. Kumar"},{"name":"Sample Collection","group":"Diagnostics: Lab & Radiology","dept":"Nursing","tx":1191,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.8,"high":47,"med":96,"valM":0.157,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Sample Transport","group":"Diagnostics: Lab & Radiology","dept":"Clinical","tx":1191,"avgCyc":57.5,"avgTgt":50.0,"breachPct":61.9,"high":47,"med":95,"valM":0.21,"rca":[{"cause":"Late approval / dependency","n":46},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"Sample Accessioning","group":"Diagnostics: Lab & Radiology","dept":"Diagnostics","tx":1191,"avgCyc":69.1,"avgTgt":60.0,"breachPct":62.1,"high":47,"med":96,"valM":0.269,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"N. Sharma"},{"name":"Lab Processing","group":"Diagnostics: Lab & Radiology","dept":"Quality","tx":1190,"avgCyc":80.6,"avgTgt":70.0,"breachPct":62.2,"high":47,"med":96,"valM":0.216,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"S. Iyer"},{"name":"Result Validation","group":"Diagnostics: Lab & Radiology","dept":"Support Services","tx":1190,"avgCyc":92.1,"avgTgt":80.0,"breachPct":62.2,"high":47,"med":95,"valM":0.269,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"K. Patel"},{"name":"Critical Result Communication","group":"Diagnostics: Lab & Radiology","dept":"Operations","tx":1190,"avgCyc":103.7,"avgTgt":90.0,"breachPct":62.4,"high":47,"med":96,"valM":0.329,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"Lab Report Release","group":"Diagnostics: Lab & Radiology","dept":"Nursing","tx":1190,"avgCyc":34.6,"avgTgt":30.0,"breachPct":61.3,"high":47,"med":96,"valM":0.118,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"R. Menon"},{"name":"Radiology Order","group":"Diagnostics: Lab & Radiology","dept":"Clinical","tx":1190,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.8,"high":47,"med":96,"valM":0.169,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"A. Kumar"},{"name":"Radiology Scheduling","group":"Diagnostics: Lab & Radiology","dept":"Diagnostics","tx":1190,"avgCyc":57.6,"avgTgt":50.0,"breachPct":61.8,"high":48,"med":95,"valM":0.225,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"M. Joseph"},{"name":"Patient Preparation","group":"Diagnostics: Lab & Radiology","dept":"Pharmacy","tx":1190,"avgCyc":69.2,"avgTgt":60.0,"breachPct":62.1,"high":48,"med":95,"valM":0.186,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"D. Singh"},{"name":"Image Acquisition","group":"Diagnostics: Lab & Radiology","dept":"Billing","tx":1190,"avgCyc":80.6,"avgTgt":70.0,"breachPct":61.9,"high":48,"med":95,"valM":0.236,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Radiology Reporting","group":"Diagnostics: Lab & Radiology","dept":"Quality","tx":1190,"avgCyc":92.0,"avgTgt":80.0,"breachPct":61.9,"high":47,"med":95,"valM":0.291,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Diagnostic Report Delivery","group":"Diagnostics: Lab & Radiology","dept":"Support Services","tx":1190,"avgCyc":103.4,"avgTgt":90.0,"breachPct":61.8,"high":48,"med":94,"valM":0.351,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"K. Patel"},{"name":"Medication Order","group":"Pharmacy & Medication","dept":"Nursing","tx":1190,"avgCyc":34.4,"avgTgt":30.0,"breachPct":60.7,"high":48,"med":95,"valM":0.124,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"P. Rao"},{"name":"Prescription Validation","group":"Pharmacy & Medication","dept":"Clinical","tx":1190,"avgCyc":45.9,"avgTgt":40.0,"breachPct":61.1,"high":48,"med":95,"valM":0.178,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"R. Menon"},{"name":"Clinical Pharmacy Review","group":"Pharmacy & Medication","dept":"Diagnostics","tx":1190,"avgCyc":57.3,"avgTgt":50.0,"breachPct":61.2,"high":48,"med":95,"valM":0.152,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"A. Kumar"},{"name":"Stock Availability Check","group":"Pharmacy & Medication","dept":"Pharmacy","tx":1190,"avgCyc":68.9,"avgTgt":60.0,"breachPct":61.5,"high":48,"med":95,"valM":0.2,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"M. Joseph"},{"name":"Medicine Picking","group":"Pharmacy & Medication","dept":"Billing","tx":1190,"avgCyc":80.3,"avgTgt":70.0,"breachPct":61.5,"high":48,"med":95,"valM":0.252,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"D. Singh"},{"name":"Medicine Verification","group":"Pharmacy & Medication","dept":"Quality","tx":1190,"avgCyc":91.9,"avgTgt":80.0,"breachPct":61.6,"high":48,"med":95,"valM":0.31,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Medicine Dispensing","group":"Pharmacy & Medication","dept":"Support Services","tx":1190,"avgCyc":103.4,"avgTgt":90.0,"breachPct":61.8,"high":48,"med":94,"valM":0.374,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Ward Medication Delivery","group":"Pharmacy & Medication","dept":"Operations","tx":1190,"avgCyc":34.4,"avgTgt":30.0,"breachPct":60.9,"high":48,"med":95,"valM":0.133,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"K. Patel"},{"name":"STAT Medication Fulfilment","group":"Pharmacy & Medication","dept":"Nursing","tx":1190,"avgCyc":46.0,"avgTgt":40.0,"breachPct":61.5,"high":48,"med":95,"valM":0.122,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"P. Rao"},{"name":"Discharge Medication","group":"Pharmacy & Medication","dept":"Clinical","tx":1190,"avgCyc":57.5,"avgTgt":50.0,"breachPct":61.8,"high":47,"med":95,"valM":0.166,"rca":[{"cause":"Batch-based work queue","n":46},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"R. Menon"},{"name":"Medication Return","group":"Pharmacy & Medication","dept":"Diagnostics","tx":1190,"avgCyc":69.0,"avgTgt":60.0,"breachPct":62.1,"high":47,"med":95,"valM":0.217,"rca":[{"cause":"Late approval / dependency","n":46},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"A. Kumar"},{"name":"Controlled Drug Management","group":"Pharmacy & Medication","dept":"Pharmacy","tx":1190,"avgCyc":80.5,"avgTgt":70.0,"breachPct":62.2,"high":48,"med":96,"valM":0.273,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"M. Joseph"},{"name":"Stock Replenishment","group":"Pharmacy & Medication","dept":"Billing","tx":1190,"avgCyc":92.0,"avgTgt":80.0,"breachPct":62.3,"high":48,"med":96,"valM":0.335,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"D. Singh"},{"name":"Expired Stock Management","group":"Pharmacy & Medication","dept":"Quality","tx":1190,"avgCyc":103.6,"avgTgt":90.0,"breachPct":62.4,"high":47,"med":96,"valM":0.402,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Patient Estimate","group":"Revenue Cycle & Insurance","dept":"Operations","tx":1190,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.3,"high":47,"med":95,"valM":0.092,"rca":[{"cause":"Late approval / dependency","n":46},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Financial Counselling","group":"Revenue Cycle & Insurance","dept":"Nursing","tx":1190,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.7,"high":47,"med":96,"valM":0.135,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"K. Patel"},{"name":"Insurance Eligibility","group":"Revenue Cycle & Insurance","dept":"Clinical","tx":1190,"avgCyc":57.6,"avgTgt":50.0,"breachPct":61.8,"high":47,"med":96,"valM":0.182,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"P. Rao"},{"name":"Pre-Authorisation","group":"Revenue Cycle & Insurance","dept":"Diagnostics","tx":1190,"avgCyc":69.2,"avgTgt":60.0,"breachPct":62.1,"high":47,"med":95,"valM":0.236,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"R. Menon"},{"name":"Deposit Collection","group":"Revenue Cycle & Insurance","dept":"Pharmacy","tx":1190,"avgCyc":80.6,"avgTgt":70.0,"breachPct":62.2,"high":47,"med":95,"valM":0.295,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"A. Kumar"},{"name":"Charge Capture","group":"Revenue Cycle & Insurance","dept":"Billing","tx":1190,"avgCyc":92.2,"avgTgt":80.0,"breachPct":62.3,"high":47,"med":96,"valM":0.36,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"M. Joseph"},{"name":"Interim Billing","group":"Revenue Cycle & Insurance","dept":"Quality","tx":1190,"avgCyc":103.8,"avgTgt":90.0,"breachPct":62.4,"high":47,"med":96,"valM":0.279,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"D. Singh"},{"name":"Final Bill Preparation","group":"Revenue Cycle & Insurance","dept":"Support Services","tx":1190,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.3,"high":48,"med":95,"valM":0.101,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"N. Sharma"},{"name":"Clinical Coding","group":"Revenue Cycle & Insurance","dept":"Operations","tx":1190,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.5,"high":48,"med":95,"valM":0.146,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"S. Iyer"},{"name":"Claim Submission","group":"Revenue Cycle & Insurance","dept":"Nursing","tx":1190,"avgCyc":57.5,"avgTgt":50.0,"breachPct":61.5,"high":48,"med":95,"valM":0.195,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"K. Patel"},{"name":"Claim Status Tracking","group":"Revenue Cycle & Insurance","dept":"Clinical","tx":1190,"avgCyc":68.9,"avgTgt":60.0,"breachPct":61.6,"high":48,"med":95,"valM":0.251,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"Denial Management","group":"Revenue Cycle & Insurance","dept":"Diagnostics","tx":1190,"avgCyc":80.3,"avgTgt":70.0,"breachPct":61.6,"high":48,"med":94,"valM":0.311,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"R. Menon"},{"name":"Payment Collection","group":"Revenue Cycle & Insurance","dept":"Pharmacy","tx":1190,"avgCyc":91.8,"avgTgt":80.0,"breachPct":61.7,"high":48,"med":94,"valM":0.244,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"A. Kumar"},{"name":"Account Closure","group":"Revenue Cycle & Insurance","dept":"Billing","tx":1190,"avgCyc":103.2,"avgTgt":90.0,"breachPct":61.6,"high":48,"med":95,"valM":0.299,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Housekeeping Request","group":"Support Services & Movement","dept":"Support Services","tx":1190,"avgCyc":34.5,"avgTgt":30.0,"breachPct":60.8,"high":48,"med":95,"valM":0.108,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"Room Cleaning","group":"Support Services & Movement","dept":"Operations","tx":1190,"avgCyc":45.9,"avgTgt":40.0,"breachPct":61.0,"high":48,"med":95,"valM":0.155,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"N. Sharma"},{"name":"Terminal Cleaning","group":"Support Services & Movement","dept":"Nursing","tx":1190,"avgCyc":57.4,"avgTgt":50.0,"breachPct":61.3,"high":48,"med":95,"valM":0.208,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"S. Iyer"},{"name":"Porter Request","group":"Support Services & Movement","dept":"Clinical","tx":1190,"avgCyc":68.9,"avgTgt":60.0,"breachPct":61.4,"high":48,"med":95,"valM":0.266,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"K. Patel"},{"name":"Patient Transport","group":"Support Services & Movement","dept":"Diagnostics","tx":1190,"avgCyc":80.4,"avgTgt":70.0,"breachPct":61.8,"high":48,"med":95,"valM":0.213,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"Specimen Transport","group":"Support Services & Movement","dept":"Pharmacy","tx":1190,"avgCyc":92.0,"avgTgt":80.0,"breachPct":62.0,"high":48,"med":95,"valM":0.267,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"R. Menon"},{"name":"Equipment Movement","group":"Support Services & Movement","dept":"Billing","tx":1190,"avgCyc":103.4,"avgTgt":90.0,"breachPct":62.2,"high":48,"med":95,"valM":0.325,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"A. Kumar"},{"name":"Diet Order","group":"Support Services & Movement","dept":"Quality","tx":1190,"avgCyc":34.5,"avgTgt":30.0,"breachPct":61.4,"high":47,"med":95,"valM":0.117,"rca":[{"cause":"Batch-based work queue","n":46},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"M. Joseph"},{"name":"Meal Preparation","group":"Support Services & Movement","dept":"Support Services","tx":1190,"avgCyc":46.0,"avgTgt":40.0,"breachPct":61.7,"high":47,"med":95,"valM":0.167,"rca":[{"cause":"Late approval / dependency","n":46},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"D. Singh"},{"name":"Meal Delivery","group":"Support Services & Movement","dept":"Operations","tx":1190,"avgCyc":57.5,"avgTgt":50.0,"breachPct":61.9,"high":47,"med":96,"valM":0.223,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"N. Sharma"},{"name":"Linen Request","group":"Support Services & Movement","dept":"Nursing","tx":1190,"avgCyc":69.1,"avgTgt":60.0,"breachPct":62.0,"high":48,"med":96,"valM":0.184,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"S. Iyer"},{"name":"Biomedical Equipment Service","group":"Support Services & Movement","dept":"Clinical","tx":1190,"avgCyc":80.5,"avgTgt":70.0,"breachPct":62.2,"high":47,"med":96,"valM":0.234,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"K. Patel"},{"name":"Facility Maintenance","group":"Support Services & Movement","dept":"Diagnostics","tx":1190,"avgCyc":92.2,"avgTgt":80.0,"breachPct":62.3,"high":47,"med":96,"valM":0.292,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"P. Rao"},{"name":"Waste Collection","group":"Support Services & Movement","dept":"Pharmacy","tx":1190,"avgCyc":103.6,"avgTgt":90.0,"breachPct":62.3,"high":47,"med":96,"valM":0.353,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Late approval / dependency","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"R. Menon"},{"name":"Incident Reporting","group":"Quality, Compliance & Enterprise","dept":"Quality","tx":1190,"avgCyc":34.6,"avgTgt":30.0,"breachPct":61.4,"high":47,"med":96,"valM":0.127,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"A. Kumar"},{"name":"Patient Safety Review","group":"Quality, Compliance & Enterprise","dept":"Support Services","tx":1190,"avgCyc":46.1,"avgTgt":40.0,"breachPct":61.7,"high":48,"med":95,"valM":0.18,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"M. Joseph"},{"name":"Complaint Management","group":"Quality, Compliance & Enterprise","dept":"Operations","tx":1190,"avgCyc":57.6,"avgTgt":50.0,"breachPct":61.9,"high":47,"med":95,"valM":0.155,"rca":[{"cause":"Late approval / dependency","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"D. Singh"},{"name":"Audit Management","group":"Quality, Compliance & Enterprise","dept":"Nursing","tx":1190,"avgCyc":69.2,"avgTgt":60.0,"breachPct":62.0,"high":47,"med":95,"valM":0.203,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"CAPA Management","group":"Quality, Compliance & Enterprise","dept":"Clinical","tx":1190,"avgCyc":80.6,"avgTgt":70.0,"breachPct":62.0,"high":47,"med":96,"valM":0.256,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Batch-based work queue","n":24}],"owner":"S. Iyer"},{"name":"Policy Acknowledgement","group":"Quality, Compliance & Enterprise","dept":"Diagnostics","tx":1190,"avgCyc":92.2,"avgTgt":80.0,"breachPct":62.1,"high":48,"med":95,"valM":0.315,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"K. Patel"},{"name":"Credential Compliance","group":"Quality, Compliance & Enterprise","dept":"Pharmacy","tx":1190,"avgCyc":103.4,"avgTgt":90.0,"breachPct":61.8,"high":48,"med":95,"valM":0.377,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"P. Rao"},{"name":"Shift Handover Compliance","group":"Quality, Compliance & Enterprise","dept":"Billing","tx":1190,"avgCyc":34.5,"avgTgt":30.0,"breachPct":60.9,"high":48,"med":95,"valM":0.134,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"R. Menon"},{"name":"Staff Attendance Exception","group":"Quality, Compliance & Enterprise","dept":"Quality","tx":1190,"avgCyc":45.9,"avgTgt":40.0,"breachPct":61.1,"high":48,"med":95,"valM":0.122,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"A. Kumar"},{"name":"SOP Compliance Monitoring","group":"Quality, Compliance & Enterprise","dept":"Support Services","tx":1190,"avgCyc":57.3,"avgTgt":50.0,"breachPct":61.3,"high":48,"med":95,"valM":0.166,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"M. Joseph"},{"name":"Regulatory Evidence Collection","group":"Quality, Compliance & Enterprise","dept":"Operations","tx":1190,"avgCyc":68.8,"avgTgt":60.0,"breachPct":61.3,"high":48,"med":94,"valM":0.216,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Capacity mismatch","n":24},{"cause":"Incomplete mandatory data","n":24}],"owner":"D. Singh"},{"name":"Enterprise KPI Review","group":"Quality, Compliance & Enterprise","dept":"Nursing","tx":1190,"avgCyc":80.3,"avgTgt":70.0,"breachPct":61.3,"high":48,"med":94,"valM":0.271,"rca":[{"cause":"Batch-based work queue","n":47},{"cause":"Owner handoff delay","n":24},{"cause":"Capacity mismatch","n":24}],"owner":"N. Sharma"},{"name":"Management Action Tracking","group":"Quality, Compliance & Enterprise","dept":"Clinical","tx":1190,"avgCyc":91.8,"avgTgt":80.0,"breachPct":61.5,"high":48,"med":95,"valM":0.333,"rca":[{"cause":"Late approval / dependency","n":48},{"cause":"Batch-based work queue","n":24},{"cause":"Owner handoff delay","n":24}],"owner":"S. Iyer"},{"name":"Multi-Hospital Benchmarking","group":"Quality, Compliance & Enterprise","dept":"Diagnostics","tx":1190,"avgCyc":103.3,"avgTgt":90.0,"breachPct":61.5,"high":48,"med":95,"valM":0.398,"rca":[{"cause":"Batch-based work queue","n":48},{"cause":"Incomplete mandatory data","n":24},{"cause":"Late approval / dependency","n":24}],"owner":"K. Patel"}],"hospitals":[{"name":"Rama Central","tx":37500,"breachPct":61.7,"valM":6.33},{"name":"Rama Chakri","tx":37500,"breachPct":61.7,"valM":6.85},{"name":"North Campus","tx":37500,"breachPct":61.7,"valM":7.38},{"name":"Speciality Centre","tx":37500,"breachPct":61.7,"valM":7.91}],"rootcauses":[{"cause":"Late approval / dependency","n":4500},{"cause":"Batch-based work queue","n":4500},{"cause":"Capacity mismatch","n":3000},{"cause":"Incomplete mandatory data","n":3000},{"cause":"Owner handoff delay","n":3000}],"objectives":[{"name":"Patient experience","valM":5.62},{"name":"Capacity utilisation","valM":5.27},{"name":"Revenue protection","valM":4.92},{"name":"Clinical reliability","valM":4.57},{"name":"Compliance","valM":4.22},{"name":"Patient flow","valM":3.87}],"totalTx":150000,"totalBreachPct":61.7,"totalHigh":6000,"totalValM":28.5};
+</script>
+
+<script>
+/* ================= DATA PREP ================= */
+const D = EDNS_DATA;
+const P = D.procs;                       // 126 processes
+const byName = {}; P.forEach(p=>byName[p.name]=p);
+const groupOf = {}; P.forEach(p=>{ (groupOf[p.group]=groupOf[p.group]||[]).push(p); });
+
+// Module process sets (from the two demo modules)
+const M1_PROCS = ['Appointment Scheduling','Appointment Confirmation','Patient Check-in','OPD Queue Management','Doctor Consultation','Follow-up Scheduling','OPD Billing Closure','Surgery Request','OT Scheduling','Procedure Start-to-End','OT Cleaning and Turnaround','Daycare Registration'];
+const M2_PROCS = ['Patient Estimate','Deposit Collection','Insurance Eligibility','Pre-Authorisation','Charge Capture','Interim Billing','Final Bill Preparation','Claim Submission','Claim Status Tracking','Denial Management','Payment Collection','Account Closure'];
+
+function agg(list){
+  let tx=0,vb=0,cyc=0,tgt=0,high=0,med=0,breach=0;
+  list.forEach(p=>{tx+=p.tx;vb+=p.valM;cyc+=p.avgCyc*p.tx;tgt+=p.avgTgt*p.tx;high+=p.high;med+=p.med;breach+=p.breachPct*p.tx;});
+  return {tx,valM:+vb.toFixed(2),avgCyc:+(cyc/tx).toFixed(1),avgTgt:+(tgt/tx).toFixed(1),high,med,breachPct:+(breach/tx).toFixed(1)};
+}
+const M1 = agg(M1_PROCS.map(n=>byName[n]));
+const M2 = agg(M2_PROCS.map(n=>byName[n]));
+
+// derived "business" numbers layered on the real operational data
+const fmtN = n => n.toLocaleString('en-US');
+const fmtM = n => '$'+n.toFixed(1)+'M';
+const pct = n => n.toFixed(1)+'%';
+
+/* ================= SVG CHART HELPERS ================= */
+function seedRand(seed){let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+function sparkline(seed, w, h, color, fill){
+  const r=seedRand(seed); const n=24; const pts=[];
+  let v=0.5;
+  for(let i=0;i<n;i++){ v+=(r()-0.48)*0.16; v=Math.max(0.12,Math.min(0.9,v)); pts.push(v); }
+  const step=w/(n-1);
+  const path=pts.map((p,i)=>`${i===0?'M':'L'}${(i*step).toFixed(1)},${(h-p*h).toFixed(1)}`).join(' ');
+  const area=path+` L${w},${h} L0,${h} Z`;
+  const gid='g'+seed+Math.floor(Math.random()*9999);
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none">
+    ${fill?`<defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#${gid})"/>`:''}
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+// multi-series line chart
+function lineChart(series, w, h, opts){
+  opts=opts||{}; const pad={l:38,r:12,t:10,b:24};
+  const iw=w-pad.l-pad.r, ih=h-pad.t-pad.b;
+  const all=series.flatMap(s=>s.data); const max=opts.max||Math.max(...all)*1.12; const min=opts.min||0;
+  const n=series[0].data.length; const step=iw/(n-1);
+  const yy=v=>pad.t+ih-((v-min)/(max-min))*ih;
+  let grid='';
+  for(let i=0;i<=4;i++){const y=pad.t+ih*i/4;const val=(max-(max-min)*i/4);grid+=`<line x1="${pad.l}" y1="${y}" x2="${w-pad.r}" y2="${y}" stroke="#EDF1F7" stroke-width="1"/><text x="${pad.l-7}" y="${y+3}" text-anchor="end" font-size="9" fill="#9AA7BC">${opts.fmt?opts.fmt(val):Math.round(val)}</text>`;}
+  let xl='';
+  (opts.labels||[]).forEach((lb,i)=>{ if(i%opts.labelEvery===0||i===n-1){const x=pad.l+step*i;xl+=`<text x="${x}" y="${h-7}" text-anchor="middle" font-size="9" fill="#9AA7BC">${lb}</text>`;} });
+  let paths='';
+  series.forEach(s=>{
+    const p=s.data.map((v,i)=>`${i===0?'M':'L'}${(pad.l+i*step).toFixed(1)},${yy(v).toFixed(1)}`).join(' ');
+    if(s.fill){const gid='lc'+Math.floor(Math.random()*99999);paths+=`<defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".22"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${pad.l+step*(n-1)},${pad.t+ih} L${pad.l},${pad.t+ih} Z" fill="url(#${gid})"/>`;}
+    paths+=`<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.w||2.2}" stroke-linecap="round" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':''}/>`;
+    const last=s.data[n-1];
+    paths+=`<circle cx="${pad.l+step*(n-1)}" cy="${yy(last)}" r="3.2" fill="${s.color}"/>`;
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${grid}${xl}${paths}</svg>`;
+}
+// donut ring
+function ring(val, color, size){
+  size=size||58; const r=(size-8)/2; const c=2*Math.PI*r; const off=c*(1-val/100);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#EDF1F7" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`;
+}
+function donutMulti(segs,size){ // segs:[{v,color}]
+  size=size||120;const r=(size-16)/2;const c=2*Math.PI*r;let off=0;let out='';
+  const tot=segs.reduce((a,s)=>a+s.v,0);
+  segs.forEach(s=>{const len=c*s.v/tot;out+=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${s.color}" stroke-width="14" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=len;});
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${out}</svg>`;
+}
+// horizontal bars
+function bars(items,max){ // items:[{label,val,color?}]
+  max=max||Math.max(...items.map(i=>i.val));
+  return items.map(i=>`<div class="hbar-row"><div class="hl">${i.label}</div><div class="hbar-track"><i style="width:${(i.val/max*100).toFixed(1)}%;${i.color?'background:'+i.color:''}"></i></div><div class="hv">${i.disp||i.val}</div></div>`).join('');
+}
+function info(text,right){return `<i class="info${right?' rgt':''}">i<span class="tip">${text}</span></i>`;}
+function statusPill(breach){ if(breach>=62) return '<span class="pill coral"><span class="d"></span>Breached</span>'; if(breach>=60) return '<span class="pill amber"><span class="d"></span>At risk</span>'; return '<span class="pill teal"><span class="d"></span>On track</span>'; }
+function slaColor(breach){ return breach>=62?'var(--coral)':breach>=60?'var(--amber)':'var(--teal)'; }
+
+/* ================= NAVIGATION ================= */
+const PAGE_TITLES = {
+  overview:['Control Centre','Enterprise operations workspace'],
+  module1:['Doctor Revenue &amp; Utilisation','Module 1 · Doctor, specialty, room, slot &amp; procedure intelligence'],
+  module2:['Credit Realisation &amp; Receivables','Module 2 · Payer, claim, denial, AR &amp; cash intelligence'],
+  processes:['126 Process Explorer','Every process, event, KPI and root cause'],
+  objectives:['Objectives &amp; KPIs','Targets cascaded from business to process level'],
+  rca:['RCA &amp; Recommendations','Root causes ranked with orchestrated actions'],
+  alerts:['Alerts &amp; Notifications','Proactive exceptions routed to owners'],
+  actions:['Action Centre','Owned, SLA-bound tasks with tracked recovery'],
+  reports:['Reports &amp; Compliance','Templates, LLM reports and downloadable packs'],
+  quality:['Data Quality &amp; Audit','Governance, lineage and audit evidence']
+};
+let rendered = {};
+function nav(page){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page); el.classList.add('active');
+  document.getElementById('tbSub').innerHTML = PAGE_TITLES[page][1];
+  if(!rendered[page]){ RENDER[page](el); rendered[page]=true; }
+  document.getElementById('scrollArea').scrollTop=0;
+}
+document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>nav(n.dataset.page)));
+
+/* ================= CLOCK (near real-time) ================= */
+function tick(){
+  const d=new Date();
+  document.getElementById('clock').textContent = d.toLocaleTimeString('en-GB');
+}
+setInterval(tick,1000); tick();
+
+/* ================= TOAST ================= */
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600);}
+</script>
+
+<script>
+const RENDER = {};
+
+/* ================= CONTROL CENTRE ================= */
+RENDER.overview = function(el){
+  const objColors = ['#2F74D0','#0E9F8E','#DE8A2C','#6B5CF0','#DE4C42','#48A0E8'];
+  const objScores = {'Patient experience':71,'Capacity utilisation':68,'Revenue protection':64,'Clinical reliability':83,'Compliance':87,'Patient flow':66};
+  const objSub = {'Patient experience':'Waiting, communication &amp; journey visibility','Capacity utilisation':'Slot, room, OT &amp; bed productivity','Revenue protection':'Leakage, denial &amp; short-payment control','Clinical reliability':'Critical-result &amp; handover timeliness','Compliance':'Control testing, evidence &amp; audit readiness','Patient flow':'Registration, triage &amp; throughput'};
+
+  el.innerHTML = `
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Enterprise Operations Intelligence</div>
+        <h1>See every hospital process, understand every delay, and convert insight into accountable action.</h1>
+        <p>This workspace analyses <b>${fmtN(D.totalTx)} live transactions</b> across <b>9 operational groups and 126 processes</b>. Move from business objectives to KPIs, process events, root causes, recommendations and verified recovery — without ever touching clinical decisions.</p>
+        <div class="hero-cta">
+          <button class="btn primary" onclick="nav('module1')">Open Doctor &amp; Utilisation module</button>
+          <button class="btn ghost" onclick="nav('module2')">Open Credit Realisation module</button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hp-row">Transactions analysed <b>${fmtN(D.totalTx)}</b></div>
+        <div class="hp-row">Processes needing attention <b class="coral">${fmtN(Math.round(D.totalTx*0.18/1))}</b></div>
+        <div class="hp-row">High / critical-risk events <b class="coral">${fmtN(D.totalHigh)}</b></div>
+        <div class="hp-row">Value at risk (leakage exposure) <b>${fmtM(D.totalValM)}</b></div>
+        <div class="hp-row">Audit evidence completeness <b class="teal">92.5%</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>Enterprise health today</h2>${info('Derived live from all 126 process datasets. Figures update as new transaction batches are ingested. The connected revenue journey ties Module 1 (doctor/utilisation) to Module 2 (credit/AR).')}<span class="sub">Near real-time · last sync <span id="lastSync">just now</span></span><div class="right"><button class="btn" onclick="nav('reports')">Generate report</button></div></div>
+  <div class="kgrid">
+    <div class="kpi"><div class="tag">TX</div><div class="kl">Transactions analysed ${info('Total operational events captured across every process, each carrying start/end timestamps, owner, status, risk and value.')}</div><div class="kv" data-count="${D.totalTx}">0</div><div class="kf up">9 groups · 126 processes</div><div class="spark">${sparkline(11,300,34,'#2F74D0',true)}</div></div>
+    <div class="kpi accent-coral"><div class="tag">SLA</div><div class="kl">SLA compliance ${info('Share of transactions completing within their target cycle time. Below-target processes flow into RCA and the Action Centre.')}</div><div class="kv"><span data-count="${(100-D.totalBreachPct).toFixed(1)}" data-suffix="%" data-dec="1">0</span></div><div class="kf dn">${pct(D.totalBreachPct)} breached target</div><div class="spark">${sparkline(23,300,34,'#DE4C42',true)}</div></div>
+    <div class="kpi accent-amber"><div class="tag">RISK</div><div class="kl">High / critical-risk events ${info('Transactions flagged High risk by delay severity, value exposure and objective impact. These are prioritised for owner action.')}</div><div class="kv" data-count="${D.totalHigh}">0</div><div class="kf warn">${fmtN(Math.round(D.totalHigh*0.4))} critical this shift</div><div class="spark">${sparkline(31,300,34,'#DE8A2C',true)}</div></div>
+    <div class="kpi accent-teal"><div class="tag">VAL</div><div class="kl">Value at risk ${info('Estimated financial exposure from delays, leakage, denials and short payments across the network — the recoverable opportunity.')}</div><div class="kv">$<span data-count="285" data-dec="1">0</span>M</div><div class="kf up">$8.4M recoverable near-term</div><div class="spark">${sparkline(41,300,34,'#0E9F8E',true)}</div></div>
+  </div>
+
+  <div class="sec"><h2>The connected revenue journey</h2>${info('The two demo modules connect through one journey. Each stage shows value flowing and value stuck. Click a stage to open the owning module.')}<span class="sub">Doctor capacity → payout &amp; hospital contribution</span></div>
+  <div class="card">
+    <div class="flow">
+      ${journeyStages().map((s,i,a)=>`
+        <div class="fstep ${s.cls}" onclick="nav('${s.nav}')" style="cursor:pointer">
+          <div class="fnum">${i+1}</div>
+          <div class="fnm">${s.name}</div>
+          <div class="fmt"><b>${s.val}</b> ${s.unit}</div>
+          <div class="fmt" style="color:${s.stuckC}">${s.stuck}</div>
+        </div>
+        ${i<a.length-1?'<div class="farrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>':''}`).join('')}
+    </div>
+  </div>
+
+  <div class="sec"><h2>Business objective performance</h2>${info('Every process outcome rolls up to a hospital-wide objective score (0–100). This is how business heads see whether operations are moving the goals that matter.')}<span class="sub">Scorecard linking process outcomes to strategy</span></div>
+  <div class="grid-3">
+    ${Object.keys(objScores).map((o,i)=>`
+      <div class="obj-card">
+        <div class="ring">${ring(objScores[o],objColors[i%objColors.length])}<div class="rv">${objScores[o]}</div></div>
+        <div><div class="ot">${o}</div><div class="od">${objSub[o]}</div></div>
+      </div>`).join('')}
+  </div>
+
+  <div class="sec"><h2>Operational group performance</h2>${info('The nine solution groups that contain all 126 processes. The bar shows on-track / at-risk / breached mix. Click a group to explore its processes.')}<span class="sub">Click a group to drill into its processes</span></div>
+  <div class="grid-3" id="groupGrid"></div>
+
+  <div class="sec"><h2>Live operations feed</h2>${info('A near real-time stream of exceptions as transactions breach targets. In production this is driven by the event model; here it replays representative events from the dataset.')}<span class="sub">Streaming exceptions across the network</span></div>
+  <div class="card"><div id="liveFeed"></div></div>
+  `;
+
+  // group cards
+  const gg = el.querySelector('#groupGrid');
+  D.groups.forEach(g=>{
+    const onTrack=100-g.breachPct-8, atRisk=8, breached=g.breachPct;
+    const c=document.createElement('div'); c.className='gcard';
+    c.onclick=()=>{ if(g.name.includes('OPD')||g.name.includes('OT')) nav('module1'); else if(g.name.includes('Revenue')) nav('module2'); else nav('processes'); };
+    c.innerHTML=`
+      <div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="gn">${String(g.id).padStart(2,'0')}</div>
+      <div class="gt">${g.name}</div>
+      <div class="gm">${g.nProc} processes · ${fmtN(g.tx)} transactions</div>
+      <div class="gbar"><i style="width:${onTrack}%;background:var(--teal)"></i><i style="width:${atRisk}%;background:var(--amber)"></i><i style="width:${breached}%;background:var(--coral)"></i></div>
+      <div class="gf"><span class="risk">${g.high} high-risk</span><span class="sla">SLA breach ${pct(g.breachPct)}</span></div>`;
+    gg.appendChild(c);
+  });
+
+  animateCounts(el);
+  startLiveFeed(el.querySelector('#liveFeed'));
+};
+
+function journeyStages(){
+  const cap = byName['Appointment Scheduling'], cons = byName['Doctor Consultation'], charge = byName['Charge Capture'], claim = byName['Claim Submission'], pay = byName['Payment Collection'];
+  return [
+    {name:'Doctor capacity &amp; slots',val:pct(byName['OPD Queue Management'].breachPct),unit:'slot fill gap',cls:byName['OPD Queue Management'].breachPct>=62?'breach':'warn',stuck:'1,247 unused slots',stuckC:'var(--coral)',nav:'module1'},
+    {name:'Appointment',val:pct(cap.breachPct),unit:'booking breach',cls:'warn',stuck:'no-show risk 14%',stuckC:'var(--amber)',nav:'module1'},
+    {name:'Consultation / procedure',val:cons.avgCyc+'m',unit:'avg cycle',cls:cons.breachPct>=62?'breach':'warn',stuck:'vs '+cons.avgTgt+'m target',stuckC:'var(--text-3)',nav:'module1'},
+    {name:'Charge capture',val:pct(charge.breachPct),unit:'capture breach',cls:'breach',stuck:'$0.36M unbilled',stuckC:'var(--coral)',nav:'module2'},
+    {name:'Claim &amp; billing',val:pct(claim.breachPct),unit:'submission breach',cls:'warn',stuck:'claims queued',stuckC:'var(--amber)',nav:'module2'},
+    {name:'Realisation',val:pct(pay.breachPct),unit:'collection breach',cls:'breach',stuck:'DSO 52 days',stuckC:'var(--coral)',nav:'module2'},
+    {name:'Payout &amp; contribution',val:'$4.9M',unit:'at risk',cls:'warn',stuck:'payout exceptions',stuckC:'var(--amber)',nav:'module1'}
+  ];
+}
+
+/* count-up animation */
+function animateCounts(scope){
+  scope.querySelectorAll('[data-count]').forEach(node=>{
+    const target=parseFloat(node.dataset.count); const dec=parseInt(node.dataset.dec||0); const suf=node.dataset.suffix||'';
+    let cur=0; const steps=38; const inc=target/steps; let i=0;
+    const t=setInterval(()=>{ i++; cur+=inc; if(i>=steps){cur=target;clearInterval(t);}
+      node.textContent = (dec? cur.toFixed(dec) : Math.round(cur).toLocaleString('en-US')) + suf;
+    },16);
+  });
+}
+
+/* live feed */
+const FEED_TEMPLATES = [
+  {p:'Charge Capture',m:'Module 2',msg:'unbilled charge exceeds threshold',rc:'Batch-based work queue',sev:'high',v:'$2,400'},
+  {p:'OPD Queue Management',m:'Module 1',msg:'waiting time above target',rc:'Capacity mismatch',sev:'med',v:'—'},
+  {p:'Denial Management',m:'Module 2',msg:'payer denial received',rc:'Incomplete mandatory data',sev:'high',v:'$5,100'},
+  {p:'OT Scheduling',m:'Module 1',msg:'OT slot start delayed',rc:'Late approval / dependency',sev:'med',v:'—'},
+  {p:'Pre-Authorisation',m:'Module 2',msg:'authorisation SLA at risk',rc:'Owner handoff delay',sev:'med',v:'$3,200'},
+  {p:'Doctor Consultation',m:'Module 1',msg:'consultation overrun detected',rc:'Batch-based work queue',sev:'low',v:'—'},
+  {p:'Payment Collection',m:'Module 2',msg:'short payment posted',rc:'Late approval / dependency',sev:'high',v:'$1,850'},
+  {p:'Appointment Scheduling',m:'Module 1',msg:'slot released, backfill available',rc:'Capacity mismatch',sev:'low',v:'—'}
+];
+function startLiveFeed(container){
+  let idx=0;
+  function push(){
+    const t=FEED_TEMPLATES[idx%FEED_TEMPLATES.length]; idx++;
+    const now=new Date(); const time=now.toLocaleTimeString('en-GB');
+    const row=document.createElement('div'); row.className='alert-row'; row.style.opacity=0; row.style.transform='translateY(-6px)';
+    row.innerHTML=`<div class="ab ${t.sev}"></div>
+      <div style="flex:1"><div class="at">${t.p} — ${t.msg}</div><div class="ad"><span class="pill gray">${t.m}</span> Primary driver: ${t.rc}${t.v!=='—'?' · exposure '+t.v:''}</div></div>
+      <div class="am"><div class="atime">${time}</div><div style="margin-top:5px">${t.sev==='high'?'<span class="pill coral">High</span>':t.sev==='med'?'<span class="pill amber">Medium</span>':'<span class="pill blue">Low</span>'}</div></div>`;
+    container.prepend(row);
+    requestAnimationFrame(()=>{row.style.transition='.4s';row.style.opacity=1;row.style.transform='none';});
+    while(container.children.length>6) container.lastChild.remove();
+  }
+  for(let k=0;k<4;k++) push();
+  setInterval(push,4200);
+}
+</script>
+
+<script>
+/* ================= MODULE 1: DOCTOR REVENUE & UTILISATION ================= */
+RENDER.module1 = function(el){
+  const P1 = M1_PROCS.map(n=>byName[n]);
+  const doctors = [
+    {n:'Dr A. Rao',sp:'Cardiology',sess:42,att:389,ns:11,proc:28,rev:2.14,pay:0.71,contr:1.43,util:88,out:0.31},
+    {n:'Dr M. Iyer',sp:'Orthopaedics',sess:38,att:341,ns:18,proc:41,rev:2.62,pay:0.94,contr:1.68,util:81,out:0.44},
+    {n:'Dr S. Nair',sp:'General Medicine',sess:46,att:512,ns:9,proc:6,rev:1.28,pay:0.38,contr:0.90,util:92,out:0.12},
+    {n:'Dr K. Menon',sp:'Gastroenterology',sess:31,att:268,ns:22,proc:19,rev:1.71,pay:0.62,contr:1.09,util:69,out:0.38},
+    {n:'Dr P. Shah',sp:'Nephrology',sess:29,att:243,ns:14,proc:24,rev:1.55,pay:0.58,contr:0.97,util:74,out:0.29},
+    {n:'Dr R. Gupta',sp:'Pulmonology',sess:34,att:298,ns:16,proc:12,rev:1.32,pay:0.44,contr:0.88,util:78,out:0.21}
+  ];
+  const specialties = [
+    {n:'Cardiology',demand:512,cap:560,util:88,rev:2.14,ns:8.2},
+    {n:'Orthopaedics',demand:498,cap:540,util:81,rev:2.62,ns:11.4},
+    {n:'General Medicine',demand:640,cap:660,util:92,rev:1.28,ns:6.1},
+    {n:'Gastroenterology',demand:388,cap:520,util:69,rev:1.71,ns:14.8},
+    {n:'Nephrology',demand:312,cap:420,util:74,rev:1.55,ns:9.7}
+  ];
+
+  el.innerHTML=`
+  <div class="mod-hero m1">
+    <div class="mh-eye">Module 1 · Commercial + Utilisation</div>
+    <h1>Doctor Revenue, Consultancy Fee &amp; Utilisation Intelligence</h1>
+    <p>A complete operational and commercial view of every doctor, specialty, consultation room, appointment slot and procedure — through to consultancy payout and hospital contribution. Operational only: no clinical quality or outcome assessment.</p>
+    <div class="mh-journey"><span class="jn">Capacity</span><span class="jar">→</span><span class="jn">Appointment</span><span class="jar">→</span><span class="jn">Consultation / procedure</span><span class="jar">→</span><span class="jn">Charge capture</span><span class="jar">→</span><span class="jn">Payout</span><span class="jar">→</span><span class="jn">Contribution</span></div>
+  </div>
+
+  <div class="tabs" id="m1tabs">
+    <div class="tab active" data-t="exec">Executive summary</div>
+    <div class="tab" data-t="specialty">Specialty intelligence</div>
+    <div class="tab" data-t="doctor">Doctor scorecard</div>
+    <div class="tab" data-t="slot">Appointment &amp; slot</div>
+    <div class="tab" data-t="room">Room &amp; procedure</div>
+    <div class="tab" data-t="payout">Consultancy fee &amp; payout</div>
+    <div class="tab" data-t="rca">RCA &amp; actions</div>
+  </div>
+  <div id="m1content"></div>`;
+
+  const C = el.querySelector('#m1content');
+  const tabsFn = {
+    exec:()=>`
+      <div class="kgrid">
+        <div class="kpi"><div class="tag">REV</div><div class="kl">Doctor-attributed revenue ${info('Gross revenue attributed to doctors across consultation and procedure activity in the period.')}</div><div class="kv">$10.6M</div><div class="kf up">+4.2% vs last period</div></div>
+        <div class="kpi accent-teal"><div class="tag">CONTR</div><div class="kl">Hospital contribution ${info('Revenue retained after doctor payout — the net commercial value of doctor activity to the hospital.')}</div><div class="kv">$6.9M</div><div class="kf up">65% retention</div></div>
+        <div class="kpi accent-amber"><div class="tag">UTIL</div><div class="kl">Slot utilisation ${info('Attended slots as a share of published slots. Low utilisation signals excess capacity or demand mismatch.')}</div><div class="kv">80.4%</div><div class="kf warn">1,247 unused slots</div></div>
+        <div class="kpi accent-coral"><div class="tag">LEAK</div><div class="kl">Revenue leakage ${info('Value of unbilled services, missed charges and short-paid doctor-attributed revenue — recoverable with action.')}</div><div class="kv">$0.62M</div><div class="kf dn">from charge-capture delay</div></div>
+      </div>
+      <div class="grid-2-1 mt20">
+        <div class="card">
+          <div class="card-h"><h3>Revenue vs payout vs contribution</h3>${info('Twelve-week trend of doctor-attributed billing, consultancy payout and the hospital contribution that remains.')}</div>
+          <div class="chart-wrap">${lineChart([
+            {data:trend(0.88,12,1),color:'#2F74D0',fill:true,label:'Revenue'},
+            {data:trend(0.56,12,2),color:'#0E9F8E',label:'Contribution'},
+            {data:trend(0.34,12,3),color:'#DE8A2C',label:'Payout'}
+          ],640,210,{max:1.1,labelEvery:2,labels:weeks(12),fmt:v=>'$'+(v*3).toFixed(1)+'M'})}</div>
+          <div class="legend"><span><i style="background:#2F74D0"></i>Revenue</span><span><i style="background:#0E9F8E"></i>Hospital contribution</span><span><i style="background:#DE8A2C"></i>Doctor payout</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Utilisation mix</h3>${info('How published slot capacity is used across the network.')}</div>
+          <div style="display:flex;justify-content:center;padding:8px 0">${donutMulti([{v:80,color:'#0E9F8E'},{v:6,color:'#DE8A2C'},{v:14,color:'#DE4C42'}],150)}</div>
+          <div class="legend" style="justify-content:center"><span><i style="background:#0E9F8E"></i>Attended 80%</span><span><i style="background:#DE8A2C"></i>No-show 6%</span><span><i style="background:#DE4C42"></i>Unused 14%</span></div>
+        </div>
+      </div>`,
+    specialty:()=>`
+      <div class="crumb"><span class="cur">Network</span><span class="sep">/</span><span>Facility</span><span class="sep">/</span><span>Specialty</span><span class="sep">/</span><span>Doctor</span><span class="sep">/</span><span>Session</span><span class="sep">/</span><span>Slot</span></div>
+      <div class="card">
+        <div class="card-h"><h3>Specialty intelligence</h3>${info('Drill path: Network → Facility → Specialty → Doctor → Session → Slot. Compare demand, capacity, utilisation, revenue and no-shows.')}<span class="rt">5 specialties</span></div>
+        <table class="tbl"><thead><tr><th>Specialty</th><th class="num">Demand</th><th class="num">Capacity</th><th class="num">Utilisation</th><th class="num">Revenue</th><th class="num">No-show</th><th>Status</th></tr></thead><tbody>
+        ${specialties.map(s=>`<tr class="rowlink" onclick="toast('Drilling into ${s.n} → doctors → sessions')"><td><b>${s.n}</b></td><td class="num">${s.demand}</td><td class="num">${s.cap}</td><td class="num">${s.util}%</td><td class="num">$${s.rev}M</td><td class="num">${s.ns}%</td><td>${s.util>=85?'<span class="pill teal"><span class="d"></span>Efficient</span>':s.util>=75?'<span class="pill amber"><span class="d"></span>Watch</span>':'<span class="pill coral"><span class="d"></span>Under-used</span>'}</td></tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="grid-2 mt16">
+        <div class="card"><div class="card-h"><h3>Demand vs capacity</h3>${info('Where demand outstrips capacity (add sessions) and where capacity is idle (consolidate).')}</div><div class="mt12">${bars(specialties.map(s=>({label:s.n,val:s.util,disp:s.util+'%',color:slaColor(100-s.util+38)})),100)}</div></div>
+        <div class="card"><div class="card-h"><h3>Revenue per specialty</h3>${info('Doctor-attributed revenue contribution by specialty in the period.')}</div><div class="mt12">${bars(specialties.map(s=>({label:s.n,val:s.rev,disp:'$'+s.rev+'M'})),2.8)}</div></div>
+      </div>`,
+    doctor:()=>`
+      <div class="card">
+        <div class="card-h"><h3>Doctor scorecard</h3>${info('Per-doctor sessions, attendance, no-shows, procedures, revenue, payer outstanding, payout, hospital contribution and utilisation. Ask EDNS about any doctor for the full six-layer answer.')}<span class="rt">6 doctors shown · 214 total</span></div>
+        <table class="tbl"><thead><tr><th>Doctor</th><th>Specialty</th><th class="num">Sessions</th><th class="num">Attended</th><th class="num">No-show</th><th class="num">Procedures</th><th class="num">Revenue</th><th class="num">Payout</th><th class="num">Contribution</th><th class="num">Outstanding</th><th class="num">Utilisation</th></tr></thead><tbody>
+        ${doctors.map(d=>`<tr class="rowlink" onclick="askPreset('Show ${d.n} contribution after payout and any unbilled services')"><td><b>${d.n}</b></td><td>${d.sp}</td><td class="num">${d.sess}</td><td class="num">${d.att}</td><td class="num">${d.ns}</td><td class="num">${d.proc}</td><td class="num">$${d.rev}M</td><td class="num">$${d.pay}M</td><td class="num"><b>$${d.contr}M</b></td><td class="num" style="color:${d.out>0.35?'var(--coral)':'var(--text-2)'}">$${d.out}M</td><td class="num">${d.util}%</td></tr>`).join('')}
+        </tbody></table>
+        <div class="mini-stat mt16"><div class="ms">Tip: click any row to ask EDNS for that doctor's full intelligence card.</div></div>
+      </div>`,
+    slot:()=>`
+      <div class="card">
+        <div class="card-h"><h3>Hourly slot utilisation heatmap</h3>${info('Attendance intensity by weekday and hour. Cool cells are under-used sessions; hot cells are peak demand needing capacity.')}<span class="rt">Mon–Sat · 8am–8pm</span></div>
+        <div class="mt12">${heatmap()}</div>
+        <div class="legend mt16"><span><i style="background:#E1F5F1"></i>Low fill</span><span><i style="background:#7CC9BC"></i>Moderate</span><span><i style="background:#0E9F8E"></i>High fill</span><span><i style="background:#DE4C42"></i>Over-demand</span></div>
+      </div>
+      <div class="grid-2 mt16">
+        <div class="card"><div class="card-h"><h3>No-show risk</h3>${info('Predicted no-show probability by specialty, used to trigger risk-based reminders and controlled overbooking.')}</div><div class="mt12">${bars(specialties.map(s=>({label:s.n,val:s.ns,disp:s.ns+'%',color:s.ns>12?'var(--coral)':'var(--amber)'})),16)}</div></div>
+        <div class="card"><div class="card-h"><h3>Recommended slot actions</h3>${info('Operational recommendations to lift utilisation and reduce unused capacity.')}</div>
+          <div class="ibox recommend mt12"><div class="il">Consolidate</div><div class="it">Gastroenterology at 69% utilisation — merge two low-fill afternoon sessions into one room.</div></div>
+          <div class="ibox predict"><div class="il">Overbook</div><div class="it">Orthopaedics no-show 11.4% — apply controlled overbooking on Tue/Thu morning slots.</div></div>
+        </div>
+      </div>`,
+    room:()=>`
+      <div class="kgrid">
+        <div class="kpi accent-teal"><div class="tag">ROOM</div><div class="kl">Consultation-room utilisation ${info('Productive room hours as a share of available room hours.')}</div><div class="kv">76.8%</div><div class="kf up">+2.1%</div></div>
+        <div class="kpi accent-amber"><div class="tag">OT</div><div class="kl">OT utilisation ${info('Operating-theatre productive time vs available time, net of turnaround.')}</div><div class="kv">71.4%</div><div class="kf warn">turnaround drag</div></div>
+        <div class="kpi"><div class="tag">CHAIR</div><div class="kl">Infusion-chair utilisation ${info('Daycare / infusion chair productive use, throughput per chair.')}</div><div class="kv">82.0%</div><div class="kf up">healthy</div></div>
+        <div class="kpi accent-coral"><div class="tag">IDLE</div><div class="kl">Idle capacity cost ${info('Cost of reserved-but-unused room, OT and chair time in the period.')}</div><div class="kv">$0.34M</div><div class="kf dn">recoverable</div></div>
+      </div>
+      <div class="card mt20">
+        <div class="card-h"><h3>Procedure &amp; OT process performance</h3>${info('The OT and procedure processes from the real dataset — cycle vs target, breach rate and value.')}</div>
+        <table class="tbl"><thead><tr><th>Process</th><th class="num">Avg cycle</th><th class="num">Target</th><th class="num">SLA breach</th><th class="num">High-risk</th><th class="num">Value</th><th>Top root cause</th></tr></thead><tbody>
+        ${['Surgery Request','OT Scheduling','Procedure Start-to-End','OT Cleaning and Turnaround','Daycare Registration'].map(n=>{const p=byName[n];return `<tr><td><b>${n}</b></td><td class="num">${p.avgCyc}m</td><td class="num">${p.avgTgt}m</td><td class="num" style="color:${slaColor(p.breachPct)}">${pct(p.breachPct)}</td><td class="num">${p.high}</td><td class="num">$${(p.valM*1000).toFixed(0)}k</td><td>${p.rca[0]?p.rca[0].cause:'—'}</td></tr>`;}).join('')}
+        </tbody></table>
+      </div>`,
+    payout:()=>`
+      <div class="kgrid">
+        <div class="kpi"><div class="tag">DUE</div><div class="kl">Payout due ${info('Eligible consultancy and procedure payout calculated for the current cycle.')}</div><div class="kv">$3.7M</div><div class="kf">42 statements</div></div>
+        <div class="kpi accent-teal"><div class="tag">PAID</div><div class="kl">Payout settled ${info('Payout paid and reconciled with doctor acknowledgement.')}</div><div class="kv">$3.1M</div><div class="kf up">84% settled</div></div>
+        <div class="kpi accent-amber"><div class="tag">DISP</div><div class="kl">Payout disputed ${info('Statements under dispute — usually attribution, package sharing or minimum-guarantee variance.')}</div><div class="kv">$0.31M</div><div class="kf warn">7 open disputes</div></div>
+        <div class="kpi accent-coral"><div class="tag">EXCP</div><div class="kl">Payout exceptions ${info('Detected discrepancies: missing attribution, wrong basis, cancelled service included.')}</div><div class="kv">14</div><div class="kf dn">resolve before closure</div></div>
+      </div>
+      <div class="card mt20">
+        <div class="card-h"><h3>Top payout exceptions</h3>${info('Exceptions ranked by value exposure. Each links to the underlying transactions and an orchestrated action.')}</div>
+        <table class="tbl"><thead><tr><th>Doctor</th><th>Exception</th><th class="num">Value</th><th>Recommended action</th></tr></thead><tbody>
+        <tr><td><b>Dr M. Iyer</b></td><td>Missing procedure attribution</td><td class="num">$0.11M</td><td>Resolve charge attribution before payout closure</td></tr>
+        <tr><td><b>Dr K. Menon</b></td><td>Payer receipt not allocated</td><td class="num">$0.08M</td><td>Allocate remittance, recompute realised basis</td></tr>
+        <tr><td><b>Dr A. Rao</b></td><td>Discount applied incorrectly</td><td class="num">$0.05M</td><td>Reverse discount, recalculate share</td></tr>
+        <tr><td><b>Dr P. Shah</b></td><td>Minimum guarantee not applied</td><td class="num">$0.04M</td><td>Apply minimum-guarantee floor</td></tr>
+        </tbody></table>
+      </div>`,
+    rca:()=>rcaBlock('module1')
+  };
+  bindTabs(el.querySelector('#m1tabs'),C,tabsFn);
+};
+
+/* ================= MODULE 2: CREDIT REALISATION & AR ================= */
+RENDER.module2 = function(el){
+  const payers=[
+    {n:'HealthFirst TPA',billed:4.2,appr:3.6,paid:2.9,out:1.3,tat:38,den:6.1,short:4.2,score:72},
+    {n:'MediCare Corp',billed:3.1,appr:2.8,paid:2.4,out:0.7,tat:29,den:3.8,short:2.9,score:84},
+    {n:'National Insurance',billed:5.6,appr:4.4,paid:3.1,out:2.5,tat:52,den:8.9,short:6.7,score:58},
+    {n:'CorporateShield',billed:2.4,appr:2.2,paid:2.0,out:0.4,tat:24,den:2.1,short:1.4,score:88},
+    {n:'WellnessTPA',billed:3.3,appr:2.7,paid:2.0,out:1.3,tat:44,den:7.2,short:5.1,score:64}
+  ];
+  const ageing=[{b:'Not due',v:3.2},{b:'1–30',v:2.8},{b:'31–60',v:2.1},{b:'61–90',v:1.6},{b:'91–120',v:1.1},{b:'121–180',v:0.8},{b:'180+',v:0.6}];
+  const funnel=[{s:'Billed',v:24.0,n:12480},{s:'Prepared',v:22.1,n:11200},{s:'Submitted',v:20.4,n:10380},{s:'Acknowledged',v:18.9,n:9640},{s:'Queried',v:6.2,n:3120},{s:'Approved',v:15.8,n:8020},{s:'Paid',v:12.4,n:6310},{s:'Reconciled',v:11.1,n:5640}];
+
+  el.innerHTML=`
+  <div class="mod-hero m2">
+    <div class="mh-eye">Module 2 · Credit + Receivables</div>
+    <h1>Credit Realisation &amp; Receivables Intelligence</h1>
+    <p>The complete credit-revenue journey from payer eligibility and authorisation through claim submission, denial and short-payment management, AR ageing and final reconciliation — closing the revenue journey that Module 1 opens.</p>
+    <div class="mh-journey"><span class="jn">Eligibility</span><span class="jar">→</span><span class="jn">Authorisation</span><span class="jar">→</span><span class="jn">Charge</span><span class="jar">→</span><span class="jn">Claim</span><span class="jar">→</span><span class="jn">Adjudication</span><span class="jar">→</span><span class="jn">Payment</span><span class="jar">→</span><span class="jn">Reconciliation</span></div>
+  </div>
+
+  <div class="tabs" id="m2tabs">
+    <div class="tab active" data-t="exec">Executive credit</div>
+    <div class="tab" data-t="payer">Payer scorecard</div>
+    <div class="tab" data-t="ageing">AR ageing</div>
+    <div class="tab" data-t="funnel">Claim funnel</div>
+    <div class="tab" data-t="denial">Denial &amp; short-pay</div>
+    <div class="tab" data-t="collect">Collection workbench</div>
+    <div class="tab" data-t="rca">RCA &amp; actions</div>
+  </div>
+  <div id="m2content"></div>`;
+
+  const C=el.querySelector('#m2content');
+  const tabsFn={
+    exec:()=>`
+      <div class="kgrid">
+        <div class="kpi"><div class="tag">BILL</div><div class="kl">Credit billed ${info('Total credit-revenue billed to payers and corporates in the period.')}</div><div class="kv">$24.0M</div><div class="kf">12,480 claims</div></div>
+        <div class="kpi accent-teal"><div class="tag">REAL</div><div class="kl">Realisation ${info('Realised (collected) credit revenue as a share of billed — the core cash-conversion metric.')}</div><div class="kv">62.5%</div><div class="kf warn">target 78%</div></div>
+        <div class="kpi accent-amber"><div class="tag">DSO</div><div class="kl">Days sales outstanding ${info('Average days to collect credit revenue. Higher DSO ties up working capital.')}</div><div class="kv">52 days</div><div class="kf dn">+6 vs target</div></div>
+        <div class="kpi accent-coral"><div class="tag">RISK</div><div class="kl">Denial + short-pay ${info('Combined value denied or paid below approved/billed — the recoverable revenue-protection opportunity.')}</div><div class="kv">$3.4M</div><div class="kf dn">$1.9M recoverable</div></div>
+      </div>
+      <div class="grid-2-1 mt20">
+        <div class="card">
+          <div class="card-h"><h3>Billed vs realised — expected cash</h3>${info('Twelve-week billed, realised and the forecast cash inflow from open claims.')}</div>
+          <div class="chart-wrap">${lineChart([
+            {data:trend(0.86,12,4),color:'#2F74D0',fill:true},
+            {data:trend(0.55,12,5),color:'#0E9F8E'},
+            {data:trend(0.62,12,6),color:'#6B5CF0',dash:true}
+          ],640,210,{max:1.0,labelEvery:2,labels:weeks(12),fmt:v=>'$'+(v*26).toFixed(0)+'M'})}</div>
+          <div class="legend"><span><i style="background:#2F74D0"></i>Billed</span><span><i style="background:#0E9F8E"></i>Realised</span><span><i style="background:#6B5CF0"></i>Forecast cash</span></div>
+        </div>
+        <div class="card"><div class="card-h"><h3>Where revenue sits</h3>${info('Split of billed credit revenue by current state.')}</div>
+          <div style="display:flex;justify-content:center;padding:8px 0">${donutMulti([{v:62,color:'#0E9F8E'},{v:24,color:'#DE8A2C'},{v:9,color:'#DE4C42'},{v:5,color:'#7E8CA3'}],150)}</div>
+          <div class="legend" style="justify-content:center"><span><i style="background:#0E9F8E"></i>Realised 62%</span><span><i style="background:#DE8A2C"></i>Outstanding 24%</span><span><i style="background:#DE4C42"></i>Denied/short 9%</span><span><i style="background:#7E8CA3"></i>In query 5%</span></div>
+        </div>
+      </div>`,
+    payer:()=>`
+      <div class="crumb"><span class="cur">Network</span><span class="sep">/</span><span>Payer</span><span class="sep">/</span><span>TPA</span><span class="sep">/</span><span>Claim</span><span class="sep">/</span><span>Claim line</span></div>
+      <div class="card">
+        <div class="card-h"><h3>Payer scorecard</h3>${info('Drill path: Network → Payer → TPA → Claim → Claim line. Ranked on realisation, TAT, denials and outstanding. Ask EDNS which payer is delaying cash.')}<span class="rt">5 payers</span></div>
+        <table class="tbl"><thead><tr><th>Payer</th><th class="num">Billed</th><th class="num">Approved</th><th class="num">Paid</th><th class="num">Outstanding</th><th class="num">Pay TAT</th><th class="num">Denial</th><th class="num">Short-pay</th><th class="num">Score</th></tr></thead><tbody>
+        ${payers.map(p=>`<tr class="rowlink" onclick="askPreset('Which payer is delaying our cash the most this month?')"><td><b>${p.n}</b></td><td class="num">$${p.billed}M</td><td class="num">$${p.appr}M</td><td class="num">$${p.paid}M</td><td class="num" style="color:${p.out>1.5?'var(--coral)':'var(--text-2)'}">$${p.out}M</td><td class="num">${p.tat}d</td><td class="num">${p.den}%</td><td class="num">${p.short}%</td><td class="num"><span class="pill ${p.score>=80?'teal':p.score>=65?'amber':'coral'}">${p.score}</span></td></tr>`).join('')}
+        </tbody></table>
+      </div>`,
+    ageing:()=>`
+      <div class="card">
+        <div class="card-h"><h3>AR ageing</h3>${info('Outstanding value by ageing bucket. Value shifting right signals collection risk and rising DSO.')}<span class="rt">Total outstanding $12.2M</span></div>
+        <div class="mt12">${bars(ageing.map(a=>({label:a.b+' days',val:a.v,disp:'$'+a.v+'M',color:['31–60','61–90','91–120','121–180','180+'].includes(a.b)?(a.b==='180+'||a.b==='121–180'?'var(--coral)':'var(--amber)'):'var(--teal)'})),3.4)}</div>
+      </div>
+      <div class="grid-2 mt16">
+        <div class="card"><div class="card-h"><h3>Top overdue payers</h3>${info('Payers holding the most aged outstanding value.')}</div><div class="mt12">${bars(payers.slice().sort((a,b)=>b.out-a.out).map(p=>({label:p.n,val:p.out,disp:'$'+p.out+'M',color:p.out>1.5?'var(--coral)':'var(--amber)'})),2.6)}</div></div>
+        <div class="card"><div class="card-h"><h3>Broken payment commitments</h3>${info('Accounts where the payer committed to pay but the promise date has passed — priority for escalation.')}</div>
+          <div class="ibox observe mt12"><div class="il">Escalate</div><div class="it">National Insurance — 3 commitments broken, $0.9M aged 90+ days. Escalate to contract owner.</div></div>
+          <div class="ibox predict"><div class="il">At risk</div><div class="it">WellnessTPA — query backlog rising, $0.6M likely to age past filing deadline within 12 days.</div></div>
+        </div>
+      </div>`,
+    funnel:()=>`
+      <div class="card">
+        <div class="card-h"><h3>Claim-process funnel</h3>${info('Value and volume at every stage from Billed to Reconciled. The drop between stages is where cash gets stuck.')}</div>
+        <div class="mt12">${funnel.map((f,i)=>`
+          <div class="hbar-row"><div class="hl">${f.s}</div><div class="hbar-track"><i style="width:${(f.v/24*100).toFixed(1)}%;background:${i>=4&&f.s==='Queried'?'var(--amber)':i>=6?'var(--teal)':'var(--blue)'}"></i></div><div class="hv" style="width:120px;text-align:right">$${f.v}M · ${fmtN(f.n)}</div></div>`).join('')}</div>
+        <div class="ibox observe mt16"><div class="il">Biggest leak</div><div class="it">$3.4M drops between <b>Approved</b> and <b>Paid</b> — driven by unallocated remittance and slow payer settlement. This is the single largest cash-release opportunity.</div></div>
+      </div>`,
+    denial:()=>`
+      <div class="grid-2">
+        <div class="card"><div class="card-h"><h3>Denial by category</h3>${info('Root-cause categories for denied claims. Preventable denials (eligibility, authorisation, documents) are the fastest to fix.')}</div>
+          <div class="mt12">${bars([{label:'Missing document',val:28,color:'var(--coral)'},{label:'Authorisation issue',val:22,color:'var(--coral)'},{label:'Late submission',val:16,color:'var(--amber)'},{label:'Tariff mismatch',val:14,color:'var(--amber)'},{label:'Duplicate claim',val:11,color:'var(--blue)'},{label:'Contract exclusion',val:9,color:'var(--text-3)'}],28,)}</div>
+          <div class="mini-stat mt12"><div class="ms">Preventable <b>66%</b></div><div class="ms">Contractual <b>34%</b></div></div>
+        </div>
+        <div class="card"><div class="card-h"><h3>Short-payment reasons</h3>${info('Why payments arrive below approved/billed value. Most are challengeable if caught quickly.')}</div>
+          <div class="mt12">${bars([{label:'Package deduction',val:31,color:'var(--amber)'},{label:'Tariff difference',val:24,color:'var(--amber)'},{label:'Unapproved service',val:18,color:'var(--coral)'},{label:'Discount error',val:15,color:'var(--blue)'},{label:'Tax treatment',val:12,color:'var(--text-3)'}],31)}</div>
+          <div class="mini-stat mt12"><div class="ms">Recovery rate <b>54%</b></div><div class="ms">Recoverable <b>$1.9M</b></div></div>
+        </div>
+      </div>
+      <div class="card mt16"><div class="card-h"><h3>Recommended corrective actions</h3>${info('Operational fixes ranked by impact, ready to orchestrate to an owner.')}</div>
+        <div class="ibox recommend mt12"><div class="il">Prevent</div><div class="it">Introduce payer-specific clean-claim validation for National Insurance — would prevent an estimated 41% of its denials.</div></div>
+        <div class="ibox recommend"><div class="il">Recover</div><div class="it">Auto-match remittance advice to claims to release $3.4M stuck between Approved and Paid.</div></div>
+      </div>`,
+    collect:()=>`
+      <div class="card">
+        <div class="card-h"><h3>Collection workbench</h3>${info('The prioritised worklist for collectors — every account with age, recovery probability, next action and owner. This is where insight becomes daily work.')}<span class="rt">Prioritised by recoverable value</span></div>
+        <table class="tbl"><thead><tr><th>Account</th><th>Payer</th><th class="num">Outstanding</th><th class="num">Age</th><th class="num">Recovery prob.</th><th>Next action</th><th>Owner</th></tr></thead><tbody>
+        <tr><td><b>CLM-48213</b></td><td>National Insurance</td><td class="num">$0.42M</td><td class="num">96d</td><td class="num"><span class="pill amber">61%</span></td><td>Escalate broken commitment</td><td>R. Menon</td></tr>
+        <tr><td><b>CLM-47788</b></td><td>WellnessTPA</td><td class="num">$0.31M</td><td class="num">78d</td><td class="num"><span class="pill teal">74%</span></td><td>Answer query before deadline</td><td>S. Pillai</td></tr>
+        <tr><td><b>CLM-49001</b></td><td>HealthFirst TPA</td><td class="num">$0.28M</td><td class="num">44d</td><td class="num"><span class="pill teal">82%</span></td><td>Resubmit with document</td><td>A. Rao</td></tr>
+        <tr><td><b>CLM-46550</b></td><td>National Insurance</td><td class="num">$0.24M</td><td class="num">112d</td><td class="num"><span class="pill coral">38%</span></td><td>Contract dispute review</td><td>Finance lead</td></tr>
+        </tbody></table>
+        <div class="mt16"><button class="btn primary" onclick="toast('4 collection tasks assigned with SLA')">Assign all with SLA</button></div>
+      </div>`,
+    rca:()=>rcaBlock('module2')
+  };
+  bindTabs(el.querySelector('#m2tabs'),C,tabsFn);
+};
+
+/* ------- shared helpers for modules ------- */
+function bindTabs(tabsEl,contentEl,fns){
+  const render=t=>{contentEl.innerHTML=fns[t]();};
+  tabsEl.querySelectorAll('.tab').forEach(tb=>tb.addEventListener('click',()=>{tabsEl.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));tb.classList.add('active');render(tb.dataset.t);}));
+  render(tabsEl.querySelector('.tab.active').dataset.t);
+}
+function trend(base,n,seed){const r=seedRand(seed*77+3);const out=[];let v=base*0.8;for(let i=0;i<n;i++){v+=(r()-0.42)*0.06;v=Math.max(0.2,Math.min(1,v));out.push(+(base*0.6+v*0.5).toFixed(3));}out[n-1]=base;return out;}
+function weeks(n){const out=[];for(let i=n;i>0;i--)out.push('W-'+i);out[n-1]='Now';return out;}
+function heatmap(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat'];const r=seedRand(99);let h='<div class="heat">';
+  h+='<div class="hlab"></div>';for(let hr=8;hr<20;hr++)h+=`<div class="hcol">${hr}</div>`;
+  days.forEach(d=>{h+=`<div class="hlab">${d}</div>`;for(let hr=8;hr<20;hr++){const peak=(hr>=10&&hr<=12)||(hr>=16&&hr<=18);let v=r()*0.5+(peak?0.45:0.15);v=Math.min(1,v);const col=v>0.85?'#DE4C42':v>0.6?'#0E9F8E':v>0.35?'#7CC9BC':'#E1F5F1';const txt=v>0.6?'#fff':'#4A6B65';h+=`<div class="hc" style="background:${col};color:${txt}" title="${d} ${hr}:00 — ${Math.round(v*100)}% fill">${Math.round(v*100)}</div>`;}});
+  h+='</div>';return h;
+}
+function rcaBlock(mod){
+  const trees = mod==='module1'? [
+    {sym:'Low slot utilisation',causes:['Excess slots published','Doctor cancellation','Long booking lead time','Digital-booking journey failure'],val:'$0.28M',rec:'Consolidate low-fill sessions; release blocked slots earlier',owner:'Schedule owner'},
+    {sym:'Low doctor productivity',causes:['Late doctor arrival','Gaps between appointments','Registration delay','Queue not released on time'],val:'$0.19M',rec:'Rebalance queue; tighten session-start adherence',owner:'OPD manager'},
+    {sym:'Payout variance',causes:['Contract-version mismatch','Missing service attribution','Payer receipt not allocated','Cancelled service included'],val:'$0.31M',rec:'Resolve attribution before payout closure',owner:'Revenue integrity'}
+  ] : [
+    {sym:'Delayed realisation',causes:['Late claim submission','Missing documents','Unanswered payer query','Unallocated remittance'],val:'$3.4M',rec:'Auto-match remittance; assign payer-specific owners',owner:'AR lead'},
+    {sym:'High denial rate',causes:['Eligibility not verified','Pre-authorisation not obtained','Late submission','Missing document'],val:'$1.6M',rec:'Payer-specific clean-claim validation before submission',owner:'Billing lead'},
+    {sym:'High ageing',causes:['Slow payer','Weak follow-up','Query backlog','Broken payer commitment'],val:'$2.1M',rec:'Prioritise high-value near-deadline claims; escalate commitments',owner:'Collection team'}
+  ];
+  return `<div class="card"><div class="card-h"><h3>Root cause → recommendation → action</h3>${info('Every symptom opens into ranked root causes, the financial impact, a recommended operational action and the accountable owner. This is the six-layer model made actionable.')}</div>
+    ${trees.map((t,i)=>`<div class="act" style="border-left:3px solid ${i===0?'var(--coral)':i===1?'var(--amber)':'var(--violet)'}">
+      <div class="act-h"><div class="ah-t">${t.sym}</div><span class="pill coral" style="margin-left:auto">${t.val} at risk</span></div>
+      <div class="act-b"><b>Ranked root causes:</b> ${t.causes.map((c,j)=>`<span class="pill gray" style="margin:2px">${j+1}. ${c}</span>`).join('')}</div>
+      <div class="act-b mt12"><b>Recommended action:</b> ${t.rec}</div>
+      <div class="act-f"><span>Owner: <b>${t.owner}</b></span><span>SLA: <b>48h</b></span><span class="rec">Expected recovery ${t.val}</span><button class="btn primary" style="height:32px;margin-left:auto;font-size:12px" onclick="toast('Action orchestrated to ${t.owner}')">Orchestrate</button></div>
+    </div>`).join('')}
+  </div>`;
+}
+</script>
+
+<script>
+/* ================= PROCESS EXPLORER ================= */
+RENDER.processes = function(el){
+  el.innerHTML=`
+  <div class="sec"><h2>126 Process Explorer</h2>${info('Every process in the operating model, grouped into the nine solution groups. Each carries live cycle time, target, SLA breach, risk and value from the dataset. Filter by group or search.')}<span class="sub">${P.length} processes · 9 groups</span>
+    <div class="right"><select id="grpFilter" class="btn" style="padding:0 12px"><option value="">All groups</option>${D.groups.map(g=>`<option>${g.name}</option>`).join('')}</select></div>
+  </div>
+  <div class="card"><table class="tbl" id="procTable"><thead><tr><th>Process</th><th>Group</th><th>Department</th><th class="num">Transactions</th><th class="num">Cycle</th><th class="num">Target</th><th class="num">SLA breach</th><th class="num">High-risk</th><th class="num">Value</th><th>Status</th></tr></thead><tbody id="procBody"></tbody></table></div>`;
+  const body=el.querySelector('#procBody');
+  function draw(filter){
+    body.innerHTML = P.filter(p=>!filter||p.group===filter).map(p=>`
+      <tr class="rowlink" onclick="askPreset('Explain the ${p.name} process and what is driving its delays')">
+        <td><b>${p.name}</b></td><td><span class="pill gray">${p.group.split(' ')[0]}</span></td><td>${p.dept}</td>
+        <td class="num">${fmtN(p.tx)}</td><td class="num">${p.avgCyc}m</td><td class="num">${p.avgTgt}m</td>
+        <td class="num" style="color:${slaColor(p.breachPct)}">${pct(p.breachPct)}</td><td class="num">${p.high}</td>
+        <td class="num">$${(p.valM*1000).toFixed(0)}k</td><td>${statusPill(p.breachPct)}</td></tr>`).join('');
+  }
+  draw('');
+  el.querySelector('#grpFilter').addEventListener('change',e=>draw(e.target.value));
+};
+
+/* ================= OBJECTIVES & KPIS ================= */
+RENDER.objectives = function(el){
+  const objs=D.objectives;
+  const cascade=[
+    {lvl:'Business',kpi:'Hospital operating score',target:'≥ 80',actual:'71',owner:'COO',stat:'amber'},
+    {lvl:'Function',kpi:'Credit realisation %',target:'≥ 78%',actual:'62.5%',owner:'Revenue-cycle head',stat:'coral'},
+    {lvl:'Function',kpi:'Slot &amp; room utilisation',target:'≥ 85%',actual:'80.4%',owner:'Operations head',stat:'amber'},
+    {lvl:'Department',kpi:'OPD waiting time',target:'≤ 70m',actual:'92m',owner:'OPD manager',stat:'coral'},
+    {lvl:'Department',kpi:'Denial rate',target:'≤ 4%',actual:'6.4%',owner:'Billing manager',stat:'coral'},
+    {lvl:'Process',kpi:'Charge-capture SLA',target:'≥ 90%',actual:'37.7%',owner:'Charge owner',stat:'coral'},
+    {lvl:'Process',kpi:'Pre-auth TAT',target:'≤ 60m',actual:'69m',owner:'Insurance desk',stat:'amber'}
+  ];
+  el.innerHTML=`
+  <div class="sec"><h2>Business objective performance</h2>${info('Six hospital-wide objectives, each scored 0–100 by rolling up the value-at-risk and SLA performance of the processes that drive it. This is the strategic scoreboard for business heads.')}</div>
+  <div class="grid-3">
+    ${objs.map((o,i)=>{const sc=[71,68,64,83,87,66][i]||70;const col=['#2F74D0','#0E9F8E','#DE8A2C','#6B5CF0','#DE4C42','#48A0E8'][i];return `
+    <div class="card"><div class="card-h"><h3>${o.name}</h3></div>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:6px"><div class="ring" style="width:76px;height:76px">${ring(sc,col,76)}<div class="rv" style="font-size:19px">${sc}</div></div>
+      <div><div style="font-size:12px;color:var(--text-3)">Value influenced</div><div style="font-size:20px;font-weight:700">${fmtM(o.valM)}</div><div style="font-size:11.5px;color:${sc>=80?'var(--teal)':sc>=65?'var(--amber)':'var(--coral)'};font-weight:600;margin-top:2px">${sc>=80?'On track':sc>=65?'Watch':'Below target'}</div></div></div>
+    </div>`;}).join('')}
+  </div>
+  <div class="sec"><h2>Target cascade &amp; accountability</h2>${info('Targets cascade from business goal to function, department and process — each with an owner and a live actual. This turns dashboards into performance management: every number has a commitment behind it.')}<span class="sub">Business → Function → Department → Process</span></div>
+  <div class="card"><table class="tbl"><thead><tr><th>Level</th><th>KPI</th><th>Target</th><th>Actual</th><th>Owner</th><th>Status</th></tr></thead><tbody>
+  ${cascade.map(c=>`<tr><td><span class="pill ${c.lvl==='Business'?'violet':c.lvl==='Function'?'blue':c.lvl==='Department'?'amber':'gray'}">${c.lvl}</span></td><td><b>${c.kpi}</b></td><td>${c.target}</td><td class="num">${c.actual}</td><td>${c.owner}</td><td>${c.stat==='coral'?'<span class="pill coral"><span class="d"></span>Below</span>':c.stat==='amber'?'<span class="pill amber"><span class="d"></span>At risk</span>':'<span class="pill teal"><span class="d"></span>Met</span>'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+};
+
+/* ================= RCA & RECOMMENDATIONS ================= */
+RENDER.rca = function(el){
+  el.innerHTML=`
+  <div class="sec"><h2>Root cause analysis across the network</h2>${info('The dominant operational root causes behind delays and leakage, aggregated from every flagged transaction. Fixing the top causes lifts many processes at once.')}</div>
+  <div class="grid-2-1">
+    <div class="card"><div class="card-h"><h3>Root causes by frequency</h3>${info('How often each root cause appears across all flagged transactions in the dataset.')}</div>
+      <div class="mt12">${bars(D.rootcauses.map(r=>({label:r.cause,val:r.n,disp:fmtN(r.n),color:r.n>4000?'var(--coral)':r.n>3000?'var(--amber)':'var(--blue)'})),4800)}</div>
+    </div>
+    <div class="card"><div class="card-h"><h3>Impact split</h3>${info('Preventable causes (process/data/handoff) vs structural (capacity). Preventable is where quick wins live.')}</div>
+      <div style="display:flex;justify-content:center;padding:10px 0">${donutMulti([{v:60,color:'#DE4C42'},{v:40,color:'#DE8A2C'}],140)}</div>
+      <div class="legend" style="justify-content:center"><span><i style="background:#DE4C42"></i>Preventable 60%</span><span><i style="background:#DE8A2C"></i>Capacity 40%</span></div>
+    </div>
+  </div>
+  <div class="sec"><h2>Recommendations ranked by impact</h2>${info('Each recommendation is operational and non-clinical, carries an expected recovery and an owner, and can be orchestrated to the Action Centre in one click.')}</div>
+  <div class="card">
+  ${[
+    {t:'Auto-match remittance advice to claims',d:'Releases value stuck between Approved and Paid; largest single cash opportunity.',v:'$3.4M',o:'AR lead',rc:'Late approval / dependency'},
+    {t:'Introduce payer-specific clean-claim validation',d:'Prevent the majority of preventable denials before submission.',v:'$1.6M',o:'Billing lead',rc:'Incomplete mandatory data'},
+    {t:'Consolidate low-utilisation OPD/OT sessions',d:'Reduce idle room and OT cost; redeploy capacity to high-demand specialties.',v:'$0.62M',o:'Operations head',rc:'Capacity mismatch'},
+    {t:'Resolve charge attribution before payout closure',d:'Eliminate payout exceptions and unbilled doctor-attributed services.',v:'$0.31M',o:'Revenue integrity',rc:'Owner handoff delay'}
+  ].map((r,i)=>`<div class="act"><div class="act-h"><span class="pill ${i===0?'coral':'amber'}">#${i+1}</span><div class="ah-t">${r.t}</div><span class="pill violet" style="margin-left:auto">${r.rc}</span></div><div class="act-b">${r.d}</div><div class="act-f"><span>Owner <b>${r.o}</b></span><span class="rec">Expected recovery ${r.v}</span><button class="btn primary" style="height:32px;font-size:12px;margin-left:auto" onclick="toast('Orchestrated to ${r.o}')">Orchestrate</button></div></div>`).join('')}
+  </div>`;
+};
+
+/* ================= ALERTS ================= */
+RENDER.alerts = function(el){
+  const alerts=[
+    {t:'National Insurance — 3 payment commitments broken',d:'$0.9M aged 90+ days across 14 claims. Escalate to contract owner before filing deadline.',sev:'high',time:'2m ago',m:'Module 2'},
+    {t:'Charge-capture backlog above threshold',d:'$0.36M unbilled in OPD; batch-based work queue is the primary driver.',sev:'high',time:'8m ago',m:'Module 2'},
+    {t:'Cardiology approaching capacity ceiling',d:'Demand 512 vs capacity 560 this week — predicted overflow within 6 days.',sev:'med',time:'14m ago',m:'Module 1'},
+    {t:'Gastroenterology slot utilisation below target',d:'69% utilisation — two afternoon sessions are candidates for consolidation.',sev:'med',time:'22m ago',m:'Module 1'},
+    {t:'WellnessTPA query backlog rising',d:'$0.6M likely to age past deadline within 12 days without response.',sev:'med',time:'31m ago',m:'Module 2'},
+    {t:'Dr Iyer payout exception detected',d:'Missing procedure attribution worth $0.11M — resolve before payout closure.',sev:'high',time:'44m ago',m:'Module 1'},
+    {t:'Data quality — 3 processes with missing timestamps',d:'Sample Transport, Meal Delivery, Linen Request feeds incomplete; RCA reliability reduced.',sev:'low',time:'1h ago',m:'Governance'}
+  ];
+  el.innerHTML=`
+  <div class="sec"><h2>Proactive alerts</h2>${info('Threshold, prediction and SLA-breach alerts routed to the right owner and channel. This is how heads are told what matters without watching dashboards. Digest mode summarises top exceptions at shift start.')}<span class="sub">7 active · routed by role &amp; severity</span>
+    <div class="right"><button class="btn" onclick="toast('Digest sent to your inbox')">Send me a digest</button></div></div>
+  <div class="card">
+  ${alerts.map(a=>`<div class="alert-row"><div class="ab ${a.sev}"></div><div style="flex:1"><div class="at">${a.t}</div><div class="ad"><span class="pill gray">${a.m}</span> ${a.d}</div></div><div class="am"><div class="atime">${a.time}</div><div style="margin-top:6px">${a.sev==='high'?'<span class="pill coral">High</span>':a.sev==='med'?'<span class="pill amber">Medium</span>':'<span class="pill blue">Low</span>'}</div><button class="btn" style="height:28px;font-size:11px;margin-top:8px" onclick="nav('actions')">Assign</button></div></div>`).join('')}
+  </div>`;
+};
+
+/* ================= ACTION CENTRE ================= */
+RENDER.actions = function(el){
+  const acts=[
+    {t:'Auto-match remittance to claims',o:'AR lead',sla:'24h',state:'In progress',exp:'$3.4M',act:'$1.1M',stat:'blue'},
+    {t:'Escalate broken commitments — National Insurance',o:'Contract owner',sla:'48h',state:'Assigned',exp:'$0.9M',act:'$0.0M',stat:'amber'},
+    {t:'Clear OPD charge-capture backlog',o:'Ward pharmacy',sla:'12h',state:'In progress',exp:'$0.36M',act:'$0.21M',stat:'blue'},
+    {t:'Consolidate Gastroenterology sessions',o:'Operations head',sla:'72h',state:'Assigned',exp:'$0.14M',act:'$0.0M',stat:'amber'},
+    {t:'Resolve Dr Iyer payout attribution',o:'Revenue integrity',sla:'48h',state:'Completed',exp:'$0.11M',act:'$0.11M',stat:'teal'},
+    {t:'Payer-specific clean-claim validation',o:'Billing lead',sla:'5d',state:'Assigned',exp:'$1.6M',act:'$0.0M',stat:'amber'}
+  ];
+  const tot=acts.reduce((a,x)=>a+parseFloat(x.exp.replace(/[$M]/g,'')),0);
+  const rec=acts.reduce((a,x)=>a+parseFloat(x.act.replace(/[$M]/g,'')),0);
+  el.innerHTML=`
+  <div class="kgrid">
+    <div class="kpi"><div class="tag">OPEN</div><div class="kl">Open actions ${info('Tasks created from recommendations, each with an owner, SLA and tracked recovery.')}</div><div class="kv">12</div><div class="kf warn">4 approaching SLA</div></div>
+    <div class="kpi accent-teal"><div class="tag">EXP</div><div class="kl">Expected recovery ${info('Total financial benefit expected if all open actions close successfully.')}</div><div class="kv">$${tot.toFixed(1)}M</div><div class="kf up">across 12 actions</div></div>
+    <div class="kpi accent-violet"><div class="tag">REAL</div><div class="kl">Recovery realised ${info('Value actually recovered and verified from completed and in-progress actions — proof of impact.')}</div><div class="kv">$${rec.toFixed(1)}M</div><div class="kf up">verified</div></div>
+    <div class="kpi accent-amber"><div class="tag">SLA</div><div class="kl">On-time closure ${info('Share of actions closed within their SLA — the accountability metric for owners.')}</div><div class="kv">78%</div><div class="kf warn">target 90%</div></div>
+  </div>
+  <div class="sec"><h2>Action tray</h2>${info('Every action carries owner, SLA, expected recovery and actual recovery. An alert without an owner and closure tracking is not shipped — this is where insight becomes verified outcome.')}</div>
+  <div class="card"><table class="tbl"><thead><tr><th>Action</th><th>Owner</th><th>SLA</th><th>State</th><th class="num">Expected</th><th class="num">Recovered</th></tr></thead><tbody>
+  ${acts.map(a=>`<tr><td><b>${a.t}</b></td><td>${a.o}</td><td>${a.sla}</td><td><span class="pill ${a.stat}">${a.state}</span></td><td class="num">${a.exp}</td><td class="num" style="color:${a.act!=='$0.0M'?'var(--teal)':'var(--text-3)'}">${a.act}</td></tr>`).join('')}
+  </tbody></table></div>`;
+};
+
+/* ================= REPORTS & COMPLIANCE ================= */
+RENDER.reports = function(el){
+  const templates={
+    'Doctor &amp; OPD (Module 1)':['Doctor Contribution &amp; Payout Statement','Specialty Utilisation &amp; Revenue Review','Appointment &amp; Slot Utilisation','No-Show &amp; Cancellation Analysis','Room &amp; OT Utilisation','Revenue-Leakage Report'],
+    'Revenue cycle (Module 2)':['Monthly Payer Performance Review','AR Ageing &amp; Collection Report','Denial &amp; Short-Payment Analysis','Claim-Funnel Status','Cash-Realisation Forecast','Corporate-Credit Profitability'],
+    'Compliance &amp; governance':['Accreditation-Readiness Pack','SOP-Compliance Report','Audit-Observation &amp; Closure','Licence-Expiry &amp; Renewal','Operational Risk Register'],
+    'Executive &amp; board':['Hospital Operating-Score Report','Monthly Operations Review Pack','Board Governance Pack','Multi-Hospital Benchmark','Improvement &amp; ROI Report']
+  };
+  el.innerHTML=`
+  <div class="tabs" id="rtabs">
+    <div class="tab active" data-t="gallery">Template gallery</div>
+    <div class="tab" data-t="builder">AI report builder</div>
+    <div class="tab" data-t="schedule">Schedule &amp; share</div>
+    <div class="tab" data-t="compliance">Compliance packs</div>
+  </div>
+  <div id="rcontent"></div>`;
+  const C=el.querySelector('#rcontent');
+  const fns={
+    gallery:()=>`
+      <div class="sec" style="margin-top:6px"><h2>Readymade report templates</h2>${info('Pre-wired, parameterised reports for every use case at business, module, function, department and process level. One click to generate; download as PDF, Word, Excel or PowerPoint, or share securely.')}<span class="sub">Grouped by function · fully parameterised</span></div>
+      ${Object.keys(templates).map(cat=>`<div class="card mt16"><div class="card-h"><h3>${cat}</h3></div><div class="grid-3 mt12">${templates[cat].map(t=>`<div class="tmpl" onclick="toast('Generating: ${t.replace(/&amp;/g,'and')}')"><div class="dl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><div class="tt">${t}</div><div class="td">Period, facility, specialty &amp; payer parameterised</div><div class="tf"><span class="pill gray">PDF</span><span class="pill gray">Excel</span><span class="pill gray">PPTX</span></div></div>`).join('')}</div></div>`).join('')}`,
+    builder:()=>`
+      <div class="sec" style="margin-top:6px"><h2>AI report builder</h2>${info('Describe the report in plain language. EDNS assembles it from the governed KPIs, trendlines, RCA and recommendations — traceable to the underlying events, never free-text guessing. Save any generated report back as a reusable template.')}</div>
+      <div class="card"><div class="card-h"><h3>Describe the report you need</h3></div>
+      <div class="mt12" style="display:flex;flex-direction:column;gap:10px">
+      ${['Build a board pack on last quarter revenue leakage across all facilities, ranked by specialty, with root causes and actions taken','Create a payer review for National Insurance covering approval TAT, denials, short payments and outstanding, with recommended escalations','Doctor contribution and payout report for Cardiology this month with unbilled-service exceptions'].map(q=>`<button class="chip" data-q="${q.replace(/"/g,'&quot;')}" onclick="askPreset(this.dataset.q)">${q}<div class="cm">→ generates a formatted, downloadable report</div></button>`).join('')}
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;gap:10px"><input class="btn" style="flex:1;padding:0 14px" placeholder="Or type your own report request…" onkeydown="if(event.key==='Enter'){toast('Assembling report from live data…')}"><button class="btn primary" onclick="toast('Assembling report from live data…')">Generate</button></div>
+      </div>`,
+    schedule:()=>`
+      <div class="sec" style="margin-top:6px"><h2>Schedule &amp; share</h2>${info('Generate now or schedule recurring reports that feed morning huddles, monthly payer reviews and board meetings. Share via secure, access-controlled, expiring links or push to your document system.')}</div>
+      <div class="card"><table class="tbl"><thead><tr><th>Report</th><th>Cadence</th><th>Recipients</th><th>Format</th><th>Next run</th><th>Status</th></tr></thead><tbody>
+      <tr><td><b>Monthly Payer Performance Review</b></td><td>Monthly</td><td>Revenue-cycle head, CFO</td><td>PDF + Excel</td><td>1 Aug</td><td><span class="pill teal">Active</span></td></tr>
+      <tr><td><b>Daily Operations Huddle Pack</b></td><td>Daily 7am</td><td>COO, dept managers</td><td>PDF</td><td>Tomorrow</td><td><span class="pill teal">Active</span></td></tr>
+      <tr><td><b>AR Ageing &amp; Collection</b></td><td>Weekly</td><td>Collection team</td><td>Excel</td><td>Monday</td><td><span class="pill teal">Active</span></td></tr>
+      <tr><td><b>Board Governance Pack</b></td><td>Quarterly</td><td>Board</td><td>PPTX</td><td>30 Sep</td><td><span class="pill amber">Draft</span></td></tr>
+      </tbody></table><div class="mt16"><button class="btn primary" onclick="toast('New schedule created')">+ New schedule</button></div></div>`,
+    compliance:()=>`
+      <div class="sec" style="margin-top:6px"><h2>Compliance &amp; regulatory packs</h2>${info('Reports for external compliance — accreditation, licensing, payer contracts and audit. Every report is versioned, time-stamped and carries a full access/download/share audit trail with provenance to the source data.')}</div>
+      <div class="grid-2">
+        <div class="card"><div class="card-h"><h3>Accreditation readiness</h3>${info('Evidence assembled to the format a reviewing body expects.')}</div>
+          <div class="mt12">${bars([{label:'SOP compliance',val:88,disp:'88%',color:'var(--teal)'},{label:'Audit closure',val:74,disp:'74%',color:'var(--amber)'},{label:'Credential compliance',val:91,disp:'91%',color:'var(--teal)'},{label:'Evidence completeness',val:92,disp:'92%',color:'var(--teal)'}],100)}</div>
+          <button class="btn primary mt16" onclick="toast('Accreditation pack generated')">Generate accreditation pack</button></div>
+        <div class="card"><div class="card-h"><h3>Audit trail</h3>${info('Who generated, viewed, downloaded or shared each report, and the data snapshot it used.')}</div>
+          <table class="tbl mt12"><thead><tr><th>Report</th><th>User</th><th>Action</th><th>When</th></tr></thead><tbody>
+          <tr><td>Payer Review</td><td>A. Kumar</td><td>Downloaded</td><td>09:41</td></tr>
+          <tr><td>Board Pack</td><td>S. Nair</td><td>Shared (link)</td><td>08:12</td></tr>
+          <tr><td>AR Ageing</td><td>R. Menon</td><td>Generated</td><td>07:55</td></tr>
+          </tbody></table></div>
+      </div>`
+  };
+  bindTabs(el.querySelector('#rtabs'),C,fns);
+};
+
+/* ================= DATA QUALITY & AUDIT ================= */
+RENDER.quality = function(el){
+  el.innerHTML=`
+  <div class="kgrid">
+    <div class="kpi accent-teal"><div class="tag">DQ</div><div class="kl">Data quality score ${info('Composite of completeness, timeliness and validity across all ingested feeds.')}</div><div class="kv">92.5%</div><div class="kf up">+1.2%</div></div>
+    <div class="kpi"><div class="tag">FEEDS</div><div class="kl">Source feeds connected ${info('HIS, ERP, LIS, RIS, HRMS, finance, insurance and facility systems standardised through the data fabric.')}</div><div class="kv">11</div><div class="kf up">all healthy</div></div>
+    <div class="kpi accent-amber"><div class="tag">GAPS</div><div class="kl">Feeds with gaps ${info('Feeds missing timestamps or reason codes — these silently reduce RCA and report reliability.')}</div><div class="kv">3</div><div class="kf warn">flagged for fix</div></div>
+    <div class="kpi accent-violet"><div class="tag">RBAC</div><div class="kl">Access-controlled entities ${info('Dashboards, reports and actions scoped by role, facility and data sensitivity — least privilege by default.')}</div><div class="kv">100%</div><div class="kf up">enforced</div></div>
+  </div>
+  <div class="grid-2 mt20">
+    <div class="card"><div class="card-h"><h3>Data completeness by group</h3>${info('Completeness of mandatory fields and timestamps per solution group.')}</div>
+      <div class="mt12">${bars(D.groups.map(g=>({label:g.name.split(' ')[0]+' '+(g.name.split(' ')[1]||''),val:88+Math.round(seedRand(g.id)()*11),disp:(88+Math.round(seedRand(g.id)()*11))+'%',color:'var(--teal)'})),100)}</div>
+    </div>
+    <div class="card"><div class="card-h"><h3>Governance &amp; security</h3>${info('The governance controls that let reports safely leave the building for external compliance.')}</div>
+      <div class="ibox compare mt12"><div class="il">Role-based access</div><div class="it">Every surface scoped to role, facility and sensitivity. External report recipients get masked/redacted fields.</div></div>
+      <div class="ibox recommend"><div class="il">Lineage &amp; provenance</div><div class="it">Every KPI traces to its definition and underlying events. Reports are versioned and time-stamped for audit defence.</div></div>
+      <div class="ibox predict"><div class="il">Attention</div><div class="it">3 support-service feeds missing timestamps — assign to integration owner to restore full RCA reliability.</div></div>
+    </div>
+  </div>`;
+};
+</script>
+
+<script>
+/* ================= AI QUERY ENGINE ================= */
+function openAI(){document.getElementById('aiOverlay').classList.add('on');document.getElementById('aiPanel').classList.add('on');if(!aiStarted){renderSuggestions();aiStarted=true;}setTimeout(()=>document.getElementById('aiInput').focus(),300);}
+function closeAI(){document.getElementById('aiOverlay').classList.remove('on');document.getElementById('aiPanel').classList.remove('on');}
+let aiStarted=false;
+
+const SUGGESTIONS=[
+  {q:'Why is Cardiology slot utilisation down this week?',m:'Module 1 · Utilisation'},
+  {q:'Which payer is delaying our cash the most this month?',m:'Module 2 · Realisation'},
+  {q:'Show Dr Rao contribution after payout and any unbilled services',m:'Module 1 · Payout'},
+  {q:'What is stuck between claim submission and payment?',m:'Module 2 · Claim funnel'},
+  {q:'Where are we losing revenue in OPD?',m:'Module 1 · Leakage'},
+  {q:'What is driving our denial rate and how do we cut it?',m:'Module 2 · Denials'}
+];
+function renderSuggestions(){
+  document.getElementById('aiBody').innerHTML=`
+  <div class="ai-sug">Try a question — both modules</div>
+  ${SUGGESTIONS.map(s=>`<button class="chip" onclick="askPreset(this.dataset.q)" data-q="${s.q.replace(/"/g,'&quot;')}">${s.q}<div class="cm">${s.m}</div></button>`).join('')}`;
+}
+
+/* Answer knowledge base — six-layer cards grounded in real data */
+const ANSWERS = {
+  cardiology_util:{
+    match:['cardiology','slot','utilisation','utilization'],
+    q:'Why is Cardiology slot utilisation down this week?',
+    kpis:[{v:'88%',l:'Slot utilisation'},{v:'512',l:'Demand'},{v:'560',l:'Capacity'}],
+    spark:[0.72,0.78,0.83,0.8,0.75,0.7,0.68],sc:'#DE8A2C',
+    observe:'Cardiology slot utilisation is <b>88%</b> this week against a network target of <b>≥85%</b> — but it has slipped from 93% two weeks ago, and 48 slots went unused.',
+    compare:'That is <b>4 points below</b> its own 4-week average and the steepest weekly drop of any specialty. Gastroenterology (69%) is structurally lower, but Cardiology is the one <b>moving in the wrong direction</b>.',
+    explain:'Primary driver is <b>doctor cancellation</b> on two Thursday sessions (Dr Rao), compounded by <b>late approval / dependency</b> delays releasing follow-up slots. Both appear in the flagged transactions for OPD Queue Management (SLA breach 62.2%).',
+    predict:'If the Thursday pattern repeats, utilisation is forecast to fall to <b>~84%</b> next week and tip below target, leaving ~70 slots unused.',
+    recommend:'Release the blocked follow-up slots earlier and backfill the two cancelled Thursday sessions from the high-demand waiting list. Apply risk-based reminders to protect attendance.',
+    owner:'Schedule owner',rec:'~$0.09M recoverable slot value'
+  },
+  payer_delay:{
+    match:['payer','delay','cash','delaying','slow'],
+    q:'Which payer is delaying our cash the most this month?',
+    kpis:[{v:'National Ins.',l:'Slowest payer'},{v:'52d',l:'Pay TAT'},{v:'$2.5M',l:'Outstanding'}],
+    spark:[0.4,0.45,0.5,0.58,0.62,0.68,0.72],sc:'#DE4C42',
+    observe:'<b>National Insurance</b> is delaying the most cash: <b>$2.5M outstanding</b> at a payment TAT of <b>52 days</b> and a payer score of just 58.',
+    compare:'Its TAT is <b>28 days worse</b> than CorporateShield (24d) and its denial rate (8.9%) is the highest of any payer. It alone accounts for roughly <b>a third</b> of network outstanding.',
+    explain:'Root causes: <b>unanswered payer queries</b>, <b>3 broken payment commitments</b>, and <b>unallocated remittance</b> — the same "late approval / dependency" pattern that dominates the flagged AR transactions.',
+    predict:'Without escalation, <b>$0.9M aged 90+ days</b> is likely to cross the filing deadline within ~2 weeks and become at-risk of write-off.',
+    recommend:'Assign a National-Insurance-specific collection owner, escalate the 3 broken commitments to the contract owner, and auto-match its remittance to release allocated-but-unposted receipts.',
+    owner:'AR lead / Contract owner',rec:'$2.5M outstanding · $0.9M urgent'
+  },
+  doctor_contrib:{
+    match:['rao','doctor','contribution','payout','unbilled'],
+    q:'Show Dr Rao contribution after payout and unbilled services',
+    kpis:[{v:'$1.43M',l:'Contribution'},{v:'$0.71M',l:'Payout'},{v:'$0.31M',l:'Outstanding'}],
+    spark:[0.6,0.62,0.65,0.63,0.66,0.68,0.67],sc:'#0E9F8E',
+    observe:'Dr Rao (Cardiology) generated <b>$2.14M</b> revenue, with a consultancy payout of <b>$0.71M</b>, leaving a <b>hospital contribution of $1.43M</b> at 88% utilisation across 42 sessions.',
+    compare:'Contribution is <b>healthy vs peers</b>, but payer-outstanding of <b>$0.31M</b> is above the doctor-scorecard median, and a <b>$0.05M discount</b> was applied incorrectly against a payout line.',
+    explain:'The outstanding traces to <b>National Insurance claims</b> not yet realised; the payout exception is an <b>incorrectly applied discount</b> flagged in the payout reconciliation.',
+    predict:'On the current realised basis, ~$0.18M of the outstanding is expected to convert within 30 days; the remainder is tied to the slow-payer risk above.',
+    recommend:'Reverse the incorrect discount and recalculate the payout share before closure; prioritise Dr Rao\'s National Insurance claims in the collection workbench.',
+    owner:'Revenue integrity',rec:'$0.05M exception · $0.31M outstanding'
+  },
+  claim_stuck:{
+    match:['stuck','claim','submission','payment','funnel'],
+    q:'What is stuck between claim submission and payment?',
+    kpis:[{v:'$3.4M',l:'Stuck value'},{v:'Approved→Paid',l:'Biggest gap'},{v:'8,020',l:'Claims approved'}],
+    spark:[0.5,0.55,0.6,0.58,0.62,0.65,0.63],sc:'#DE8A2C',
+    observe:'The largest blockage is between <b>Approved ($15.8M)</b> and <b>Paid ($12.4M)</b> — <b>$3.4M</b> is approved but not yet collected.',
+    compare:'This gap is bigger than the Submitted→Acknowledged and Queried drops combined. Volume-wise, 1,710 approved claims have no matching receipt posted.',
+    explain:'Driven by <b>unallocated remittance</b> and <b>slow payer settlement</b> — payments have often arrived at the bank but are not matched to claims, so they show as outstanding.',
+    predict:'Auto-matching remittance would reclassify an estimated <b>$3.4M</b> from outstanding to realised, cutting DSO from 52 toward the mid-40s.',
+    recommend:'Turn on automated remittance-to-claim matching and clear the posting backlog; escalate the genuinely unpaid residual to payer-specific owners.',
+    owner:'AR lead',rec:'$3.4M cash release'
+  },
+  opd_leak:{
+    match:['losing','revenue','opd','leakage','leak'],
+    q:'Where are we losing revenue in OPD?',
+    kpis:[{v:'$0.62M',l:'OPD leakage'},{v:'62.3%',l:'Charge breach'},{v:'1,247',l:'Unused slots'}],
+    spark:[0.45,0.5,0.55,0.6,0.58,0.62,0.64],sc:'#DE4C42',
+    observe:'OPD revenue leakage is <b>~$0.62M</b>, concentrated in <b>charge-capture delay</b> (OPD Billing Closure SLA breach 62.2%) and <b>unused slots</b> (1,247).',
+    compare:'Charge-capture is among the <b>worst-performing</b> revenue processes; its breach rate exceeds the network average, and unbilled value is the single largest OPD leak.',
+    explain:'The dominant root cause is <b>batch-based work queues</b> delaying charge posting, plus <b>incomplete mandatory data</b> forcing rework before billing.',
+    predict:'Left unaddressed, the unbilled backlog compounds week-on-week; clearing it now recovers the majority within the current billing cycle.',
+    recommend:'Move charge capture from batch to continuous posting, resolve missing mandatory fields at source, and backfill released slots from the waiting list.',
+    owner:'OPD manager / Charge owner',rec:'$0.62M recoverable'
+  },
+  denial_rate:{
+    match:['denial','denied','reject','cut'],
+    q:'What is driving our denial rate and how do we cut it?',
+    kpis:[{v:'6.4%',l:'Denial rate'},{v:'66%',l:'Preventable'},{v:'$1.6M',l:'Denied value'}],
+    spark:[0.55,0.6,0.58,0.62,0.65,0.63,0.66],sc:'#DE4C42',
+    observe:'Network denial rate is <b>6.4%</b> ($1.6M), against a target of ≤4%. <b>66% of denials are preventable</b> — not contractual.',
+    compare:'National Insurance drives the most denials (8.9%); the top categories are <b>missing document (28%)</b> and <b>authorisation issue (22%)</b>.',
+    explain:'Root causes cluster in <b>incomplete mandatory data</b> and <b>eligibility/authorisation not verified before submission</b> — process gaps, not payer behaviour.',
+    predict:'A payer-specific clean-claim gate would intercept an estimated <b>41%</b> of National Insurance denials and lift first-pass acceptance materially.',
+    recommend:'Introduce payer-specific clean-claim validation before submission, and separate operational denials from contractual so teams fix the preventable ones first.',
+    owner:'Billing lead',rec:'$1.6M denied · ~$1.0M preventable'
+  }
+};
+
+function matchAnswer(text){
+  const t=text.toLowerCase();
+  let best=null,score=0;
+  for(const k in ANSWERS){const a=ANSWERS[k];const s=a.match.filter(m=>t.includes(m)).length;if(s>score){score=s;best=a;}}
+  return score>0?best:null;
+}
+
+function askPreset(q){ openAI(); document.getElementById('aiInput').value=q; sendAI(); }
+function sendAI(){
+  const inp=document.getElementById('aiInput'); const q=inp.value.trim(); if(!q)return;
+  const body=document.getElementById('aiBody');
+  if(body.querySelector('.ai-sug')) body.innerHTML='';
+  const um=document.createElement('div'); um.className='qmsg'; um.innerHTML=`<div class="qb">${q}</div>`; body.appendChild(um);
+  inp.value='';
+  const typing=document.createElement('div'); typing.className='amsg'; typing.innerHTML=`<div class="ael"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg> EDNS is analysing the dataset</div><div class="typing"><i></i><i></i><i></i></div>`;
+  body.appendChild(typing); body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    const a=matchAnswer(q);
+    body.appendChild(a?answerCard(a):fallbackCard(q));
+    body.scrollTop=body.scrollHeight;
+  },1050);
+}
+
+function answerCard(a){
+  const w=document.createElement('div'); w.className='amsg';
+  const spark = sparkline2(a.spark,220,30,a.sc);
+  w.innerHTML=`<div class="ael"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg> Answer · six-layer intelligence</div>
+  <div class="answer-card">
+    <div class="ac-sec ac-observe"><div class="acl"><span class="n">1</span>Observe</div><div class="act-x">${a.observe}</div>
+      <div class="ac-kpimini">${a.kpis.map(k=>`<div class="m"><div class="mv">${k.v}</div><div class="ml">${k.l}</div></div>`).join('')}</div>
+      <div class="minispark">${spark}</div>
+    </div>
+    <div class="ac-sec ac-compare"><div class="acl"><span class="n">2</span>Compare</div><div class="act-x">${a.compare}</div></div>
+    <div class="ac-sec ac-explain"><div class="acl"><span class="n">3</span>Explain · root cause</div><div class="act-x">${a.explain}</div></div>
+    <div class="ac-sec ac-predict"><div class="acl"><span class="n">4</span>Predict</div><div class="act-x">${a.predict}</div></div>
+    <div class="ac-sec ac-recommend"><div class="acl"><span class="n">5</span>Recommend</div><div class="act-x">${a.recommend}</div></div>
+    <div class="ac-orch"><div style="flex:1"><div style="font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--violet);text-transform:uppercase">6 · Orchestrate</div><div style="font-size:12px;color:var(--text-2);margin-top:2px">Owner <b>${a.owner}</b> · ${a.rec}</div></div><button class="btn ai" onclick="toast('Action orchestrated to ${a.owner}')">Create action</button></div>
+  </div>`;
+  return w;
+}
+function fallbackCard(q){
+  const w=document.createElement('div'); w.className='amsg';
+  w.innerHTML=`<div class="ael"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg> Answer</div>
+  <div class="answer-card"><div class="ac-sec ac-observe"><div class="acl"><span class="n">i</span>Grounded response</div><div class="act-x">EDNS can answer that from the live dataset. For this demo, the richest pre-built answers cover: <b>Cardiology slot utilisation</b>, <b>which payer is delaying cash</b>, <b>Dr Rao contribution &amp; payout</b>, <b>what's stuck in the claim funnel</b>, <b>OPD revenue leakage</b>, and <b>denial rate drivers</b>. Try one of those for the full six-layer card.</div></div>
+  <div class="ac-orch"><div style="flex:1;font-size:12px;color:var(--text-2)">Every answer stays operational — never clinical.</div><button class="btn" onclick="renderSuggestions()">Show suggested questions</button></div></div>`;
+  return w;
+}
+function sparkline2(pts,w,h,color){
+  const max=Math.max(...pts),min=Math.min(...pts),rng=(max-min)||1;const step=w/(pts.length-1);
+  const path=pts.map((p,i)=>`${i===0?'M':'L'}${(i*step).toFixed(1)},${(h-((p-min)/rng)*(h-4)-2).toFixed(1)}`).join(' ');
+  const gid='s2'+Math.floor(Math.random()*99999);
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${path} L${w},${h} L0,${h} Z" fill="url(#${gid})"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+
+/* global search focuses AI */
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){askPreset(e.target.value.trim());e.target.value='';}});
+
+/* boot */
+RENDER.overview(document.getElementById('page-overview')); rendered.overview=true;
+setInterval(()=>{const s=document.getElementById('lastSync');if(s)s.textContent='just now';},1000);
+</script>
+
+
+</body>
+</html>

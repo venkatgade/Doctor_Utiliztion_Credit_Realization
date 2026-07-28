@@ -1,0 +1,31 @@
+{
+  "extractType": "live_canonical_period_extract",
+  "runId": "run_payout_sync_20260725_110653",
+  "periodStart": "2026-07-01",
+  "periodEnd": "2026-07-31",
+  "asOfDate": "2026-07-25",
+  "note": "This is a live July 2026 canonical synthetic extract from the deployed EDNS service. It is not a slice of the repo zip, because the repo zip ends on 2026-06-30.",
+  "counts": {
+    "facility.csv": 1,
+    "department.csv": 16,
+    "specialty.csv": 16,
+    "doctor.csv": 75,
+    "payer.csv": 17,
+    "patient.csv": 8765,
+    "corporate_account.csv": 0,
+    "doctor_contract.csv": 75,
+    "credit_account.csv": 15,
+    "doctor_session.csv": 1488,
+    "appointment_slot.csv": 0,
+    "op_consultation.csv": 11862,
+    "billing_charge.csv": 20714,
+    "claim.csv": 12104,
+    "claim_status_event.csv": 12716,
+    "payment.csv": 14332,
+    "payment_allocation.csv": 14332,
+    "remittance_allocation.csv": 2657,
+    "doctor_payout.csv": 75,
+    "ot_session.csv": 176,
+    "procedure_case.csv": 565
+  }
+}

@@ -1,0 +1,158 @@
+EDNS SELF-LOOP ENGINEERING REPORT
+================================
+
+Generated At: 2026-07-18T18:45:00+05:30
+Verification Mode: Django system check + packaged demo runtime smoke + generic workbook runtime smoke
+Timezone Standard: Asia/Kolkata / Indian Standard Time
+
+Verified Runtime Modes
+----------------------
+1. Packaged demo dataset mode
+- Source: `doctor-performance/data/EDNS_Hospital_Synthetic_Data.zip`
+- Purpose: full reference demonstration path for Module 1 and Module 2
+
+2. Generic upload mode
+- Sources: Excel / CSV / ZIP uploads
+- Purpose: metadata-driven arbitrary upload ingestion, canonical mapping, compute, intelligence, and projection
+
+Verified End-to-End Flow
+------------------------
+- upload registration with auto-created source system
+- Excel / CSV / ZIP parse into upload sheets and staged rows
+- row-level validation with persisted validation errors on rejected rows
+- metadata bootstrap for canonical entities and canonical fields
+- source object registration and alias-based source-to-canonical mapping
+- dependency-ordered canonical loading
+- lineage persistence from staged row to canonical record
+- measure execution from active metadata
+- formula parsing, dependency ordering, safe evaluation, and SQL-like lineage compilation
+- KPI execution from active metadata
+- signal detection
+- situation composition
+- RCA finding persistence
+- forecast training, validation, artifact persistence, and prediction
+- recommendation generation
+- action creation and action status history
+- recommendation learning refresh from completed actions
+- agent run persistence and grounded answer artifact generation
+- API projection across platform, control centre, Module 1, Module 2, process explorer, Ask EDNS, actions, notifications, reports, and quality
+
+Verified Demo Run
+-----------------
+Reference source: `doctor-performance/data/EDNS_Hospital_Synthetic_Data.zip`
+
+Observed metrics:
+- status: completed
+- recordsProcessed: 67253
+- measuresComputed: 2606
+- kpisComputed: 618
+- signalsDetected: 75
+- situationsFormed: 16
+- forecastsGenerated: 618
+- recommendationsGenerated: 16
+- agentRunsTriggered: 16
+- rcaHypothesesEvaluated: 16
+- durationMs: 4200
+
+Verified Generic Run
+--------------------
+Reference source: generic workbook smoke upload
+
+Observed metrics:
+- status: completed
+- rowsReceived: 14
+- validRows: 14
+- rejectedRows: 0
+- recordsProcessed: 14
+- measuresComputed: 46
+- kpisComputed: 9
+- signalsDetected: 2
+- situationsFormed: 2
+- forecastsGenerated: 9
+- recommendationsGenerated: 2
+- agentRunsTriggered: 2
+- rcaHypothesesEvaluated: 2
+- durationMs: 1000
+
+Verified Action-Learning Loop
+-----------------------------
+- action creation returns a persisted task identifier
+- action completion through `PATCH /api/v1/actions/{actionId}` updates outcome fields
+- completed action outcomes retrain recommendation memory
+- subsequent recommendation snapshots reflect updated success rate, recovery ratio, cycle time, sample size, and contextual score
+
+Verified Endpoint Sweep
+-----------------------
+GET
+- /api/v1/health/
+- /api/v1/architecture/
+- /api/v1/platform/status
+- /api/v1/control-centre/summary
+- /api/v1/control-centre/journey
+- /api/v1/objectives/kpis
+- /api/v1/objectives/cascade
+- /api/v1/module1/executive-summary
+- /api/v1/module1/specialties
+- /api/v1/module1/specialties/kpis
+- /api/v1/module1/doctors
+- /api/v1/module1/doctors/kpis
+- /api/v1/module1/doctors/{doctorId}
+- /api/v1/module1/doctors/{doctorId}/answer
+- /api/v1/module1/doctors/{doctorId}/payers
+- /api/v1/module1/doctors/{doctorId}/payers/{payerId}/answer
+- /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients
+- /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/{patientId}/kpis
+- /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/{patientId}/journey
+- /api/v1/module1/heatmap
+- /api/v1/module1/slots/no-show-risk
+- /api/v1/module1/slots/recommended-actions
+- /api/v1/module1/rooms
+- /api/v1/module1/payout
+- /api/v1/module1/rca
+- /api/v1/module2/executive
+- /api/v1/module2/payers
+- /api/v1/module2/ageing
+- /api/v1/module2/funnel
+- /api/v1/module2/denials
+- /api/v1/module2/collection
+- /api/v1/process-explorer/groups
+- /api/v1/process-explorer/processes
+- /api/v1/ask/suggestions
+- /api/v1/ask/answers/{answerId}
+- /api/v1/actions/{actionId}
+- /api/v1/notifications
+- /api/v1/reports/templates
+- /api/v1/reports/jobs/{jobId}
+- /api/v1/quality/summary
+- /api/v1/kpis/{kpiId}
+POST
+- /api/v1/uploads/operational-data
+- /api/v1/computation-runs
+- /api/v1/ask/query
+- /api/v1/actions
+- /api/v1/reports/generate
+PATCH
+- /api/v1/actions/{actionId}
+
+Current Pending Brief
+---------------------
+No core backend implementation phase is pending inside the repo for the agreed scope.
+
+Implemented for the agreed scope:
+- generic workbook parsing
+- row-level validation and rejected-row persistence
+- metadata-driven source-to-canonical loading for arbitrary supported sheet schemas
+- generic formula DSL parsing and dependency scheduling for the current governed operator set
+- forecast lifecycle persistence
+- recommendation learning from completed actions
+- local-only knowledge-agent orchestration path
+- IST normalization for runtime and generic upload datetimes
+- API projection across the requested EDNS surfaces
+
+Operational caveat only:
+- no external LLM dependency exists in the current agent runtime
+- agent output is generated locally from persisted evidence, deterministic policy logic, and action-learning memory
+
+System Health
+-------------
+- `python3 manage.py check` passes with no issues

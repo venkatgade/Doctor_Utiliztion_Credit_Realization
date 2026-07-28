@@ -1,0 +1,13 @@
+{
+  "extractType": "fresh_july_2026_ui_data",
+  "runId": "run_payout_sync_20260725_110653",
+  "periodStart": "2026-07-01",
+  "periodEnd": "2026-07-31",
+  "asOfDate": "2026-07-25",
+  "dataAsOfDate": "2026-07-25",
+  "contents": [
+    "live_raw_july_2026_extract",
+    "derived_db_july_2026_extract",
+    "api_values"
+  ]
+}

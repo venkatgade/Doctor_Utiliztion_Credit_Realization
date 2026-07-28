@@ -1,0 +1,94 @@
+{
+  "heading": "Root cause analysis — Module 1",
+  "rightTag": "Ranked by value exposure",
+  "ownerLabel": "Recommended owner:",
+  "items": [
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹18.46L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹18.61L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹17.47L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹6.91L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹17.43L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹11.50L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹9.14L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹11.10L",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹48.7K",
+      "owner": "Operations head"
+    },
+    {
+      "severity": "high",
+      "cause": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "count": 1,
+      "detail": "Capacity Mismatch is driven by repeated KPI breaches and supporting signals.",
+      "value": "₹8.64L",
+      "owner": "Operations head"
+    }
+  ],
+  "meta": {
+    "runId": "run_payout_sync_20260725_110653",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "asOfDate": "2026-07-25",
+    "dataAsOfDate": "2026-07-25"
+  }
+}

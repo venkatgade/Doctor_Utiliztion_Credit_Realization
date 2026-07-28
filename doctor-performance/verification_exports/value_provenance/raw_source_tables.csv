@@ -1,0 +1,22 @@
+﻿table,model,rows,date_field,earliest,latest,date_columns
+edns_canonical_appointmentslot,AppointmentSlot,172541,starts_at,2024-07-01 02:30:00+00:00,2026-07-25 13:00:00+00:00,2
+edns_canonical_billingcharge,BillingCharge,215135,charge_captured_at,2024-07-01 03:26:00+00:00,2026-07-25 14:40:00+00:00,2
+edns_canonical_claim,Claim,88680,submitted_at,2024-07-01 16:16:00+00:00,2026-07-30 23:16:00+00:00,3
+edns_canonical_claimstatusevent,ClaimStatusEvent,265930,event_at,2024-07-01 16:16:00+00:00,2026-09-17 03:19:00+00:00,1
+edns_canonical_corporateaccount,CorporateAccount,0,,,,0
+edns_canonical_creditaccount,CreditAccount,14,,,,2
+edns_canonical_department,Department,22,,,,0
+edns_canonical_doctor,Doctor,75,,,,2
+edns_canonical_doctorcontract,DoctorContract,75,,,,2
+edns_canonical_doctorpayout,DoctorPayout,75,period_start,2026-07-01,2026-07-01,3
+edns_canonical_doctorsession,DoctorSession,18977,planned_start_at,2026-07-01 02:30:00+00:00,2026-07-25 10:30:00+00:00,7
+edns_canonical_facility,Facility,2,,,,0
+edns_canonical_opconsultation,OPConsultation,123667,occurred_at,2024-07-01 02:22:00+00:00,2026-07-25 12:30:00+00:00,4
+edns_canonical_otsession,OTSession,3830,scheduled_start_at,,,2
+edns_canonical_patient,Patient,20000,,,,1
+edns_canonical_payer,Payer,16,,,,0
+edns_canonical_payment,Payment,89511,received_at,2024-07-01 04:19:00+00:00,2026-09-17 03:19:00+00:00,1
+edns_canonical_paymentallocation,PaymentAllocation,88570,allocated_at,2024-07-09 09:31:00+00:00,2026-09-17 03:19:00+00:00,1
+edns_canonical_procedurecase,ProcedureCase,9119,planned_start_at,2024-07-01 02:33:00+00:00,2026-07-25 11:27:00+00:00,4
+edns_canonical_remittanceallocation,RemittanceAllocation,88570,allocated_at,2024-07-09 09:31:00+00:00,2026-09-17 03:19:00+00:00,1
+edns_canonical_specialty,Specialty,16,,,,0

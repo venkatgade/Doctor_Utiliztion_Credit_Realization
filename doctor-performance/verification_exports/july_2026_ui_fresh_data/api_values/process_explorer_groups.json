@@ -1,0 +1,619 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "code": "group_01",
+      "name": "OPD & Ambulatory Care",
+      "nProc": 15,
+      "processCount": 15,
+      "tx": 281155,
+      "txDisplay": "281,155",
+      "breachPct": 15.25,
+      "slaMetPct": 84.8,
+      "high": 7554,
+      "medium": 12545,
+      "valM": 397.97,
+      "valueDisplay": "₹39.80Cr",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "OPD Billing Closure",
+        "n": 7554,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "OPD Billing Closure",
+          "breachPct": 62.2,
+          "valM": 397.966,
+          "owner": "S. Iyer"
+        },
+        {
+          "name": "Daycare Registration",
+          "breachPct": 62.1,
+          "valM": 0.315,
+          "owner": "N. Sharma"
+        },
+        {
+          "name": "Patient Feedback Capture",
+          "breachPct": 62.3,
+          "valM": 0.305,
+          "owner": "K. Patel"
+        }
+      ],
+      "coverage": "implemented",
+      "coverageLabel": "Real computation wired (AppointmentSlot + OPConsultation + BillingCharge aggregates)",
+      "status": {
+        "code": "on_track",
+        "label": "On track",
+        "tone": "good"
+      }
+    },
+    {
+      "id": 2,
+      "code": "group_02",
+      "name": "IPD & Bed Management",
+      "nProc": 14,
+      "processCount": 14,
+      "tx": 16674,
+      "txDisplay": "16,674",
+      "breachPct": 61.5,
+      "slaMetPct": 38.5,
+      "high": 670,
+      "medium": 1330,
+      "valM": 3.11,
+      "valueDisplay": "₹31.10L",
+      "avgCyc": 68.9,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Bed Release and Availability",
+        "n": 670,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Bed Release and Availability",
+          "breachPct": 62.0,
+          "valM": 0.35,
+          "owner": "N. Sharma"
+        },
+        {
+          "name": "Clinical Handover",
+          "breachPct": 61.5,
+          "valM": 0.324,
+          "owner": "S. Iyer"
+        },
+        {
+          "name": "Bed Cleaning Request",
+          "breachPct": 61.7,
+          "valM": 0.288,
+          "owner": "D. Singh"
+        }
+      ],
+      "coverage": "registry_only",
+      "coverageLabel": "Registry present, KPI layer pending",
+      "status": {
+        "code": "at_risk",
+        "label": "At risk",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": 3,
+      "code": "group_03",
+      "name": "Emergency & Critical Care",
+      "nProc": 15,
+      "processCount": 15,
+      "tx": 16674,
+      "txDisplay": "16,674",
+      "breachPct": 62.0,
+      "slaMetPct": 38.0,
+      "high": 664,
+      "medium": 1338,
+      "valM": 3.27,
+      "valueDisplay": "₹32.70L",
+      "avgCyc": 69.1,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Code Response Review",
+        "n": 664,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Code Response Review",
+          "breachPct": 62.2,
+          "valM": 0.406,
+          "owner": "M. Joseph"
+        },
+        {
+          "name": "Emergency Medication",
+          "breachPct": 62.4,
+          "valM": 0.379,
+          "owner": "D. Singh"
+        },
+        {
+          "name": "Critical Care Handover",
+          "breachPct": 62.2,
+          "valM": 0.339,
+          "owner": "A. Kumar"
+        }
+      ],
+      "coverage": "registry_only",
+      "coverageLabel": "Registry present, KPI layer pending",
+      "status": {
+        "code": "breached",
+        "label": "Breached",
+        "tone": "bad"
+      }
+    },
+    {
+      "id": 4,
+      "code": "group_04",
+      "name": "OT, Procedures & Daycare",
+      "nProc": 16,
+      "processCount": 16,
+      "tx": 12949,
+      "txDisplay": "12,949",
+      "breachPct": 40.8,
+      "slaMetPct": 59.2,
+      "high": 1282,
+      "medium": 3673,
+      "valM": 0.0,
+      "valueDisplay": "₹0",
+      "avgCyc": 68.9,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "OT Room Preparation",
+        "n": 1282,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "OT Room Preparation",
+          "breachPct": 61.5,
+          "valM": 0.354,
+          "owner": "R. Menon"
+        },
+        {
+          "name": "Post-Operative Transfer",
+          "breachPct": 62.0,
+          "valM": 0.311,
+          "owner": "K. Patel"
+        },
+        {
+          "name": "Daycare Discharge",
+          "breachPct": 62.4,
+          "valM": 0.301,
+          "owner": "R. Menon"
+        }
+      ],
+      "coverage": "implemented",
+      "coverageLabel": "Real computation wired (OTSession + ProcedureCase aggregates)",
+      "status": {
+        "code": "on_track",
+        "label": "On track",
+        "tone": "good"
+      }
+    },
+    {
+      "id": 5,
+      "code": "group_05",
+      "name": "Diagnostics: Lab & Radiology",
+      "nProc": 18,
+      "processCount": 18,
+      "tx": 92232,
+      "txDisplay": "92,232",
+      "breachPct": 0.0,
+      "slaMetPct": 100.0,
+      "high": 0,
+      "medium": 1336,
+      "valM": 56.78,
+      "valueDisplay": "₹5.68Cr",
+      "avgCyc": 69.1,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Laboratory Order",
+        "n": 0,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Laboratory Order",
+          "breachPct": 61.4,
+          "valM": 36.164,
+          "owner": "A. Kumar"
+        },
+        {
+          "name": "Radiology Order",
+          "breachPct": 61.8,
+          "valM": 20.621,
+          "owner": "A. Kumar"
+        },
+        {
+          "name": "Diagnostic Report Delivery",
+          "breachPct": 61.8,
+          "valM": 0.351,
+          "owner": "K. Patel"
+        }
+      ],
+      "coverage": "implemented",
+      "coverageLabel": "Real computation wired (BillingCharge service_code aggregates)",
+      "status": {
+        "code": "on_track",
+        "label": "On track",
+        "tone": "good"
+      }
+    },
+    {
+      "id": 6,
+      "code": "group_06",
+      "name": "Pharmacy & Medication",
+      "nProc": 16,
+      "processCount": 16,
+      "tx": 16660,
+      "txDisplay": "16,660",
+      "breachPct": 61.6,
+      "slaMetPct": 38.4,
+      "high": 669,
+      "medium": 1332,
+      "valM": 3.24,
+      "valueDisplay": "₹32.40L",
+      "avgCyc": 68.9,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Expired Stock Management",
+        "n": 669,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Expired Stock Management",
+          "breachPct": 62.4,
+          "valM": 0.402,
+          "owner": "N. Sharma"
+        },
+        {
+          "name": "Medicine Dispensing",
+          "breachPct": 61.8,
+          "valM": 0.374,
+          "owner": "S. Iyer"
+        },
+        {
+          "name": "Stock Replenishment",
+          "breachPct": 62.3,
+          "valM": 0.335,
+          "owner": "D. Singh"
+        }
+      ],
+      "coverage": "registry_only",
+      "coverageLabel": "Registry present, KPI layer pending",
+      "status": {
+        "code": "at_risk",
+        "label": "At risk",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": 7,
+      "code": "group_07",
+      "name": "Revenue Cycle & Insurance",
+      "nProc": 15,
+      "processCount": 15,
+      "tx": 337797,
+      "txDisplay": "337,797",
+      "breachPct": 65.0,
+      "slaMetPct": 35.0,
+      "high": 1325,
+      "medium": 87154,
+      "valM": 105.49,
+      "valueDisplay": "₹10.55Cr",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Charge Capture",
+        "n": 1325,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Charge Capture",
+          "breachPct": 62.3,
+          "valM": 397.966,
+          "owner": "M. Joseph"
+        },
+        {
+          "name": "Claim Submission",
+          "breachPct": 65.0,
+          "valM": 389.511,
+          "owner": "K. Patel"
+        },
+        {
+          "name": "Account Closure",
+          "breachPct": 70.3,
+          "valM": 114.477,
+          "owner": "M. Joseph"
+        }
+      ],
+      "coverage": "implemented",
+      "coverageLabel": "Real computation wired (Claim + BillingCharge aggregates)",
+      "patients": {
+        "total": 8047,
+        "highRisk": 240,
+        "mediumRisk": 6378,
+        "open": 6377,
+        "closed": 3537
+      },
+      "status": {
+        "code": "breached",
+        "label": "Breached",
+        "tone": "bad"
+      }
+    },
+    {
+      "id": 8,
+      "code": "group_08",
+      "name": "Support Services & Movement",
+      "nProc": 10,
+      "processCount": 10,
+      "tx": 16660,
+      "txDisplay": "16,660",
+      "breachPct": 61.7,
+      "slaMetPct": 38.3,
+      "high": 666,
+      "medium": 1335,
+      "valM": 3.11,
+      "valueDisplay": "₹31.10L",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Waste Collection",
+        "n": 666,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Waste Collection",
+          "breachPct": 62.3,
+          "valM": 0.353,
+          "owner": "R. Menon"
+        },
+        {
+          "name": "Equipment Movement",
+          "breachPct": 62.2,
+          "valM": 0.325,
+          "owner": "A. Kumar"
+        },
+        {
+          "name": "Facility Maintenance",
+          "breachPct": 62.3,
+          "valM": 0.292,
+          "owner": "P. Rao"
+        }
+      ],
+      "coverage": "registry_only",
+      "coverageLabel": "Registry present, KPI layer pending",
+      "status": {
+        "code": "at_risk",
+        "label": "At risk",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": 9,
+      "code": "group_09",
+      "name": "Quality, Compliance & Enterprise",
+      "nProc": 7,
+      "processCount": 7,
+      "tx": 16660,
+      "txDisplay": "16,660",
+      "breachPct": 61.6,
+      "slaMetPct": 38.4,
+      "high": 668,
+      "medium": 1330,
+      "valM": 3.25,
+      "valueDisplay": "₹32.50L",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "departments": [
+        "Billing",
+        "Clinical",
+        "Diagnostics",
+        "Nursing",
+        "Operations",
+        "Pharmacy",
+        "Quality",
+        "Support Services"
+      ],
+      "ownerCount": 8,
+      "topRca": {
+        "cause": "Multi-Hospital Benchmarking",
+        "n": 668,
+        "recommendedAction": "Rebalance staffing and slots to demand peaks."
+      },
+      "topProcesses": [
+        {
+          "name": "Multi-Hospital Benchmarking",
+          "breachPct": 61.5,
+          "valM": 0.398,
+          "owner": "K. Patel"
+        },
+        {
+          "name": "Credential Compliance",
+          "breachPct": 61.8,
+          "valM": 0.377,
+          "owner": "P. Rao"
+        },
+        {
+          "name": "Management Action Tracking",
+          "breachPct": 61.5,
+          "valM": 0.333,
+          "owner": "S. Iyer"
+        }
+      ],
+      "coverage": "registry_only",
+      "coverageLabel": "Registry present, KPI layer pending",
+      "status": {
+        "code": "at_risk",
+        "label": "At risk",
+        "tone": "warn"
+      }
+    }
+  ],
+  "summary": {
+    "groupCount": 9,
+    "processCount": 126,
+    "tx": 807461,
+    "high": 13498,
+    "medium": 111373,
+    "valM": 576.22
+  },
+  "meta": {
+    "heading": "Process Explorer",
+    "subheadingTemplate": "{procCount} processes · {groupCount} operational groups",
+    "intro": "Every process in the operating model, grouped by solution area. Open a group to explore its processes.",
+    "metricLabels": {
+      "breach": "SLA breach",
+      "high": "High-risk",
+      "value": "Value at risk"
+    },
+    "cardCta": "Explore processes",
+    "cardHint": "{nProc} processes",
+    "procCount": 126,
+    "groupCount": 9,
+    "audit": {
+      "enabled": true,
+      "summary": "Process explorer group cards are built from the operating-model register plus current group-level KPI, situation, and transaction aggregates.",
+      "rules": [
+        {
+          "path": "items[].nProc|items[].processCount",
+          "label": "Process count",
+          "basisType": "direct",
+          "sourceBasis": "Authoritative process-count register for the operating-model group.",
+          "sourceEntities": [
+            "OperatingModelProcess"
+          ],
+          "sourceFields": [
+            "group",
+            "id"
+          ]
+        },
+        {
+          "path": "items[].tx",
+          "label": "Transactions",
+          "basisType": "hybrid",
+          "sourceBasis": "Current group transaction volume from the mapped canonical entities for that group.",
+          "sourceFields": [
+            "group transaction aggregates"
+          ]
+        },
+        {
+          "path": "items[].breachPct",
+          "label": "SLA breach",
+          "basisType": "derived",
+          "sourceBasis": "Current group SLA-breach percentage derived from the group's mapped process performance.",
+          "sourceFields": [
+            "group SLA aggregates"
+          ]
+        },
+        {
+          "path": "items[].valM",
+          "label": "Value at risk",
+          "basisType": "derived",
+          "sourceBasis": "Current value-at-risk aggregated for the group's processes.",
+          "sourceFields": [
+            "group value-at-risk aggregates"
+          ]
+        }
+      ]
+    }
+  }
+}

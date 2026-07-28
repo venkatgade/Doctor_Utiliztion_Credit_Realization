@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EDNS 360</title>
+    <link rel="stylesheet" href="{% static 'doctor_performance/styles.css' %}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar panel">
+            <div>
+                <p class="eyebrow">EDNS 360</p>
+                <h1>Hospital Operations Control Centre</h1>
+                <p class="intro">API-backed demo shell for the control centre and doctor utilisation views on this deployment.</p>
+            </div>
+            <nav class="nav-links">
+                <a id="nav-control" href="#/">Control Centre</a>
+                <a id="nav-module1" href="#/doctor-utilisation">Doctor Utilisation</a>
+            </nav>
+        </header>
+
+        <section id="errorBanner" class="banner hidden"></section>
+
+        <section id="controlView" class="view">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Business View</p>
+                    <h2>Objective performance</h2>
+                </div>
+            </div>
+            <div id="objectiveCards" class="grid cards-grid"></div>
+            <section class="panel detail-panel">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Objective Detail</p>
+                        <h2 id="objectiveTitle">Loading...</h2>
+                    </div>
+                    <span id="objectiveStatus" class="status-chip tone-bad">Loading</span>
+                </div>
+                <p id="objectivePeriod" class="subtle"></p>
+                <div id="objectiveStats" class="stats-row"></div>
+                <div class="panel inset">
+                    <h3>Trend</h3>
+                    <div id="objectiveTrend" class="trend-strip"></div>
+                </div>
+                <div class="two-col">
+                    <div class="panel inset">
+                        <h3>Root cause</h3>
+                        <p id="objectiveRootCause" class="prose"></p>
+                    </div>
+                    <div class="panel inset">
+                        <h3>Recommended action</h3>
+                        <p id="objectiveRecommendation" class="prose"></p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section id="module1View" class="view hidden">
+            <section class="panel hero-panel">
+                <p class="eyebrow">Module 1</p>
+                <h2 id="module1Title">Doctor Revenue & Utilisation</h2>
+                <p id="module1Description" class="intro"></p>
+            </section>
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Specialties</p>
+                    <h2>Doctor utilisation</h2>
+                </div>
+            </div>
+            <div id="specialtyCards" class="grid cards-grid"></div>
+            <div class="two-col">
+                <section class="panel detail-panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Selected Specialty</p>
+                            <h2 id="specialtyTitle">Loading...</h2>
+                        </div>
+                        <span id="specialtyStatus" class="status-chip tone-bad">Underused</span>
+                    </div>
+                    <div id="specialtyStats" class="stats-row"></div>
+                    <div class="panel inset">
+                        <h3>Operational answer</h3>
+                        <div id="specialtyAnswer" class="answer-stack"></div>
+                    </div>
+                </section>
+                <section class="panel detail-panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">KPIs</p>
+                            <h2>Specialty KPI snapshot</h2>
+                        </div>
+                    </div>
+                    <div id="specialtyKpis" class="kpi-list"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="{% static 'doctor_performance/app.js' %}"></script>
+</body>
+</html>

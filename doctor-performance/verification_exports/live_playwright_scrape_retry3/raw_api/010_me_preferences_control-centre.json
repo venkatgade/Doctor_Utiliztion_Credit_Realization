@@ -1,0 +1,10 @@
+{
+  "full_url": "http://192.168.1.111:8444/api/v1/me/preferences/control-centre",
+  "api_path": "/me/preferences/control-centre",
+  "status": 200,
+  "source": "browser_network",
+  "captured_at": "2026-07-25T22:25:32+08:00",
+  "body": {
+    "ok": true
+  }
+}

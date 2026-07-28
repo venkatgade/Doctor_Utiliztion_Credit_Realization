@@ -1,0 +1,739 @@
+{
+  "collectors": [
+    {
+      "name": "A. Nithya",
+      "portfolio": "₹7.70L",
+      "cash": "₹4.56L",
+      "openAr": "₹3.13L",
+      "efficiency": "59.3%",
+      "broken": 0
+    },
+    {
+      "name": "D. Shah",
+      "portfolio": "₹7.10L",
+      "cash": "₹4.15L",
+      "openAr": "₹2.94L",
+      "efficiency": "58.5%",
+      "broken": 0
+    },
+    {
+      "name": "M. Kumar",
+      "portfolio": "₹6.78L",
+      "cash": "₹3.98L",
+      "openAr": "₹2.80L",
+      "efficiency": "58.7%",
+      "broken": 0
+    },
+    {
+      "name": "P. Verma",
+      "portfolio": "₹6.74L",
+      "cash": "₹3.95L",
+      "openAr": "₹2.79L",
+      "efficiency": "58.6%",
+      "broken": 0
+    },
+    {
+      "name": "R. Iyer",
+      "portfolio": "₹4.97L",
+      "cash": "₹2.96L",
+      "openAr": "₹2.01L",
+      "efficiency": "59.6%",
+      "broken": 0
+    }
+  ],
+  "queue": [
+    {
+      "claim": "CLM0095850",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "98 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹4.4K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0097768",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "111 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹4.3K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0086446",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "157 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0095859",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "89 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0087548",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "159 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0085422",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "143 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0094880",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "110 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0086444",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "166 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.0K",
+      "risk": "Critical",
+      "owner": "M. Kumar",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0086447",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "158 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.0K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0096823",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "98 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹3.9K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0103293",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "47 days",
+      "ageBucket": "31-60",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0094915",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "88 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0094887",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "106 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0100150",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "67 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "M. Kumar",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0104139",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "48 days",
+      "ageBucket": "31-60",
+      "outstanding": "₹3.6K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0101040",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "70 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.6K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0101885",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "77 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.6K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0063594",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "315 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0102430",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "33 days",
+      "ageBucket": "31-60",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0100151",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "67 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0047053",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "400 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0061479",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "313 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "M. Kumar",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0102435",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "30 days",
+      "ageBucket": "0-30",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0083640",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "199 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0084087",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "152 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    }
+  ],
+  "items": [
+    {
+      "claim": "CLM0095850",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "98 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹4.4K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0097768",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "111 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹4.3K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0086446",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "157 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0095859",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "89 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0087548",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "159 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0085422",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "143 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0094880",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "110 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹4.1K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0086444",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "166 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.0K",
+      "risk": "Critical",
+      "owner": "M. Kumar",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0086447",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "158 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹4.0K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0096823",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "98 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹3.9K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0103293",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "47 days",
+      "ageBucket": "31-60",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0094915",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "88 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    },
+    {
+      "claim": "CLM0094887",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "106 days",
+      "ageBucket": "91-120",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0100150",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "67 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.7K",
+      "risk": "Critical",
+      "owner": "M. Kumar",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0104139",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "48 days",
+      "ageBucket": "31-60",
+      "outstanding": "₹3.6K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0101040",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "70 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.6K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0101885",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "77 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.6K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0063594",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "315 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0102430",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "33 days",
+      "ageBucket": "31-60",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0100151",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "67 days",
+      "ageBucket": "61-90",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0047053",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "400 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.5K",
+      "risk": "Critical",
+      "owner": "P. Verma",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0061479",
+      "hosp": "Main Hospital",
+      "payer": "Corporate 1",
+      "status": "Short-paid",
+      "age": "313 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "M. Kumar",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0102435",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "30 days",
+      "ageBucket": "0-30",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "R. Iyer",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0083640",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Short-paid",
+      "age": "199 days",
+      "ageBucket": "180+",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "A. Nithya",
+      "nextAction": "Attach evidence and dispute"
+    },
+    {
+      "claim": "CLM0084087",
+      "hosp": "Main Hospital",
+      "payer": "Aarogya Insurance",
+      "status": "Denied",
+      "age": "152 days",
+      "ageBucket": "121-180",
+      "outstanding": "₹3.4K",
+      "risk": "Critical",
+      "owner": "D. Shah",
+      "nextAction": "Create appeal"
+    }
+  ],
+  "page": 1,
+  "pageSize": 25,
+  "total": 500,
+  "meta": {
+    "heading": "Collection workbench",
+    "rightTag": "Prioritised by recoverable value",
+    "columns": [
+      {
+        "key": "account",
+        "label": "Account"
+      },
+      {
+        "key": "payer",
+        "label": "Payer"
+      },
+      {
+        "key": "outstanding",
+        "label": "Outstanding"
+      },
+      {
+        "key": "ageDays",
+        "label": "Age"
+      },
+      {
+        "key": "recoveryProb",
+        "label": "Recovery prob."
+      },
+      {
+        "key": "nextAction",
+        "label": "Next action"
+      },
+      {
+        "key": "owner",
+        "label": "Owner"
+      }
+    ],
+    "snapshot": {
+      "runId": "run_payout_sync_20260725_110653",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-07-31",
+      "asOfDate": "2026-07-25",
+      "dataAsOfDate": "2026-07-25"
+    },
+    "audit": {
+      "enabled": true,
+      "summary": "Collection workbench rows are claim-level open balances ranked by recoverable value and ageing.",
+      "rules": [
+        {
+          "path": "items[].outstanding",
+          "label": "Outstanding",
+          "basisType": "direct",
+          "sourceBasis": "Claim.outstanding_amount for the listed account.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "outstanding_amount",
+            "claim_code"
+          ]
+        },
+        {
+          "path": "items[].ageDays",
+          "label": "Age",
+          "basisType": "derived",
+          "sourceBasis": "Days elapsed since claim submission for the listed account.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "submitted_at"
+          ]
+        },
+        {
+          "path": "items[].recoveryProb",
+          "label": "Recovery probability",
+          "basisType": "derived",
+          "sourceBasis": "Operational recovery score derived from the account's age, payer behaviour, denial, and payment history.",
+          "sourceEntities": [
+            "Claim",
+            "PaymentAllocation",
+            "RemittanceAllocation"
+          ],
+          "sourceFields": [
+            "submitted_at",
+            "denied_amount",
+            "allocated_amount"
+          ]
+        }
+      ]
+    }
+  }
+}

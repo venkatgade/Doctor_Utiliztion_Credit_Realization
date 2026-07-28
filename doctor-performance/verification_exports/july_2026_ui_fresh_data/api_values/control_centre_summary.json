@@ -1,0 +1,174 @@
+{
+  "network": "EDNS Generic Network",
+  "datasetReady": true,
+  "dataset": {
+    "transactions": 773465,
+    "transactionBreakdown": {
+      "doctor_sessions": 18977,
+      "appointment_slots": 157488,
+      "consultations": 123667,
+      "billing_charges": 215135,
+      "claims": 122662,
+      "payment_allocations": 122512,
+      "ot_sessions": 3830,
+      "procedure_cases": 9119,
+      "doctor_payouts": 75
+    },
+    "groups": 9,
+    "processes": 126,
+    "facilities": 1,
+    "milestones": 1015,
+    "quality": 95.0,
+    "isEstimated": true,
+    "estimatedFields": [
+      "quality"
+    ]
+  },
+  "healthCards": [
+    {
+      "id": "kpis",
+      "tag": "KPI",
+      "label": "KPIs analysed",
+      "value": "75",
+      "foot": "computed across all scopes",
+      "trend": "up",
+      "accent": "#2F74D0",
+      "answerId": "kpis"
+    },
+    {
+      "id": "sla",
+      "tag": "SLA",
+      "label": "Slot utilisation",
+      "value": "81.0%",
+      "foot": "current Group 1 execution",
+      "trend": "warn",
+      "accent": "#DE4C42",
+      "answerId": "sla"
+    },
+    {
+      "id": "risk",
+      "tag": "RISK",
+      "label": "High-risk situations",
+      "value": "101",
+      "foot": "active signals and situations",
+      "trend": "warn",
+      "accent": "#DE8A2C",
+      "answerId": "risk"
+    },
+    {
+      "id": "value",
+      "tag": "VAL",
+      "label": "Value at risk",
+      "value": "₹178.45Cr",
+      "foot": "current situation impact",
+      "trend": "up",
+      "accent": "#0E9F8E",
+      "answerId": "value"
+    }
+  ],
+  "meta": {
+    "sections": {
+      "health": {
+        "heading": "Enterprise health today",
+        "subheading": "Near real-time · click a card to ask EDNS"
+      },
+      "objectives": {
+        "heading": "Business objective performance",
+        "subheading": "Scorecard linking process outcomes to strategy · click for full KPI detail"
+      },
+      "groups": {
+        "heading": "Operational group performance",
+        "subheading": "Click a group to explore its processes"
+      }
+    },
+    "audit": {
+      "enabled": true,
+      "summary": "This summary mixes current published measures/KPIs, live situations, and operating-model register totals. Fields explicitly estimated remain flagged in the payload itself.",
+      "rules": [
+        {
+          "path": "dataset.transactions",
+          "label": "Transactions analysed",
+          "basisType": "hybrid",
+          "sourceBasis": "Sum of transactionBreakdown counts across canonical transactional entities.",
+          "sourceFields": [
+            "dataset.transactionBreakdown"
+          ]
+        },
+        {
+          "path": "dataset.groups",
+          "label": "Groups",
+          "basisType": "direct",
+          "sourceBasis": "Count of OperatingModelGroup rows.",
+          "sourceEntities": [
+            "OperatingModelGroup"
+          ],
+          "sourceFields": [
+            "id"
+          ]
+        },
+        {
+          "path": "dataset.processes",
+          "label": "Processes",
+          "basisType": "direct",
+          "sourceBasis": "Count of OperatingModelProcess rows.",
+          "sourceEntities": [
+            "OperatingModelProcess"
+          ],
+          "sourceFields": [
+            "id"
+          ]
+        },
+        {
+          "path": "healthCards[id=sla].value",
+          "label": "Slot utilisation",
+          "basisType": "hybrid",
+          "sourceBasis": "Current Group 1 slot utilisation from current measures, with canonical slot totals used only if current slot-volume measures are absent.",
+          "sourceEntities": [
+            "MeasureResult",
+            "AppointmentSlot",
+            "OPConsultation"
+          ],
+          "sourceFields": [
+            "published_slots",
+            "booked_slots",
+            "attended_slots"
+          ]
+        },
+        {
+          "path": "healthCards[id=risk].value",
+          "label": "High-risk situations",
+          "basisType": "direct",
+          "sourceBasis": "Count of current SituationOccurrence rows.",
+          "sourceEntities": [
+            "SituationOccurrence"
+          ],
+          "sourceFields": [
+            "severity"
+          ]
+        },
+        {
+          "path": "healthCards[id=value].value",
+          "label": "Value at risk",
+          "basisType": "direct",
+          "sourceBasis": "Sum of current SituationOccurrence.impact_amount.",
+          "sourceEntities": [
+            "SituationOccurrence"
+          ],
+          "sourceFields": [
+            "impact_amount"
+          ]
+        },
+        {
+          "path": "dataset.quality",
+          "label": "Dataset quality",
+          "basisType": "estimated",
+          "sourceBasis": "Estimated quality score, not a stored canonical KPI.",
+          "sourceFields": [
+            "dataset.isEstimated",
+            "dataset.estimatedFields"
+          ]
+        }
+      ]
+    }
+  }
+}

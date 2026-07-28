@@ -1,0 +1,41 @@
+﻿USE CASE 2 -- CREDIT REALISATION & AR
+"Reporting period 2026-07-01 to 2026-07-31, as of 2026-07-25. AR figures are point-in-time balances across all claims."
+
+THE HEADLINE
+,₹23.77Cr is outstanding and it is old: 7.9% of it (₹1.89Cr) has been
+,past due for more than 90 days. DSO stands at 52.6 days against a 45-day target.
+,Pulling DSO to target would release ₹3.43Cr of cash.
+
+WHAT THE DATA SHOWS,figure,where to verify it
+Open AR (all claims),₹23.77Cr,Credit enterprise -> open_ar_all_time
+AR more than 90 days past due,₹1.89Cr  (7.9%),Credit enterprise -> ar_above_90_pct
+Billing rate,₹45.21L per day,trailing 90-day claim value / 90
+DSO,52.6 days  (target 45),AR balance / daily billing rate
+
+THE CONCENTRATION -- THIS IS THE ACTIONABLE PART,figure,
+Aarogya Insurance,₹4.61Cr open AR,19.4% of ALL outstanding
+Aarogya Insurance DSO,52.6 days,-0% vs the enterprise average
+,One payer holds nearly a third of the receivable and collects far slower than the rest.,
+,"This is a single-relationship problem, not a systemic collections problem.",
+
+"CASH RELEASE, SIZED",released,how it is derived
+DSO to 45 days (target),₹3.43Cr,₹23.77Cr - (45 x ₹45.21L per day)
+DSO to 90 days (interim),₹-16.92Cr,₹23.77Cr - (90 x ₹45.21L per day)
+
+WHAT THE RECOVERY CURVE SAYS
+,"Recovery is measured from actual outcomes, not modelled: claims that were never denied"
+,"recover ~99% of their value, denied claims ~81%, and the rate barely moves with age."
+,So chasing OLD claims recovers little extra -- preventing DENIALS is what moves cash.
+,See Recovery curve for the rate behind every age band.
+
+THE CAVEAT THAT MATTERS
+,Month-to-date flow ratios are not comparable to a full-period goal. Cash arrives after
+,"billing, so a part-month realisation figure is incomplete by construction; each KPI"
+,carries its matured trailing figure alongside for exactly this reason.
+,"AR, ageing and DSO are balances and are deliberately NOT period-scoped."
+
+HOW THESE NUMBERS WERE CHECKED
+,"Open AR reconciles to the enterprise total from the payor-type split, the payer split"
+,AND the ageing bucket x payer matrix -- three independent paths to the same figure
+,(see Reconciliation). Realisation counts cash actually allocated to claims
+,"(RemittanceAllocation), never a status field."

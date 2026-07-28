@@ -1,0 +1,3 @@
+claim_code,payer,service_date,submitted_at,submitted_amount,outstanding_amount
+COLLIDE-CLM-001,PAY001,2026-07-01,2026-07-01,5000,5000
+COLLIDE-CLM-002,PAY001,2026-07-02,2026-07-02,6000,0

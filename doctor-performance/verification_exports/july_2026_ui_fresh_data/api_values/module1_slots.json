@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "sections": {
+      "noShow": {
+        "heading": "No-show risk"
+      },
+      "actions": {
+        "heading": "Recommended slot actions"
+      }
+    },
+    "snapshot": {
+      "runId": "run_payout_sync_20260725_110653",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-07-31",
+      "asOfDate": "2026-07-25",
+      "dataAsOfDate": "2026-07-25"
+    }
+  },
+  "heatmap": {
+    "metric": "fill",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "hours": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "grid": [
+      [
+        100,
+        100,
+        72,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100,
+        100,
+        75,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100,
+        100,
+        73,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100,
+        100,
+        74,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100,
+        100,
+        75,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100,
+        100,
+        73,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "max": 100,
+    "legend": [
+      {
+        "color": "#E1F5F1",
+        "label": "Low fill"
+      },
+      {
+        "color": "#DE4C42",
+        "label": "Over-demand"
+      }
+    ],
+    "meta": {
+      "specialtyOptions": [
+        "All specialties",
+        "Cardiology",
+        "Dermatology",
+        "Emergency Medicine",
+        "ENT",
+        "Gastroenterology",
+        "General Medicine",
+        "General Surgery",
+        "Nephrology",
+        "Neurology",
+        "Obstetrics & Gynaecology",
+        "Oncology",
+        "Ophthalmology",
+        "Orthopaedics",
+        "Paediatrics",
+        "Pulmonology",
+        "Urology"
+      ],
+      "facilityOptions": [
+        "All facilities",
+        "Daycare & Diagnostics Centre",
+        "Main Hospital"
+      ]
+    }
+  },
+  "noShowRisk": {
+    "max": 14.9,
+    "threshold": 12,
+    "items": [
+      {
+        "label": "ENT",
+        "value": 14.2
+      },
+      {
+        "label": "General Surgery",
+        "value": 14.9
+      },
+      {
+        "label": "Nephrology",
+        "value": 12.9
+      },
+      {
+        "label": "Orthopaedics",
+        "value": 13.5
+      },
+      {
+        "label": "Cardiology",
+        "value": 12.8
+      },
+      {
+        "label": "Neurology",
+        "value": 13.9
+      },
+      {
+        "label": "Oncology",
+        "value": 14.4
+      },
+      {
+        "label": "General Medicine",
+        "value": 13.4
+      },
+      {
+        "label": "Paediatrics",
+        "value": 13.2
+      },
+      {
+        "label": "Urology",
+        "value": 14.6
+      }
+    ]
+  },
+  "recommendedActions": [
+    {
+      "kind": "recommend",
+      "title": "Rebalance Urology sessions and tighten reminder control",
+      "text": "Rebalance Urology sessions and tighten reminder control"
+    },
+    {
+      "kind": "recommend",
+      "title": "Close Charge Capture & Realisation Leakage",
+      "text": "Close Charge Capture & Realisation Leakage"
+    },
+    {
+      "kind": "recommend",
+      "title": "Improve OT & Room Utilisation",
+      "text": "Improve OT & Room Utilisation"
+    },
+    {
+      "kind": "recommend",
+      "title": "Accelerate Payer Collections Cycle",
+      "text": "Accelerate Payer Collections Cycle"
+    },
+    {
+      "kind": "recommend",
+      "title": "Improve Credit Realisation",
+      "text": "Improve Credit Realisation"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "extractType": "live_derived_db_tables",
+  "runId": "run_payout_sync_20260725_110653",
+  "periodStart": "2026-07-01",
+  "periodEnd": "2026-07-31",
+  "asOfDate": "2026-07-25",
+  "note": "These are live DB-derived tables for the deployed EDNS run. They cover the computed layers referenced as derived_db_table / derived_db in the verification files.",
+  "tables": {
+    "calculation_run.csv": 1,
+    "measure_result.csv": 150,
+    "kpi_result.csv": 75,
+    "signal_occurrence.csv": 0,
+    "situation_occurrence.csv": 0,
+    "rca_finding.csv": 0
+  }
+}

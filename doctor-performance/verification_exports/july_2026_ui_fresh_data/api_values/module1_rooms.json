@@ -1,0 +1,143 @@
+{
+  "kpis": [
+    {
+      "tag": "ROOM",
+      "label": "Consultation-room utilisation",
+      "value": "93.5%",
+      "foot": "productive vs available doctor minutes",
+      "trend": "up"
+    },
+    {
+      "tag": "CR",
+      "label": "Consultation rooms",
+      "value": "75",
+      "foot": "distinct rooms in use across all doctors",
+      "trend": "flat"
+    },
+    {
+      "tag": "OT",
+      "label": "Operation theatres",
+      "value": "8",
+      "foot": "3,830 sessions logged",
+      "trend": "flat"
+    },
+    {
+      "tag": "LOAD",
+      "label": "Slot load vs capacity",
+      "value": "81.0%",
+      "foot": "127,497 booked of 157,488 slots",
+      "trend": "up"
+    },
+    {
+      "tag": "WALK",
+      "label": "Walk-in rate",
+      "value": "10.9%",
+      "foot": "13,511 of 123,667 consultations had no advance slot",
+      "trend": "flat"
+    }
+  ],
+  "processes": {
+    "heading": "Procedure & OT process performance",
+    "columns": [
+      {
+        "key": "process",
+        "label": "Process"
+      },
+      {
+        "key": "avgCycle",
+        "label": "Avg cycle"
+      },
+      {
+        "key": "target",
+        "label": "Target"
+      },
+      {
+        "key": "slaBreach",
+        "label": "SLA breach"
+      },
+      {
+        "key": "highRisk",
+        "label": "High-risk"
+      },
+      {
+        "key": "value",
+        "label": "Value"
+      },
+      {
+        "key": "rootCause",
+        "label": "Top root cause"
+      }
+    ],
+    "rows": [
+      {
+        "id": "consultation-rooms",
+        "process": "Consultation Rooms",
+        "avgCycle": "93.5%",
+        "target": "85.0%",
+        "slaBreach": 6.5,
+        "highRisk": 75,
+        "value": "₹39.80Cr",
+        "rootCause": "Overlapping session bookings & unbooked capacity"
+      },
+      {
+        "id": "procedure-execution",
+        "process": "Procedure execution",
+        "avgCycle": "119.3m",
+        "target": "119.3m",
+        "slaBreach": 40.8,
+        "highRisk": 3719,
+        "value": "₹0",
+        "rootCause": "Late starts and case overruns"
+      },
+      {
+        "id": "ot-room-utilisation",
+        "process": "OT room utilisation",
+        "avgCycle": "135945.4m",
+        "target": "287250.0m staffed",
+        "slaBreach": 52.7,
+        "highRisk": 8,
+        "value": "₹12.10Cr",
+        "rootCause": "Unused staffed OT capacity"
+      }
+    ]
+  },
+  "meta": {
+    "runId": "run_payout_sync_20260725_110653",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "asOfDate": "2026-07-25",
+    "dataAsOfDate": "2026-07-25",
+    "audit": {
+      "enabled": true,
+      "summary": "Room and procedure numbers come from consultation-room utilisation, OT session, procedure, slot, and billing aggregates.",
+      "rules": [
+        {
+          "path": "kpis[].value",
+          "label": "Room KPI values",
+          "basisType": "hybrid",
+          "sourceBasis": "Rendered from consultation-room utilisation, room count, OT count, slot load/capacity, and walk-in calculations.",
+          "sourceEntities": [
+            "DoctorSession",
+            "AppointmentSlot",
+            "OPConsultation",
+            "OTSession",
+            "BillingCharge"
+          ]
+        },
+        {
+          "path": "processes.rows[].value",
+          "label": "Process value",
+          "basisType": "derived",
+          "sourceBasis": "Financial or exposure value derived per room/OT process row from the same canonical room/OT aggregates.",
+          "sourceEntities": [
+            "DoctorSession",
+            "OPConsultation",
+            "OTSession",
+            "ProcedureCase",
+            "BillingCharge"
+          ]
+        }
+      ]
+    }
+  }
+}

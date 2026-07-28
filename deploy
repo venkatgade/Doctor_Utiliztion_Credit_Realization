@@ -1,0 +1,13 @@
+#!/bin/bash
+# deploy
+
+
+# Rebuild all images without cache
+#docker compose -f docker-compose.local2.yml build 
+
+# Start up in detached mode
+docker compose -f docker-compose.local2.yml down
+docker compose -f docker-compose.local2.yml up -d --build
+
+#docker compose -f docker-compose.local2.yml build --no-cache
+#docker compose -f docker-compose.local2.yml up -d

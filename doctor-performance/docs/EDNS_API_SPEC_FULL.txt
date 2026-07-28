@@ -1,0 +1,1373 @@
+EDNS 360 FINAL API SPECIFICATION
+================================
+
+Status
+------
+This document reflects the implemented backend contract.
+
+Runtime modes
+-------------
+1. Demo packaged dataset mode
+2. Generic workbook / CSV / ZIP upload mode
+
+Timezone
+--------
+- Application timezone: `Asia/Kolka
+ta`
+- Generic upload datetimes are normalized to IST
+
+Base conventions
+----------------
+- Base URL: `/api/v1`
+- Content type: `application/json`
+- Uploads: `multipart/form-data`
+- Ask EDNS accepts `question`; legacy `q` is also accepted
+- Agent runtime is fully local: `local_knowledge_agent`
+- No external LLM dependency is required for agent execution
+
+Authentication
+--------------
+Every endpoint below requires a JWT bearer token EXCEPT `GET /api/v1/health/` and the two
+token endpoints themselves. Obtain a Django user first (`manage.py createsuperuser` or the
+admin site), then:
+
+0.1 `POST /api/v1/auth/token`
+Request:
+{
+  "username": "admin",
+  "password": "..."
+}
+Response:
+{
+  "access": "<jwt access token, ~5 min lifetime by default>",
+  "refresh": "<jwt refresh token>"
+}
+
+0.2 `POST /api/v1/auth/token/refresh`
+Request:
+{
+  "refresh": "<jwt refresh token>"
+}
+Response:
+{
+  "access": "<new jwt access token>"
+}
+
+Send the access token on every other request:
+  Authorization: Bearer <access token>
+
+A missing/expired/invalid token returns:
+{
+  "detail": "Authentication credentials were not provided."
+}
+with HTTP 401.
+
+0.3 `GET /api/v1/me`
+Current signed-in user, for topbar chrome (avatar initials, name, role).
+{
+  "id": "3",
+  "name": "Anand",
+  "initials": "AN",
+  "email": "anand@experienceflow.ai",
+  "role": "Operations head",
+  "roleKey": "operations_head"
+}
+`role`/`roleKey` are derived from `is_superuser` today (`Administrator`/`administrator` vs
+`Operations head`/`operations_head`) -- there is no dedicated role/persona model yet, so every
+non-superuser account reads as the same generic role.
+
+0.4 `GET /api/v1/bootstrap`
+One call at app start. Serves app chrome: navigation, route subtitles, the live dataset card,
+the six-layer-answer copy, and every status/severity vocabulary used across the app (see
+"Meta envelopes and vocabularies" below). Response shape matches the Master API Spec section 2
+verbatim, with `datasetCard`/`app.datasetStatus` populated from the live `control_summary()`
+dataset counts (falls back to a zeroed, `not-ready` card if no computation run has completed
+yet, rather than a fake dataset). Field reference: see the frontend Master API Spec doc for
+the exact shape (`app`, `navigation`, `routeSubtitles`, `datasetCard`, `search`, `askButton`,
+`uploadButton`, `sixLayerAnswer`, `vocabularies`, `kpiTileLabels`, `kpiDetailLabels`,
+`chartLabels`, `uploadUI`) -- it is reproduced there and not duplicated here to avoid drift.
+
+Meta envelopes and vocabularies
+-------------------------------
+Every list/tab endpoint below now additionally returns a `meta` key alongside its existing
+data fields (heading/subheading/columns/tabs/sections/card hints, per the calling screen).
+This is additive -- no existing field on any endpoint was removed or renamed to make room for
+`meta`, so an older frontend build that ignores `meta` keeps working unchanged.
+
+Status/severity fields on entity, patient, journey-step and alert objects are vocabulary
+*codes* (e.g. `"efficient"`, `"Outstanding"`, `"done"`, `"high"`), not display strings -- the
+frontend resolves `label`/`tone` from `GET /bootstrap` -> `vocabularies.*` by code. This was
+already true for `entityStatus`/`patientStatus`/`journeyStepStatus` codes on doctor, specialty,
+patient and journey-step objects; `KpiSummary.direction` changed in this pass from a literal
+string (`"Higher is better"`) to the `higher`/`lower` code, resolved the same way via
+`vocabularies.kpiDirection` -- this is a breaking field-value change for any client reading
+`direction` as a display string.
+
+Full endpoint index (every route that exists, cross-referenced to its section below)
+--------------------------------------------------------------------------------------
+Auth (no bearer token required)
+  POST   /api/v1/auth/token                                                                    §0.1
+  POST   /api/v1/auth/token/refresh                                                             §0.2
+Current user / app chrome
+  GET    /api/v1/me                                                                              §0.3
+  GET    /api/v1/bootstrap                                                                       §0.4
+Platform and orchestration
+  GET    /api/v1/health/                       (no auth)                                        §1.1
+  GET    /api/v1/architecture/                                                                   §1.2
+  GET    /api/v1/platform/status                                                                 §1.3
+  POST   /api/v1/uploads/operational-data                                                        §1.4
+  POST   /api/v1/computation-runs                                                                 §1.5
+  GET    /api/v1/computation-runs/{runId}                                                        §1.6
+  GET    /api/v1/computation-runs/{runId}/tasks                                                  §1.7
+Control Centre
+  GET    /api/v1/control-centre/summary                                                          §2.1
+  GET    /api/v1/control-centre/journey                                                          §2.2
+  GET    /api/v1/control-centre/groups                                                           §2.3
+Objectives
+  GET    /api/v1/objectives/kpis                                                                 §3.1
+  GET    /api/v1/objectives/kpis/{objectiveId}                                                   §3.2
+  GET    /api/v1/objectives/cascade                                                              §3.3
+Shared KPI schema
+  GET    /api/v1/kpis/{kpiId}                                                                    §4.2
+Module 1 — Doctor Revenue and OP Utilisation
+  GET    /api/v1/module1/meta                                                                    §5.0
+  GET    /api/v1/module1/executive-summary                                                       §5.1
+  GET    /api/v1/module1/specialties                                                              §5.2
+  GET    /api/v1/module1/specialties/kpis                          (KpiSummary list)             §5.2
+  GET    /api/v1/module1/specialties/{specialtyId}/answer                                        §5.2
+  GET    /api/v1/module1/doctors?page=&pageSize=                                                 §5.3
+  GET    /api/v1/module1/doctors/kpis                               (KpiSummary list)             §5.4
+  GET    /api/v1/module1/doctors/{doctorId}                                                       §5.5
+  GET    /api/v1/module1/doctors/{doctorId}/answer                                                §5.6
+  GET    /api/v1/module1/doctors/{doctorId}/payers                                                §5.7
+  GET    /api/v1/module1/doctors/{doctorId}/payers/kpis             (KpiSummary list)             §5.7
+  GET    /api/v1/module1/doctors/{doctorId}/payers/{payerId}/answer                               §5.8
+  GET    /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients                             §5.9
+  GET    /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/kpis (cohort KpiSummary)     §5.9
+  GET    /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/{patientId}/kpis            §5.10
+  GET    /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/{patientId}/journey         §5.11
+  GET    /api/v1/module1/heatmap?metric=                                                          §5.12
+  GET    /api/v1/module1/slots                                                                    §5.13
+  GET    /api/v1/module1/slots/no-show-risk                                                       §5.14
+  GET    /api/v1/module1/slots/recommended-actions                                                §5.15
+  GET    /api/v1/module1/rooms                                                                    §5.16
+  GET    /api/v1/module1/payout                                                                   §5.17
+  GET    /api/v1/module1/rca                                                                      §5.18
+Module 2 — Credit Utilisation, Realisation and AR
+  GET    /api/v1/module2/meta                                                                     §6.0
+  GET    /api/v1/module2/executive                                                                §6.1
+  GET    /api/v1/module2/payers                                                                   §6.2
+  GET    /api/v1/module2/ageing                                                                   §6.3
+  GET    /api/v1/module2/funnel                                                                   §6.4
+  GET    /api/v1/module2/denials                                                                  §6.5
+  GET    /api/v1/module2/collection?page=&pageSize=                                               §6.6
+Process Explorer
+  GET    /api/v1/process-explorer/groups                                                          §7.1
+  GET    /api/v1/process-explorer/processes?group=&search=&page=&pageSize=                        §7.2
+  GET    /api/v1/process-explorer/processes/{name}/answer                                         §7.3
+Ask EDNS
+  GET    /api/v1/ask/suggestions                                                                  §8.1
+  POST   /api/v1/ask/query                                                                         §8.2
+  GET    /api/v1/ask/answers/{answerId}                                                            §8.3
+Actions and recommendation learning
+  POST   /api/v1/actions                                                                           §9.1
+  GET    /api/v1/actions/{actionId}                                                                §9.2
+  PATCH  /api/v1/actions/{actionId}                                                                §9.3
+Notifications, reports, quality
+  GET    /api/v1/notifications                                                                    §10.1
+  POST   /api/v1/notifications/{notificationId}/ack                                                §10.2
+  GET    /api/v1/reports/templates                                                                 §10.3
+  POST   /api/v1/reports/generate                                                                  §10.4
+  GET    /api/v1/reports/jobs/{jobId}                                                              §10.5
+  GET    /api/v1/quality/summary                                                                   §10.6
+
+Total: 62 routes (2 auth + 60 under /api/v1/ via edns_api.urls). Every route above requires a
+JWT bearer token except `GET /api/v1/health/` and the two auth endpoints. This index is
+generated from `edns_api/urls.py` + `config/urls.py` directly -- if a route is added there, add
+it here too so this list never drifts from what's actually deployed.
+
+1. Platform and orchestration
+-----------------------------
+
+1.1 `GET /api/v1/health/`
+Request:
+{}
+Response (no auth required):
+{
+  "ok": true,
+  "application": "edns_360_backend",
+  "mode": "metadata-driven-computation-platform",
+  "phase": "execution-enabled"
+}
+
+1.2 `GET /api/v1/architecture/`
+Response shape:
+{
+  "apps": ["edns_core", "edns_metadata", "edns_ingestion", "edns_canonical", "edns_engine", "edns_intelligence", "edns_agents", "edns_api"],
+  "postgresql_ready": true,
+  "agentRuntime": {"mode": "local_knowledge_agent", "externalLlmDependency": false, "knowledgeControl": "repo_and_database"},
+  "formula_dsl": {"safeOperators": ["abs", "add", "coalesce", "divide", "eq", "gt", "gte", "literal", "lt", "lte", "max", "min", "multiply", "negate", "neq", "nullif", "ref", "round", "safe_divide", "subtract"]},
+  "pipelinePhases": ["validation", "mapping", "canonical-load", "measure-computation", "kpi-computation", "signal-detection", "situation-composition", "rca", "forecast", "recommendation", "action-orchestration", "agent-execution", "projection", "action-learning"],
+  "phaseStatus": {"sourceSystems": 0, "measures": 0, "kpis": 0, "signalDefinitions": 0, "situationDefinitions": 0, "forecastModels": 0, "recommendationDefinitions": 0, "agentDefinitions": 0, "runs": 0}
+}
+
+1.3 `GET /api/v1/platform/status`
+Response shape:
+{
+  "definitions": {
+    "signals": 1,
+    "situations": 1,
+    "forecastModels": 1,
+    "recommendations": 1,
+    "agents": 1
+  },
+  "occurrences": {
+    "signals": 2,
+    "situations": 2,
+    "actions": 2,
+    "agentRuns": 2
+  },
+  "latestRun": {
+    "runId": "run_20260718_113859_1236a2",
+    "status": "completed",
+    "recordsProcessed": 14,
+    "measuresComputed": 46,
+    "kpisComputed": 9,
+    "signalsDetected": 2,
+    "situationsFormed": 2,
+    "forecastsGenerated": 9,
+    "recommendationsGenerated": 2,
+    "agentRunsTriggered": 2,
+    "rcaHypothesesEvaluated": 2,
+    "durationMs": 1000
+  }
+}
+
+1.4 `POST /api/v1/uploads/operational-data`
+Request:
+- multipart/form-data
+Fields (send ONE of `file` or `files`, not both):
+  - `sourceSystemCode`: string, optional, defaults to `excel_ui_generic`
+  - `file`: single Excel/CSV/ZIP file -- the original, still-supported single-file path.
+    Optional when `metadata.sourcePath` is used instead.
+  - `files`: REPEATED file parts (send the same `files` field name once per file, 2..N times)
+    -- accepts `.xlsx .xls .xlsm .csv .zip`, any mix. All files land in ONE upload batch/
+    `uploadId`. This is the new multi-file path requested by the frontend team; `files`
+    (repeated) was the option implemented, not a differently-named single-list alternative.
+  - `metadata`: optional JSON payload
+
+Multi-file semantics:
+  - Every file is parsed independently, then merged into the batch. If two files happen to
+    produce the same sheet/object name (e.g. both are named `claim.csv`, or both contain a
+    sheet called "Claims"), their rows are CONCATENATED, not one overwriting the other -- and
+    both still appear as separate entries in the `files[]` breakdown below (matched by
+    position, since filename alone isn't guaranteed unique across the set).
+  - Validation runs once, across everything staged from every file together.
+  - There is no per-file size limit enforced server-side beyond Django's default request body
+    limits; the client-side 50 MB guard mentioned in the frontend brief is a client policy, not
+    something the server currently caps independently -- flag if you want a server-side cap too.
+
+Example multipart semantic payload (single file, unchanged):
+{
+  "sourceSystemCode": "excel_ui_generic",
+  "file": "EDNS_Generic_Upload.xlsx"
+}
+
+Example multipart semantic payload (multi-file, new):
+{
+  "sourceSystemCode": "excel_ui_generic",
+  "files": ["doctor_master.xlsx", "claims_june.csv"]
+}
+
+Example response, single file (`file` field) -- UNCHANGED, no `filesReceived`/`files`/`rejections` keys:
+{
+  "uploadId": "upl_20260718_113856_92d82d",
+  "status": "validated",
+  "sheetsReceived": 14,
+  "rowsReceived": 14,
+  "validRows": 14,
+  "rejectedRows": 0
+}
+
+Example response, multi-file (`files` field) -- adds `filesReceived`, `files[]`, `rejections[]`:
+{
+  "uploadId": "upl_20260719_115901_a1b2c3",
+  "status": "validated",
+  "filesReceived": 2,
+  "sheetsReceived": 6,
+  "rowsReceived": 4820,
+  "validRows": 4790,
+  "rejectedRows": 30,
+  "files": [
+    { "name": "doctor_master.xlsx", "sheets": 3, "rows": 2400, "validRows": 2395, "rejectedRows": 5 },
+    { "name": "claims_june.csv",    "sheets": 1, "rows": 2420, "validRows": 2395, "rejectedRows": 25 }
+  ],
+  "rejections": [
+    { "file": "claims_june.csv", "row": 118, "reason": "validation failed" }
+  ]
+}
+`rejections[]` is capped at the first 20 rejected rows across the whole batch (not per file) to
+keep the response bounded on large uploads; `rejectedRows` per file and in aggregate is always
+the true count regardless of the cap.
+
+`status`: `validated` (all rows staged, proceed) · `rejected` (any row rejected -- current
+implementation still returns `validated`/`rejected` based on the DRF `UploadBatch.Status`
+enum's existing `validated`/`rejected` values; there is no distinct `partial` status today --
+if you need "proceed but warn," treat `rejectedRows > 0` with `status: "validated"` as that
+signal, since a fully-rejected batch is comparatively rare and would need every row to fail).
+
+Errors: `400` bad file type / corrupt workbook (body `{ "error": "..." }`) -- verified live: an
+unsupported extension (e.g. `.txt`) returns `400 {"error": "Unsupported upload type: .txt"}`;
+a truncated/corrupt workbook returns `400` with the underlying parser's message. Both
+previously raised an unhandled `500` (raw HTML error page) -- fixed as part of this change,
+since the polling contract needs a real error body to show the user, not a blank crash page.
+No explicit `413` handler is implemented today (oversized uploads currently surface via
+whatever Django's request-body size limits produce, not a dedicated `413` with a JSON body --
+flag if you need that distinguished from a generic `400`).
+
+1.5 `POST /api/v1/computation-runs`
+Request:
+{
+  "uploadId": "upl_20260718_113856_92d82d",
+  "modules": ["doctor-utilisation", "credit-realisation"],
+  "periodStart": "2026-06-01",
+  "periodEnd": "2026-06-30",
+  "asOfDate": "2026-07-18",
+  "mode": "incremental"
+}
+`mode` is optional, defaults to `"incremental"`. `"full"` runs the original unmodified
+full-dataset recompute (formula/mapping changes, historical correction, backfill,
+administrator-triggered rebuild). `mode` only affects the generic (non-demo) upload path --
+a demo-dataset upload (source path matches the packaged synthetic zip) always runs its own
+full engine regardless of `mode`.
+
+**Sync, not async**: this endpoint runs the computation inline and does not return until it is
+done -- there is no separate queued/running state visible via polling today (see "Summary of
+asks" at the end of this document for the full reasoning). `status` in the response is
+therefore always `"completed"` or `"failed"`, never `"running"`/`"queued"`; `phase`/`progress`
+are included per the frontend's optional contract but only ever show the two end states
+(`"projection"`/100 or `"failed"`/100) since there's no genuine partial-progress state to
+report. The 4-step stepper's "Computing" stage should be driven by this call being in flight
+(a spinner), not by polling a running status.
+
+Example response (mode="incremental", nothing changed since the last upload for this batch):
+{
+  "runId": "incr_147c6862e5",
+  "status": "completed",
+  "recordsProcessed": 0,
+  "measuresComputed": 0,
+  "kpisComputed": 0,
+  "signalsDetected": 0,
+  "situationsFormed": 0,
+  "forecastsGenerated": 0,
+  "recommendationsGenerated": 0,
+  "agentRunsTriggered": 0,
+  "rcaHypothesesEvaluated": 0,
+  "durationMs": 30,
+  "phase": "projection",
+  "progress": 100
+}
+
+Example response (mode="incremental", a payer's claim changed):
+{
+  "runId": "incr_9a21fcab31",
+  "status": "completed",
+  "measuresComputed": 2,
+  "kpisComputed": 2,
+  "durationMs": 210,
+  "phase": "projection",
+  "progress": 100
+}
+
+Example response (compute failed -- verified live by forcing a bad batch):
+{
+  "runId": "run_20260719_083131_6b04be",
+  "status": "failed",
+  "recordsProcessed": 0,
+  "durationMs": 0,
+  "phase": "failed",
+  "progress": 100,
+  "error": "No upload file or source path supplied."
+}
+Both `mode="full"` and `mode="incremental"` compute failures now return this shape (`201` HTTP
+status -- the request itself succeeded, the run failed) rather than an unhandled `500`; this
+was a real gap found and fixed while implementing this contract (`ComputationRunService` had
+no top-level try/except around the full/demo engine call).
+
+1.6 `GET /api/v1/computation-runs/{runId}`
+Response shape (identical fields to the create response above, plus `executionPlan`/
+`intelligence`/`agents`):
+{
+  "runId": "run_20260718_113859_1236a2",
+  "status": "completed",
+  "recordsProcessed": 14,
+  "measuresComputed": 46,
+  "kpisComputed": 9,
+  "signalsDetected": 2,
+  "situationsFormed": 2,
+  "forecastsGenerated": 9,
+  "recommendationsGenerated": 2,
+  "agentRunsTriggered": 2,
+  "rcaHypothesesEvaluated": 2,
+  "durationMs": 1000,
+  "phase": "projection",
+  "progress": 100,
+  "executionPlan": {"phases": ["validation", "mapping", "canonical-load", "measure-computation", "kpi-computation", "signal-detection", "situation-composition", "rca", "forecast", "recommendation", "action-orchestration", "agent-execution", "projection", "action-learning"]},
+  "intelligence": {"signals": {"definitions": 1, "detected": 2}, "situations": {"definitions": 1, "formed": 2}, "forecasts": {"models": 1, "runs": 1}, "recommendations": {"definitions": 1, "generated": 2}},
+  "agents": {"definitions": 1, "runs": 2}
+}
+`phase` is one of `queued` · `computing` · `projection` (= done/completed) · `failed` -- given
+this endpoint is synchronous, in practice you will only ever observe `projection` or `failed`
+when polling after the create call returns; `queued`/`computing` are included for contract
+completeness in case a future async dispatch path is added, not because they're reachable today.
+`error` is present (string) only when `status: "failed"`.
+
+When the run used `mode="incremental"`, `executionPlan` additionally carries an `incremental`
+key (merged in, the static `phases`/`validate_*` keys above are unaffected):
+{
+  "executionPlan": {
+    "mode": "incremental",
+    "incremental": {
+      "rowsChanged": 1,
+      "measuresAffected": 2,
+      "kpisAffected": 2,
+      "signalsAffected": 1,
+      "situationsAffected": 1,
+      "periodsReopened": 2,
+      "scopesRecomputed": 1,
+      "measureResultsSuperseded": 2,
+      "kpiResultsSuperseded": 2,
+      "taskCount": 12,
+      "tasksSkipped": 0,
+      "failures": 0,
+      "retryCount": 0,
+      "executionOrder": ["measure:claim_submitted_amount", "measure:outstanding_amount", "kpi:GENERIC_REALISATION_PCT", "kpi:GENERIC_OUTSTANDING_PCT", "signal:GENERIC_LOW_REALISATION", "situation:GENERIC_COLLECTION_RISK"]
+    }
+  }
+}
+
+1.7 `GET /api/v1/computation-runs/{runId}/tasks`
+Per-task status for an incremental run (task rows persist even if the run itself failed, for
+retry/audit). Response shape:
+{
+  "runId": "incr_9a21fcab31",
+  "tasks": [
+    {
+      "id": "b1e2...",
+      "definitionType": "kpi",
+      "definitionKey": "GENERIC_REALISATION_PCT",
+      "scopeType": "payer",
+      "scopeKey": "PAYER_A",
+      "periodStart": "2026-06-01",
+      "periodEnd": "2026-06-30",
+      "priority": "medium",
+      "status": "done",
+      "attempts": 0,
+      "lastError": "",
+      "reason": "claim:CLM-A-1 update (submitted_amount)"
+    }
+  ],
+  "statusCounts": {"done": 12}
+}
+`status` is one of `pending`, `running`, `done`, `failed`, `skipped`. A `failed` task can be
+retried (`IncrementalComputationEngine.retry_task`) -- retried from scratch, idempotent, same
+correct result.
+
+2. Control Centre
+-----------------
+
+2.1 `GET /api/v1/control-centre/summary`
+Example response:
+{
+  "network": "EDNS Generic Network",
+  "datasetReady": true,
+  "dataset": {
+    "transactions": 2,
+    "groups": 6,
+    "processes": 6,
+    "facilities": 1,
+    "milestones": 12,
+    "quality": 95.0
+  },
+  "healthCards": [
+    {"id": "transactions", "tag": "TX", "label": "Transactions analysed", "value": "2", "foot": "uploaded generic dataset", "trend": "up", "accent": "#2F74D0", "answerId": "transactions"},
+    {"id": "sla", "tag": "SLA", "label": "Utilisation proxy", "value": "0.0%", "foot": "computed from generic KPIs", "trend": "warn", "accent": "#DE4C42", "answerId": "sla"}
+  ],
+  "meta": {
+    "hero": {"eyebrow": "Enterprise Operations Intelligence", "title": "See every hospital process, understand every delay, and convert insight into accountable action.", "description": "This workspace analyses <b>N live transactions</b> across <b>G operational groups and P processes</b> ... (N/G/P are the live dataset counts).", "actions": [{"key": "open-m1", "label": "Open Doctor & Utilisation module", "route": "/doctor-utilisation", "variant": "primary"}, {"key": "open-m2", "label": "Open Credit Realisation module", "route": "/credit-realisation", "variant": "ghost"}]},
+    "sections": {"health": {"heading": "Enterprise health today", "subheading": "Near real-time · click a card to ask EDNS"}, "objectives": {"heading": "Business objective performance", "subheading": "Scorecard linking process outcomes to strategy · click for full KPI detail"}, "groups": {"heading": "Operational group performance", "subheading": "Click a group to explore its processes"}}
+  }
+}
+`healthCards[].spark` (mini-sparkline) is intentionally NOT sent -- there is no per-hour/day
+time series backing it yet, and fabricating one would misrepresent estimated data as measured.
+Add it once a real sub-daily series exists rather than faking it now.
+
+2.2 `GET /api/v1/control-centre/journey`
+Response:
+{
+  "stages": [
+    {"id": "upload", "name": "Upload", "status": "done", "value": 14},
+    {"id": "compute", "name": "Compute", "status": "done", "value": 9},
+    {"id": "signals", "name": "Signals", "status": "done", "value": 2},
+    {"id": "actions", "name": "Actions", "status": "done", "value": 2}
+  ]
+}
+
+2.3 `GET /api/v1/control-centre/groups` (new)
+Operational group cards -- reuses the same real counts as Process Explorer's group list.
+{
+  "items": [
+    {"id": 1, "name": "Doctor & OPD", "nProc": 3, "tx": 18, "txDisplay": "18", "breachPct": 10.0, "high": 21, "valM": 0.49, "status": {"code": "on_track", "label": "On track", "tone": "good"}}
+  ]
+}
+`status` thresholds: `breachPct >= 62` -> `breached`, `>= 60` -> `at_risk`, else `on_track`.
+
+3. Objectives
+-------------
+
+3.1 `GET /api/v1/objectives/kpis`
+Response:
+{
+  "items": [KpiSummary, ...]
+}
+
+3.2 `GET /api/v1/objectives/kpis/{objectiveId}`
+Response:
+{
+  "id": "...",
+  "metric": "...",
+  "value": 89.5
+}
+
+3.3 `GET /api/v1/objectives/cascade`
+Response:
+{
+  "items": [KpiSummary, ...]
+}
+
+4. Shared KPI schema
+--------------------
+
+4.1 `KpiSummary`
+`_current_kpis()` resolves "current" as the latest **published** period per
+(kpi, scope_type, scope_key) across every completed run, not "whatever the most recent
+CalculationRun happened to touch" -- see the incremental-engine note in
+EDNS_INCREMENTAL_COMPUTATION.md for why that distinction matters (an incremental run only
+recomputes the scopes it actually touched; scoping reads to one run ID left every other
+scope, and any zero-change run, reading back empty).
+{
+  "id": "generic_realisation_pct--payer--pay1",
+  "uid": "generic_realisation_pct--payer--pay1",
+  "key": "generic_realisation_pct",
+  "metric": "Generic Realisation",
+  "unit": "Percentage",
+  "scopeType": "payer",
+  "scopeId": "PAY1",
+  "scopeName": "Alpha Payer",
+  "accent": "#2F74D0",
+  "direction": "higher",
+  "higher": true,
+  "value": 89.5,
+  "goal": 80.0,
+  "baseline": 89.5,
+  "lastMonth": 89.5,
+  "attainment": 111.88,
+  "status": "MET",
+  "fmt": "pct",
+  "step": 0.5,
+  "delta": 0,
+  "period": "Jun 2026 · monthly",
+  "monthly": [89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5, 89.5],
+  "monthLabels": ["Jun 26", "..."],
+  "monthISO": ["2026-06-01", "..."],
+  "ranges": [
+    {"key": "weekly", "label": "Weekly", "trend": [{"period": "Now", "value": 89.5}], "isEstimated": true},
+    {"key": "monthly", "label": "Monthly", "trend": [{"period": "Jun 26", "value": 89.5}]},
+    {"key": "quarterly", "label": "Quarterly", "trend": [{"period": "Q1", "value": 89.5}], "isEstimated": true},
+    {"key": "calendar", "label": "Calendar year", "trend": [{"period": "Jun 26", "value": 89.5}], "isEstimated": true}
+  ],
+  "prediction": {"value": 90.1, "ciLow": 88.7, "ciHigh": 91.5, "series": [90.1]},
+  "related": [{"scopeName": "Beta Payer", "value": 82.1, "goal": 80.0, "attainment": 102.6, "status": "MET", "accent": "#2F74D0", "monthly": ["..."], "higher": true, "fmt": "pct", "unit": "Percentage"}],
+  "objSub": null
+}
+`uid` duplicates `id` (kept both for compatibility with existing internal lookups that match
+on `id`). `direction` is now the `higher`/`lower` code (see "Meta envelopes and vocabularies"
+above) -- previously a display string. `ranges.weekly`/`quarterly`/`calendar` are honest
+re-bucketings of the one series actually stored (`monthly`), flagged `isEstimated` rather than
+presenting fabricated finer-grained history. `prediction` is `null` when no `ForecastResult`
+row exists yet for that KPI/scope -- never fabricated. `related` is capped at 5 same-`key`
+siblings, used for KpiDetail's negative/positive contributors and related-KPI list.
+
+4.2 `GET /api/v1/kpis/{kpiId}`
+Rewritten this pass to match the frontend's KpiDetail contract field-for-field. Response:
+{
+  "uid": "generic_realisation_pct--payer--pay1",
+  "name": "Generic Realisation",
+  "unit": "Percentage",
+  "fmt": "pct",
+  "nodeLabel": "Alpha Payer",
+  "timeRangeLabel": "monthly",
+  "isHigherBetter": true,
+  "value": 89.5,
+  "formattedValue": "89.5%",
+  "goalTarget": 80.0,
+  "pctMet": 111.88,
+  "deltaPct": 0,
+  "baselineValue": 89.5,
+  "baselineFormatted": "89.5%",
+  "previousValue": 89.5,
+  "previousFormatted": "89.5%",
+  "periodStart": "2026-06-01",
+  "periodEnd": "2026-06-30",
+  "ranges": ["... same shape as KpiSummary.ranges ..."],
+  "negativeContributors": [{"label": "Beta Payer", "value": 82.1, "goal": 80.0, "deviationPct": -9.28}],
+  "positiveContributors": [{"label": "Gamma Payer", "value": 95.0, "goal": 80.0, "deviationPct": 5.12}],
+  "recommendations": [{"title": "High", "detail": "Escalate collections and denial cleanup."}],
+  "rootCause": {"summary": "Payment TAT breach on 3 claims.", "drivers": [{"label": "Payment TAT breach on 3 claims.", "detail": "payer_tat_breach"}]},
+  "forecast": {
+    "nextValue": 90.1, "meetsGoal": true, "confidence": null,
+    "note": "Projected on the monthly basis with a confidence interval of 88.7% – 91.5%.",
+    "series": {"monthly": [{"label": "Jun 26", "current": 89.5, "prediction": null, "ci": null}, {"label": "Next", "current": null, "prediction": 90.1, "ci": [88.7, 91.5]}], "quarterly": []}
+  },
+  "relatedKpis": [{"label": "Beta Payer", "subLabel": "Generic Realisation · Percentage", "formattedValue": "82.1%", "pctMet": 102.6, "isHigherBetter": true}]
+}
+`negativeContributors`/`positiveContributors` are real siblings (same KPI, other scopes) split
+by attainment relative to this scope, not fabricated driver text. `rootCause.summary` is the
+top linked `RcaFinding.title` for this KPI code if one exists; when none is linked yet, it
+honestly says so rather than inventing a cause. `confidence` is `null` unless the underlying
+`ForecastResult.supporting_features` carries one -- no fabricated confidence score.
+
+**Objective-tile fallback (bug found and fixed):** `GET /objectives/kpis` items (business-level
+tiles like `patient_experience`/`cash_realisation`/`operating_score`) hand out flat IDs that
+don't match the `code--scopeType--scopeKey` uid format every per-scope KPI uses -- clicking
+through from an objective tile to `GET /kpis/{uid}` (per the click-map in §15/Appendix)
+previously 404'd unconditionally, since `kpi_detail()` throws on the malformed id before ever
+querying. Fixed: `KpiDetailView` now falls back to `objective_detail()` when `kpi_detail()`
+returns nothing and the projection service exposes one -- a real per-scope KPI id is completely
+unaffected (still resolved by `kpi_detail()` first); only the 3 objective ids that previously
+404'd now resolve. A genuinely invalid id still correctly 404s.
+
+5. Module 1 - Doctor Revenue and OP Utilisation
+-----------------------------------------------
+
+5.0 `GET /api/v1/module1/meta` (new)
+Hero copy + tab bar for the module shell (static, no dataset dependency).
+{
+  "hero": {"eyebrow": "Module 1 · Commercial + Utilisation", "title": "Doctor Revenue, Consultancy Fee & Utilisation Intelligence", "description": "...", "journey": ["Capacity", "Appointment", "Consultation / procedure", "Charge capture", "Payout", "Contribution"]},
+  "tabs": [{"key": "exec", "label": "Executive summary"}, {"key": "specialty", "label": "Specialty intelligence", "default": true}, {"key": "doctor", "label": "Doctor scorecard"}, {"key": "slot", "label": "Appointment & slot"}, {"key": "room", "label": "Room & procedure"}, {"key": "payout", "label": "Consultancy fee & payout"}]
+}
+
+5.1 `GET /api/v1/module1/executive-summary`
+Example response:
+{
+  "kpis": [
+    {"tag": "REV", "label": "Doctor revenue", "value": "₹0.00Cr", "foot": "1 doctors"},
+    {"tag": "UTIL", "label": "Consultation utilisation", "value": "0.0%", "foot": "goal 82%"}
+  ],
+  "utilisationMix": [
+    {"label": "Consult utilisation", "value": 0.0, "color": "#2F74D0"},
+    {"label": "No-show", "value": 0.0, "color": "#DE4C42"}
+  ]
+}
+
+5.2 `GET /api/v1/module1/specialties`
+Response:
+{
+  "items": [
+    {"id": "cardiology", "n": "Cardiology", "util": 0.0, "rev": 0.0, "ns": 0.0}
+  ]
+}
+
+5.3 `GET /api/v1/module1/doctors?page=1&pageSize=25`
+Example response:
+{
+  "items": [
+    {
+      "id": "DOC1",
+      "n": "Dr Card One",
+      "full": "Dr Card One",
+      "sp": "Cardiology",
+      "facility": "FAC1",
+      "rev": 0.0,
+      "pay": 0.0,
+      "contr": 0.0,
+      "out": 0.0,
+      "util": 0,
+      "status": "underused"
+    }
+  ],
+  "page": 1,
+  "pageSize": 25,
+  "total": 1
+}
+
+5.4 `GET /api/v1/module1/doctors/kpis`
+Response:
+{
+  "items": [KpiSummary, ...]
+}
+
+5.5 `GET /api/v1/module1/doctors/{doctorId}`
+Response:
+{
+  "doctor": {"id": "DOC1", "full": "Dr Card One", "util": 0},
+  "kpis": [KpiSummary, ...],
+  "processFlow": [{"name": "Consultation utilisation", "value": "0%", "unit": "utilisation", "status": "breach"}]
+}
+
+5.6 `GET /api/v1/module1/doctors/{doctorId}/answer`
+Response:
+{
+  "id": "doc1",
+  "kind": "doctor",
+  "name": "Dr Card One",
+  "owner": "Operations head",
+  "value": "₹0.00Cr revenue",
+  "observe": "Dr Card One is running at 0.0% utilisation.",
+  "recommend": "Address gaps using the current recommendation pack."
+}
+
+5.7 `GET /api/v1/module1/doctors/{doctorId}/payers`
+Response:
+{
+  "items": [
+    {"id": "PAY1", "n": "Alpha Payer", "claims": 1, "billed": 0.0, "realisedPct": 89.5, "outstanding": 0.0, "denialPct": 5.3}
+  ]
+}
+
+5.8 `GET /api/v1/module1/doctors/{doctorId}/payers/{payerId}/answer`
+Response:
+{
+  "id": "pay1",
+  "kind": "payer",
+  "name": "Alpha Payer",
+  "owner": "Revenue-cycle head",
+  "observe": "Alpha Payer is lagging on cash conversion.",
+  "recommend": "Escalate collections and denial cleanup."
+}
+
+5.9 `GET /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients`
+Response:
+{
+  "items": [
+    {"id": "PAT1", "name": "PAT1", "payerId": "PAY1", "status": "Outstanding"}
+  ]
+}
+
+5.10 `GET /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/{patientId}/kpis`
+Response:
+{
+  "items": [KpiSummary, ...]
+}
+
+5.11 `GET /api/v1/module1/doctors/{doctorId}/payers/{payerId}/patients/{patientId}/journey`
+Response:
+{
+  "patient": {"id": "PAT1", "name": "PAT1"},
+  "payer": {"id": "PAY1", "n": "Alpha Payer"},
+  "steps": [
+    {"stage": "Appointment booked", "owner": "Front office", "status": "done", "time": "Day 1 · 08:40", "note": "Derived from uploaded workflow."},
+    {"stage": "Charge capture", "owner": "Billing", "status": "done", "time": "Day 1 · 10:10", "note": "Mapped to canonical charge flow."}
+  ]
+}
+
+5.12 `GET /api/v1/module1/heatmap`
+Response:
+{
+  "metric": "fill",
+  "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "hours": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "grid": [[60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], "... 5 more rows, one per day ..."],
+  "max": 100,
+  "meta": {"filtersLabel": "Filters", "metricLabel": "Metric", "specialtyLabel": "Specialty", "facilityLabel": "Facility", "sessionLabel": "Session", "metricOptions": ["..."], "sessionOptions": ["..."], "specialtyOptions": ["All specialties", "... real specialty names from the dataset ..."], "facilityOptions": ["All facilities", "... real facility names ..."]}
+}
+Grid cell values are still a flat placeholder (`60` everywhere) -- there is no real per-hour
+fill/no-show/revenue measure wired up yet. `specialtyOptions`/`facilityOptions` ARE real,
+pulled live from the uploaded dataset.
+
+5.13 `GET /api/v1/module1/slots` (new) -- combined tab endpoint
+{
+  "meta": {"sections": {"noShow": {"heading": "No-show risk"}, "actions": {"heading": "Recommended slot actions"}}},
+  "heatmap": {"... same shape as 5.12 ..."},
+  "noShowRisk": {"max": 8.2, "threshold": 12, "items": [{"label": "Cardiology", "value": 0.0}]},
+  "recommendedActions": [{"kind": "recommend", "title": "...", "text": "..."}]
+}
+
+5.14 `GET /api/v1/module1/slots/no-show-risk`
+Response:
+{
+  "items": [{"label": "Cardiology", "value": 0.0}]
+}
+
+5.15 `GET /api/v1/module1/slots/recommended-actions`
+Response:
+{
+  "items": [{"kind": "recommend", "title": "Recover Collection", "text": "Recover Collection"}]
+}
+
+5.16 `GET /api/v1/module1/rooms`
+Response:
+{
+  "kpis": [{"tag": "ROOM", "label": "Consultation-room utilisation", "value": "0.0%", "foot": "derived from generic consultation flow", "trend": "up"}],
+  "processes": {
+    "heading": "Procedure & OT process performance",
+    "columns": [{"key": "process", "label": "Process"}, "..."],
+    "rows": [{"process": "Consultation Flow", "avgCycle": "30m", "target": "25m", "slaBreach": 100.0, "highRisk": 2, "value": "₹0.16L", "rootCause": "Derived from uploaded process variance"}]
+  }
+}
+`processes` changed this pass from a flat array to a `{heading, columns, rows}` table object
+to match the Master Spec's table-rendering contract.
+
+5.17 `GET /api/v1/module1/payout`
+Response:
+{
+  "kpis": [{"tag": "DUE", "label": "Payout due", "value": "₹0.00Cr", "foot": "1 doctors"}],
+  "exceptions": {"heading": "Top payout exceptions", "columns": [{"key": "doctor", "label": "Doctor"}, "..."], "rows": []}
+}
+`exceptions.rows` is empty -- there is no payout-exception detection pass wired up yet (no
+discount-mismatch/adjustment reconciliation logic exists), so this is honestly empty rather
+than seeded with invented rows.
+
+5.18 `GET /api/v1/module1/rca`
+Response:
+{
+  "heading": "Root cause analysis — Module 1", "rightTag": "Ranked by value exposure", "ownerLabel": "Recommended owner:",
+  "items": [{"cause": "Collection Risk is driven by repeated KPI breaches and supporting signals.", "count": 1, "detail": "...", "value": "₹0.16L", "severity": "high", "owner": "Operations head"}]
+}
+
+6. Module 2 - Credit Utilisation, Realisation and AR
+----------------------------------------------------
+
+6.0 `GET /api/v1/module2/meta` (new)
+{
+  "hero": {"eyebrow": "Module 2 · Credit + Receivables", "title": "Credit Realisation & Receivables Intelligence", "description": "...", "journey": ["Eligibility", "Authorisation", "Charge", "Claim", "Adjudication", "Payment", "Reconciliation"]},
+  "tabs": [{"key": "exec", "label": "Executive credit", "default": true}, {"key": "payer", "label": "Payer scorecard"}, {"key": "ageing", "label": "AR ageing"}, {"key": "funnel", "label": "Claim funnel"}, {"key": "denial", "label": "Denial & short-pay"}, {"key": "collect", "label": "Collection workbench"}]
+}
+
+6.1 `GET /api/v1/module2/executive`
+Example response:
+{
+  "kpis": [
+    {"tag": "BILL", "label": "Credit billed", "value": "₹0.00Cr", "foot": "1 claims"},
+    {"tag": "REAL", "label": "Realisation", "value": "0.0%", "foot": "computed from generic claims"},
+    {"tag": "DSO", "label": "Days sales outstanding", "value": "30 days", "foot": "generic estimate"},
+    {"tag": "RISK", "label": "Denial + short-pay", "value": "₹0.00Cr", "foot": "₹0.00Cr outstanding"}
+  ],
+  "revenueSplit": [
+    {"label": "Realised", "value": 0, "color": "#0E9F8E"},
+    {"label": "Outstanding", "value": 100, "color": "#DE8A2C"}
+  ],
+  "ageing": [{"bucket": "1–30", "value": 0.0}]
+}
+
+6.2 `GET /api/v1/module2/payers`
+Example response:
+{
+  "items": [
+    {"id": "PAY1", "n": "Alpha Payer", "billed": 0.0, "approved": 0.0, "paid": 0.0, "outstanding": 0.0, "tat": 30, "denial": 5.3, "denialPct": 5.3, "realisedPct": 89.5, "shortPay": 5.6, "score": 96.8}
+  ]
+}
+
+6.3 `GET /api/v1/module2/ageing`
+Response:
+{
+  "buckets": [{"bucket": "1–30", "value": 0.0}],
+  "topOverduePayers": [{"payer": "Alpha Payer", "outstanding": 0.0}]
+}
+
+6.4 `GET /api/v1/module2/funnel`
+Response:
+{
+  "stages": [
+    {"stage": "Billed", "value": 0.0, "count": 1},
+    {"stage": "Approved", "value": 0.0, "count": 1},
+    {"stage": "Paid", "value": 0.0, "count": 1}
+  ],
+  "biggestLeak": "₹0.00Cr drops between Approved and Paid."
+}
+
+6.5 `GET /api/v1/module2/denials`
+Response:
+{
+  "denialByCategory": [{"label": "Denied", "value": 50.0}],
+  "shortPayReasons": [{"label": "Short Pay", "value": 50.0}],
+  "recommendations": [{"kind": "recommend", "title": "Recover Collection", "text": "Recover Collection"}]
+}
+
+6.6 `GET /api/v1/module2/collection?page=1&pageSize=25`
+Response:
+{
+  "items": [
+    {"account": "CL1", "payer": "Alpha Payer", "outstanding": 0.0, "ageDays": 30, "recoveryProb": 60, "nextAction": "Follow up", "owner": "Revenue-cycle head"}
+  ],
+  "page": 1,
+  "pageSize": 25,
+  "total": 1
+}
+
+7. Process Explorer
+-------------------
+
+7.1 `GET /api/v1/process-explorer/groups`
+Response:
+{
+  "items": [
+    {"id": 1, "name": "Doctor & OPD", "nProc": 3, "tx": 1, "breachPct": 10.0, "high": 2, "valM": 0.0},
+    {"id": 2, "name": "Revenue Cycle", "nProc": 3, "tx": 1, "breachPct": 12.0, "high": 2, "valM": 0.0}
+  ]
+}
+
+7.2 `GET /api/v1/process-explorer/processes`
+Response:
+{
+  "items": [
+    {"name": "Generic Upload Validation", "group": "Doctor & OPD", "dept": "Operations", "tx": 14, "avgCyc": 15.0, "avgTgt": 10.0, "breachPct": 20.0, "high": 2, "valM": 0.0, "owner": "Operations head"}
+  ],
+  "page": 1,
+  "pageSize": 50,
+  "total": 2
+}
+
+7.3 `GET /api/v1/process-explorer/processes/{name}/answer`
+Response:
+{
+  "id": "...",
+  "kind": "global"
+}
+
+8. Ask EDNS
+-----------
+
+8.1 `GET /api/v1/ask/suggestions`
+Response:
+{
+  "items": [
+    {"q": "Why is generic realisation low?", "module": "Module 2 · Collections", "icon": "shield"},
+    {"q": "Why is doctor utilisation down?", "module": "Module 1 · Utilisation", "icon": "activity"}
+  ]
+}
+
+8.2 `POST /api/v1/ask/query`
+Request:
+{
+  "question": "Which payer is delaying our cash the most this month?"
+}
+
+Response:
+{
+  "answer": {
+    "id": "pay1",
+    "kind": "payer",
+    "name": "Alpha Payer",
+    "owner": "Revenue-cycle head",
+    "value": "₹0.00Cr outstanding",
+    "subtitle": "Operational six-layer answer",
+    "observe": "Alpha Payer is lagging on cash conversion.",
+    "compare": "Denials are 5.3% with payment TAT at 30.0 days.",
+    "explain": "Derived from mapped claims and remittance allocations.",
+    "impact": "Open value is ₹0.00Cr.",
+    "predict": "Without follow-up acceleration, cash conversion will remain weak.",
+    "recommend": "Escalate collections and denial cleanup."
+  }
+}
+
+8.3 `GET /api/v1/ask/answers/{answerId}`
+Pre-built answer for a health card / payer row / process card click (`answerId` comes from the
+calling surface: `transactions|sla|risk|value`, a payer code, a process name, etc). Returns the
+`SixLayerAnswer` object directly (NOT wrapped in `{"answer": ...}`) for every `answerId` except
+the literal string `"query"`, which wraps it the same way `POST /ask/query` does -- a quirk of
+this endpoint doubling as the generic answer-lookup, not a documented frontend contract choice,
+worth flagging if the unwrapped-vs-wrapped inconsistency ever causes a client-side bug.
+Response (any `answerId` other than `"query"`):
+{
+  "id": "sla",
+  "kind": "global",
+  "name": "...",
+  "owner": "Operations head",
+  "value": "...",
+  "observe": "...",
+  "recommend": "..."
+}
+404 if no matching answer can be built for that `answerId`.
+
+9. Actions and recommendation learning
+--------------------------------------
+
+9.1 `POST /api/v1/actions`
+Request:
+{
+  "answerId": "generic",
+  "actionId": "recover-collection",
+  "owner": "Revenue-cycle head"
+}
+
+Example response:
+{
+  "id": "2f290cc8-325b-4509-9ece-d196eb12d99f",
+  "taskId": "2f290cc8-325b-4509-9ece-d196eb12d99f",
+  "publicId": "act_867a0521",
+  "status": "created",
+  "title": "Recover Collection",
+  "owner": "Revenue-cycle head",
+  "sla": "48h",
+  "createdAt": "2026-07-18T11:40:29.547370+00:00",
+  "learning": {
+    "successRate": 0.0,
+    "avgRecoveryRatio": 0.00875,
+    "avgCycleHours": 0.000008,
+    "sampleSize": 1,
+    "score": 0.8017,
+    "updatedAt": "2026-07-18T11:38:59.460491+00:00"
+  },
+  "taskContract": {
+    "mode": "local_knowledge_agent",
+    "objective": "Recover cash conversion using verified claim and payment evidence.",
+    "steps": ["Confirm the affected payer or scope and quantify current outstanding exposure."],
+    "evidenceRequired": ["Claim amount and outstanding evidence"],
+    "acceptanceCriteria": ["Expected recovery is recorded"],
+    "guardrails": ["Use only local evidence"],
+    "taskPrompt": "Agent: ..."
+  }
+}
+
+9.2 `GET /api/v1/actions/{actionId}`
+Response:
+{
+  "id": "2f290cc8-325b-4509-9ece-d196eb12d99f",
+  "status": "completed",
+  "title": "Recover Collection",
+  "owner": "Revenue-cycle head",
+  "ownerName": "",
+  "expectedRecoveryAmount": 80000.0,
+  "actualRecoveryAmount": 90000.0,
+  "closureEvidence": {"note": "Recovered above target"},
+  "taskContract": {
+    "mode": "local_knowledge_agent",
+    "objective": "Recover cash conversion using verified claim and payment evidence.",
+    "steps": ["Confirm the affected payer or scope and quantify current outstanding exposure."],
+    "evidenceRequired": ["Claim amount and outstanding evidence"],
+    "acceptanceCriteria": ["Expected recovery is recorded"],
+    "guardrails": ["Use only local evidence"],
+    "taskPrompt": "Agent: ..."
+  },
+  "history": [
+    {"from": "", "to": "open", "at": "2026-07-18T11:40:29.547370+00:00", "notes": "Created from answer generic"},
+    {"from": "open", "to": "completed", "at": "2026-07-18T11:40:29.573530+00:00", "notes": "Closed after recovery"}
+  ]
+}
+
+9.3 `PATCH /api/v1/actions/{actionId}`
+Request:
+{
+  "status": "completed",
+  "actualRecoveryAmount": 90000,
+  "closureEvidence": {"note": "Recovered above target"},
+  "notes": "Closed after recovery"
+}
+
+Response:
+{
+  "id": "2f290cc8-325b-4509-9ece-d196eb12d99f",
+  "status": "completed",
+  "learning": {
+    "successRate": 0.5,
+    "avgRecoveryRatio": 0.566875,
+    "avgCycleHours": 0.000008,
+    "sampleSize": 2,
+    "score": 1.1133,
+    "updatedAt": "2026-07-18T11:40:29.573530+00:00"
+  },
+  "taskContract": {
+    "mode": "local_knowledge_agent",
+    "objective": "Recover cash conversion using verified claim and payment evidence.",
+    "steps": ["Confirm the affected payer or scope and quantify current outstanding exposure."],
+    "evidenceRequired": ["Claim amount and outstanding evidence"],
+    "acceptanceCriteria": ["Expected recovery is recorded"],
+    "guardrails": ["Use only local evidence"],
+    "taskPrompt": "Agent: ..."
+  }
+}
+
+10. Notifications, reports, quality
+-----------------------------------
+
+10.1 `GET /api/v1/notifications`
+Response:
+{
+  "items": [
+    {"id": "n1", "title": "...", "detail": "...", "severity": "high", "module": "Module 2", "time": "recent", "createdAt": "..."}
+  ],
+  "counts": {"total": 1, "high": 1}
+}
+
+10.2 `POST /api/v1/notifications/{notificationId}/ack`
+Response:
+{
+  "id": "n1",
+  "status": "acknowledged"
+}
+
+10.3 `GET /api/v1/reports/templates`
+Response:
+{
+  "groups": [
+    {"category": "Generic Operational Reports", "templates": [{"id": "generic_ops", "name": "Generic Operations Summary", "formats": ["PDF", "Excel"]}]}
+  ]
+}
+
+10.4 `POST /api/v1/reports/generate`
+Request:
+{
+  "templateId": "generic_ops",
+  "scope": "network"
+}
+Response:
+{
+  "jobId": "rep_xxxxxxxx",
+  "status": "queued"
+}
+
+10.5 `GET /api/v1/reports/jobs/{jobId}`
+Response:
+{
+  "jobId": "rep_xxxxxxxx",
+  "status": "ready",
+  "downloadUrl": "https://example.local/reports/xxxx.pdf",
+  "expiresAt": "2026-07-19T11:04:24.354251+00:00"
+}
+
+10.6 `GET /api/v1/quality/summary`
+Example response:
+{
+  "upload": {
+    "rowsReceived": 14,
+    "validRows": 14,
+    "rejectedRows": 0
+  },
+  "validation": {
+    "objects": {
+      "doctor_master": {"valid": 1, "rejected": 0},
+      "claims": {"valid": 1, "rejected": 0}
+    },
+    "validRows": 14,
+    "rejectedRows": 0,
+    "mappedObjects": {
+      "doctor_master": "doctor",
+      "claims": "claim"
+    }
+  },
+  "mappingRuns": 1,
+  "lineageRecords": 14
+}
+
+11. Local agent runtime notes
+-----------------------------
+
+Implemented behavior:
+- Agent execution uses the local knowledge-agent runtime only.
+- Recommendation text is generated from local evidence, KPI state, RCA findings, forecasts, and action-learning memory.
+- Ask EDNS query routing is performed locally across computed answer candidates.
+- No external model credentials or hosted inference endpoints are required.
+
+12. Frontend multi-file upload contract -- backend confirmations (2026-07-19)
+-------------------------------------------------------------------------------
+
+Direct answers to the frontend team's "EDNS 360 -- Data Upload & Recompute API" checklist.
+Everything below was implemented AND verified live against the real deployment
+(`http://192.168.1.111:8444`), not just locally.
+
+[x] Multi-file upload: implemented. Field name is `files` (repeated), as preferred. Send the
+    existing single `file` field for one file, or `files` repeated 2..N times for many -- not
+    both in the same request. See section 1.4.
+
+[x] Upload response includes `filesReceived` + per-file `files[]` and `rejections[]` -- done,
+    only on the `files` (multi-file) path; the single-`file` response is unchanged (no new keys)
+    to avoid a breaking change for that existing path. See section 1.4 for the exact shape,
+    including the same-filename-collision behavior (rows merge, both entries still appear).
+
+[x] `POST /computation-runs` status semantics -- NOT changed to return `"running"`. Execution
+    is synchronous (the endpoint blocks until compute finishes) and this was kept as-is rather
+    than standing up a Celery worker + broker deployment for this pass -- `edns_incremental` has
+    Celery wiring ready (`edns_incremental/tasks.py`) but no worker container is deployed today.
+    `status` is always `"completed"` or `"failed"` when the call returns. This matches the
+    explicitly-accepted fallback in your brief ("the UI handles both... completed
+    short-circuits the poll") -- the "Computing" stepper stage should be driven by the POST call
+    being in flight, not by a running-status poll, until/unless real async dispatch is wired up.
+    Tell us if synchronous-with-a-possibly-long-request is a hard blocker (e.g. against a load
+    balancer's request timeout) and we'll prioritize wiring the Celery worker for real async
+    dispatch as a follow-up.
+
+[x] `GET /computation-runs/{runId}` returns `status`, `recordsProcessed`, `kpisComputed`; `error`
+    on failure; `progress`/`phase` included. See section 1.6. Given the synchronous execution
+    above, `phase`/`progress` only ever show the two end states in practice (`projection`/100 or
+    `failed`/100) -- there's no genuine partial-progress state today.
+
+[x] Read-your-writes -- the gap flagged in an earlier pass of this doc is now fixed. It used to
+    be true that KPI card values (`kpi_summaries`/`objectives/kpis`/etc) and the
+    intelligence-layer panels (situations, RCA, recommendations, notifications) read from one
+    specific "latest completed run" snapshot, which meant an incremental run only covering a
+    partial scope could make those panels look empty/stale for anything outside that scope.
+    Fixed by changing the read model: `GenericProjectionService._current_kpis()` now resolves
+    "current" as the latest **published** period per (kpi, scope) across ALL completed runs
+    (a correlated subquery on max `period_start`, gated on `lifecycle_state=PUBLISHED`), and
+    `_current_situations()`/`_current_recommendations()`/`_current_notifications()`/
+    `_current_rca_findings()` similarly read live state across runs instead of one run ID.
+    `latest_run()` also gained a backstop: it skips completed runs with zero `KpiResult` rows
+    entirely. Net effect: any completed run (`full` or `incremental`, any scope) is immediately
+    visible platform-wide with no extra `mode="full"` rebuild step needed. No `?runId=`/
+    `activate` endpoint was needed as a result -- global replace is genuinely global now.
+
+[x] Scope: confirmed global replace, no `workspaceId`/session scoping exists or is planned in
+    this pass -- single shared dataset, matches "For the demo, global replace is fine."
+
+[x] CORS: enabled (`django-cors-headers`). **Bug found and fixed (2026-07-19):** the hardcoded
+    allowlist only ever covered `http://localhost:5175`/`http://127.0.0.1:5175` -- every other
+    origin (Vite's actual default port `:5173`, `:3000`, any LAN/deployed URL) got a `200` on
+    the CORS preflight `OPTIONS` request but no `Access-Control-Allow-Origin` header at all,
+    which the browser then silently blocks -- indistinguishable from every single API call
+    failing, with no clear error surfaced anywhere server-side (a plain `curl` sweep without an
+    `Origin` header shows all green, which is why this wasn't caught until reported from the
+    actual frontend). Fixed: `CORS_ALLOW_ALL_ORIGINS` (django-cors-headers setting) now defaults
+    `true`. A second, related bug surfaced right after: with `CORS_ALLOW_ALL_ORIGINS=true` and
+    `CORS_ALLOW_CREDENTIALS` unset (defaults `False`), the middleware sends a literal
+    `Access-Control-Allow-Origin: *` -- which browsers hard-reject outright on any credentialed
+    request (cookies, `credentials: 'include'`, axios `withCredentials: true`), looking exactly
+    like a plain CORS failure in devtools even though the header IS present. Fixed:
+    `CORS_ALLOW_CREDENTIALS` now also defaults `true`, which makes the middleware reflect the
+    exact request `Origin` instead of `*` -- compatible with both credentialed and
+    non-credentialed requests. Verified live across 5 different origins (`:5175`, `:5173`,
+    `:3000`, the server's own address, an arbitrary external domain): every one gets its own
+    origin echoed back plus `Access-Control-Allow-Credentials: true`, on both preflight and the
+    actual authenticated request.
+    Set env var `CORS_ALLOW_ALL_ORIGINS=false` once the real frontend origin(s) are confirmed,
+    and list them in `CORS_ALLOWED_ORIGINS` (comma-separated) to tighten back down -- wide-open
+    CORS is a reasonable temporary unblock, not a permanent production posture.
+    `CORS_PREFLIGHT_MAX_AGE` also dropped from the 86400s (24h) default to 60s while this was
+    being iterated on -- a browser that cached a bad preflight answer would otherwise keep
+    failing for a full day after the server-side fix, which is exactly the confusing
+    "server is fine via curl, still broken in the browser" split symptom seen during this pass.
+
+[x] HTTPS (2026-07-20): after everything above was verified correct, the frontend team still
+    reported the login screen itself failing with "Cannot reach the server" -- a message that
+    fires when the browser's `fetch` never gets an HTTP response at all. Root cause: the
+    frontend is served over **https**, calling the API at plain **http**
+    `192.168.1.111:8444` -- browsers silently block this as mixed content, no CORS error shown,
+    no request even reaching the server, which is why `curl`/Postman (neither enforces
+    mixed-content policy) worked the whole time while every real browser session failed.
+    Fixed: TLS added to nginx (self-signed cert, new `8443:443` port mapping). New base URL:
+    **`https://192.168.1.111:8443`**. Verified live: login and a core-endpoint sweep all `200`
+    with correct data and correct CORS headers over https. Since the cert is self-signed (not
+    CA-issued), a fresh browser profile will silently fail the same way until the cert is
+    explicitly trusted -- visit `https://192.168.1.111:8443/api/v1/health/` directly once,
+    click through the "not secure" warning, *then* point the frontend at it. The plain-http URL
+    (`:8444`) is untouched and still works for any client that doesn't enforce mixed-content.
+
+Two related things found and fixed while implementing this, not explicitly requested but
+required for the contract to actually behave as described:
+- A bad file type or corrupt workbook previously raised an unhandled `500` (raw HTML error
+  page, no JSON body) instead of the `400 {"error": "..."}` this contract needs -- fixed.
+- A `mode="full"`/demo-mode compute failure previously raised an unhandled `500` instead of a
+  graceful `{"status":"failed","error":"..."}` -- fixed (the incremental engine already handled
+  its own failures gracefully; the full/demo path did not).
+
+13. Master API Spec alignment pass (this session)
+--------------------------------------------------
+A full pass against the frontend team's "Master API Spec" (UI-complete, zero-hardcoding)
+document. Summary of what changed, grouped honestly by how complete it is -- this is NOT a
+claim of 100% field-for-field parity with every example in that doc; the items marked partial
+or deferred below are the known gaps.
+
+Fully implemented:
+- `GET /bootstrap` and `GET /me` (new) -- app chrome, navigation, vocabularies, current user.
+- `KpiSummary`/`KpiDetail` shared schema realigned: `uid`, `direction` as a `higher`/`lower`
+  code (was a display string), `step`, `ranges` (weekly/monthly/quarterly/calendar), real
+  `prediction` (from `ForecastResult`, `null` when none exists -- never fabricated), `related`
+  siblings, `objSub`. `KpiDetail` rewritten field-for-field to the frontend's contract
+  (`negativeContributors`/`positiveContributors`/`recommendations`/`rootCause`/`forecast`/
+  `relatedKpis`), sourced from real sibling KPIs, linked `RcaFinding` rows, and
+  `RecommendationInstance` rows -- not placeholder text.
+- Read-your-writes fix (see item [x] above) -- this was the most consequential change, since it
+  is what made every KPI-scoped endpoint reliably non-empty regardless of run history.
+- `meta` envelopes (heading/subheading/columns/tabs/sections/card hints) added to every list/tab
+  endpoint across Control Centre, Objectives, Module 1, Module 2, Process Explorer, Reports,
+  Quality -- additive, no existing field removed or renamed to make room.
+- New endpoints: `GET /control-centre/groups`, `GET /module1/meta`, `GET /module1/slots`,
+  `GET /module2/meta`.
+- `quality/summary` rewritten to the `kpis`(Tile[])/`completeness`/`governance` shape, computed
+  from the real current upload batch's validation summary + source system count + the actual
+  (real, not claimed) fact that every endpoint requires JWT auth.
+- `module1/rooms.processes` and `module1/payout.exceptions` changed from flat arrays to
+  `{heading, columns, rows}` table objects to match the table-rendering contract.
+
+Partial (meta/shape added, some nested sub-fields not rebuilt):
+- Doctor detail (`module1/doctors/{id}`) tiles/chips still use the pre-existing simpler shape;
+  only `meta` (actions/tabs/emptyState) was added on top.
+- Patient journey (`.../patients/{id}/journey`) `subheadingTemplate`/`heroLabels` from the spec
+  were not added -- the endpoint still returns its existing `patient`/`payer`/`steps` shape.
+- `healthCards[].spark` (mini-sparkline) intentionally NOT sent -- there is no real sub-daily
+  time series backing it; a fabricated one would misrepresent estimated data as measured.
+- `objectives/cascade` "owner"/"level" columns are honestly marked `isEstimated` -- there is no
+  owner/business-hierarchy dimension modeled yet, so every row reports `"Not available"` rather
+  than an invented name or hierarchy.
+- Reports templates still return one generic template group, not the multi-category example
+  from the spec (that example was illustrative, not a real template catalogue).
+
+Not implemented:
+- `POST /auth/logout` (explicitly optional in the spec).
+
+Real-data completeness finding and fix (significant, found via self-loop verification):
+Three real, pre-existing bugs were found and fixed, none related to earlier work this session --
+all three predate this session and would have affected any environment running the demo dataset.
+
+1. The big synthetic dataset load only ever persisted *reference* canonical tables (Doctor=75,
+   Payer=15, CreditAccount=15) -- the demo engine computed `KpiResult` rows for the full
+   752,046-row dataset in-memory, but never wrote the underlying transactional rows
+   (`Claim`/`DoctorSession`/`OPConsultation`/`BillingCharge`/`RemittanceAllocation`/`Payment`) to
+   their canonical tables. Any endpoint reading those tables directly (doctor revenue/sessions/
+   claims, doctor-payer drilldown, patient journeys, payer-scorecard row detail, ageing, funnel,
+   collection workbench) ran on a handful of leftover manual test rows, not the real dataset.
+   Fixed: `DemoComputationEngine._sync_facts()` (new, `edns_engine/demo_pipeline.py`) persists
+   the real transactional rows via `bulk_create(..., ignore_conflicts=True)` using the same
+   pandas frames and FK resolution the KPI computation already trusted.
+2. `DemoAnalyticsRepository._merge_metrics()` joined metric frames on `("period_start",
+   "scope_key", "scope_label")` -- but `scope_label` on charge/claim/appointment/encounter-
+   derived metric frames was never the real name, only a fallback equal to the raw code (no
+   `doctor_name`/`payer_name` column exists on those frames). The label mismatch silently
+   failed every join, and `.fillna(0)` masked it as "no activity" -- doctor/payer revenue,
+   claims, utilisation and outstanding were ALL zero for every scope, everywhere, always,
+   independent of finding #1. Fixed: join on `(period_start, scope_key)` only; the label always
+   comes from the dimension-backed base grid, which was already correct.
+3. `_sum_metric`/`_avg_metric`/`_weighted_avg_metric` each did their own internal label lookup
+   before the above fix was applied to them too -- when a scope_key mapped to more than one
+   label value in a given fact frame, that lookup fanned out into duplicate rows per doctor
+   (found as 4x-duplicated doctors in `current_period_frame`). Fixed by removing the now-unused
+   internal label lookups entirely.
+4. `_generate_notifications()` used a hardcoded `notification_id=f"n{idx}"` (global unique
+   constraint) -- any second demo run collided with the first run's `"n1"`..`"n10"` and rolled
+   back the ENTIRE compute transaction, silently discarding fix #1's freshly bulk-created fact
+   rows too. Fixed: `notification_id=f"n-{run.run_id}-{idx}"`.
+
+Verified live post-fix (`run_20260719_103609_72764c`, `mode="full"`, 215.5s):
+- Canonical tables: Facility 2, Department 22, Specialty 16, Doctor 75, Payer 15,
+  DoctorSession 18,361, AppointmentSlot 192,609, OPConsultation 32,390, BillingCharge 52,723,
+  Claim 25,808, Payment 20,144, RemittanceAllocation 20,144.
+- Claim financials (whole dataset): billed ₹9.34Cr, paid ₹5.76Cr, outstanding ₹3.59Cr,
+  denied ₹2.14Cr. All 75/75 doctors now have real linked claims (was 1/75).
+- Engine results: MeasureResult 109,466, KpiResult 25,971, RcaFinding 53. Intelligence:
+  SituationOccurrence 53, RecommendationInstance 53, SignalOccurrence 230, ForecastResult
+  1,869, NotificationRecord 30.
+- Top doctor by revenue: Dr. Nisha Nair (DOC0000014), 57.9% utilisation, 48 attended.
+- Top payer by billed: National Health Assurance (PAY003).
+- Full endpoint sweep (28 endpoints across bootstrap/objectives/control-centre/module1/module2/
+  process-explorer/notifications/reports/quality/ask) -- all HTTP 200, all non-empty, values
+  change sensibly across doctors/payers (no more flat zeros or duplicated rows).
+Caveat still open: `productive_consultation_minutes` (and a few other encounter/appointment-
+derived aggregates not currently surfaced in any response field) sum higher under payer scope
+than doctor scope for the same period -- expected, not a bug: not every claim/encounter traces
+to a specific doctor via the FK chain, so doctor-scoped totals are a real subset, payer-scoped
+totals are the complete picture. Flagging in case a future field surfaces this gap directly.
+
+A live web server restart is required after any `edns_engine/demo_pipeline.py` change -- the
+container bind-mounts source but Daphne does not hot-reload; a `docker exec manage.py shell`
+check can look correct (fresh process, re-imports from disk) while the actual serving process
+still runs old bytecode. This cost real time during this pass and is worth remembering.

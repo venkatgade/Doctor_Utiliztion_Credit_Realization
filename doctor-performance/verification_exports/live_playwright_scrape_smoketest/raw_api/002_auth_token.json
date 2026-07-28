@@ -1,0 +1,11 @@
+{
+  "full_url": "http://192.168.1.111:8444/api/v1/auth/token",
+  "api_path": "/auth/token",
+  "status": 200,
+  "source": "browser_network",
+  "captured_at": "2026-07-25T21:59:02+08:00",
+  "body": {
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc4NjE5NzU0MSwiaWF0IjoxNzg0OTg3OTQxLCJqdGkiOiI4OWM5ZWFiNjc5ODQ0NmRhOWY3NDk3ZTc2MzhlMDI0OCIsInVzZXJfaWQiOiIyIn0.pW9naa5LXiT8qatnSAp9uhFkdBMcqFF2m7viWrhlpNI",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg1MDE2NzQxLCJpYXQiOjE3ODQ5ODc5NDEsImp0aSI6IjhiMmM5NTMzM2MxZTRmZGM5NDg3MWU4ZTgyOTVmNzYxIiwidXNlcl9pZCI6IjIifQ.sI_CbvJSQqiGwtwUyyvvRcy6BFM9qzvwmunwYOUQh48"
+  }
+}

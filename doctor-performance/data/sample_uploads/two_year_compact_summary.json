@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "two_year_compact_doctor_session.csv": 72,
+    "two_year_compact_op_consultation.csv": 129,
+    "two_year_compact_billing_charge.csv": 129,
+    "two_year_compact_claim.csv": 129,
+    "two_year_compact_payment.csv": 129,
+    "two_year_compact_remittance_allocation.csv": 129,
+    "two_year_storyline_metrics.csv": 72,
+    "two_year_payer_storyline_metrics.csv": 81
+  },
+  "months": [
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ]
+}

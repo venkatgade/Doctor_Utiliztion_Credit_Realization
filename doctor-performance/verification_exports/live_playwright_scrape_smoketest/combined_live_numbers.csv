@@ -1,0 +1,140 @@
+source_kind,page_name,page_url,api_path,http_status,json_path,field_name,tag,label,row_id,value,value_type,notes
+api,,,/ask/suggestions,200,$.items[0].module,module,,,,Module 2 · Collections,str,
+api,,,/ask/suggestions,200,$.items[1].module,module,,,,Module 1 · Utilisation,str,
+api,,,/notifications,200,$.counts.high,high,,,,90,int,
+api,,,/notifications,200,$.counts.total,total,,,,90,int,
+api,,,/notifications,200,$.items[0].createdAt,createdAt,,Dermatology capacity mismatch,n-run_20260720_145525_f162ce-10,2026-07-20T14:58:12.062078+00:00,str,
+api,,,/notifications,200,$.items[0].detail,detail,,Dermatology capacity mismatch,n-run_20260720_145525_f162ce-10,Utilisation 61.5% · fill 73.5% · no-shows 0.0% · 100 open slots.,str,
+api,,,/notifications,200,$.items[0].id,id,,Dermatology capacity mismatch,n-run_20260720_145525_f162ce-10,n-run_20260720_145525_f162ce-10,str,
+api,,,/notifications,200,$.items[0].module,module,,Dermatology capacity mismatch,n-run_20260720_145525_f162ce-10,Module 1,str,
+api,,,/notifications,200,$.items[10].createdAt,createdAt,,Dermatology capacity mismatch,n-run_20260720_145015_069d69-10,2026-07-20T14:52:14.796411+00:00,str,
+api,,,/notifications,200,$.items[10].detail,detail,,Dermatology capacity mismatch,n-run_20260720_145015_069d69-10,Utilisation 61.5% · fill 73.5% · no-shows 0.0% · 100 open slots.,str,
+api,,,/notifications,200,$.items[10].id,id,,Dermatology capacity mismatch,n-run_20260720_145015_069d69-10,n-run_20260720_145015_069d69-10,str,
+api,,,/notifications,200,$.items[10].module,module,,Dermatology capacity mismatch,n-run_20260720_145015_069d69-10,Module 1,str,
+api,,,/notifications,200,$.items[11].createdAt,createdAt,,Orthopaedics capacity mismatch,n-run_20260720_145015_069d69-9,2026-07-20T14:52:14.779150+00:00,str,
+api,,,/notifications,200,$.items[11].detail,detail,,Orthopaedics capacity mismatch,n-run_20260720_145015_069d69-9,Utilisation 65.4% · fill 77.8% · no-shows 0.0% · 78 open slots.,str,
+api,,,/notifications,200,$.items[11].id,id,,Orthopaedics capacity mismatch,n-run_20260720_145015_069d69-9,n-run_20260720_145015_069d69-9,str,
+api,,,/notifications,200,$.items[11].module,module,,Orthopaedics capacity mismatch,n-run_20260720_145015_069d69-9,Module 1,str,
+api,,,/notifications,200,$.items[12].createdAt,createdAt,,Gastroenterology capacity mismatch,n-run_20260720_145015_069d69-8,2026-07-20T14:52:14.767648+00:00,str,
+api,,,/notifications,200,$.items[12].detail,detail,,Gastroenterology capacity mismatch,n-run_20260720_145015_069d69-8,Utilisation 58.6% · fill 70.5% · no-shows 0.0% · 93 open slots.,str,
+api,,,/notifications,200,$.items[12].id,id,,Gastroenterology capacity mismatch,n-run_20260720_145015_069d69-8,n-run_20260720_145015_069d69-8,str,
+api,,,/notifications,200,$.items[12].module,module,,Gastroenterology capacity mismatch,n-run_20260720_145015_069d69-8,Module 1,str,
+api,,,/notifications,200,$.items[13].createdAt,createdAt,,Neurology capacity mismatch,n-run_20260720_145015_069d69-7,2026-07-20T14:52:14.753169+00:00,str,
+api,,,/notifications,200,$.items[13].detail,detail,,Neurology capacity mismatch,n-run_20260720_145015_069d69-7,Utilisation 61.7% · fill 72.8% · no-shows 0.0% · 115 open slots.,str,
+api,,,/notifications,200,$.items[13].id,id,,Neurology capacity mismatch,n-run_20260720_145015_069d69-7,n-run_20260720_145015_069d69-7,str,
+api,,,/notifications,200,$.items[13].module,module,,Neurology capacity mismatch,n-run_20260720_145015_069d69-7,Module 1,str,
+api,,,/notifications,200,$.items[14].createdAt,createdAt,,ENT capacity mismatch,n-run_20260720_145015_069d69-6,2026-07-20T14:52:14.736180+00:00,str,
+api,,,/notifications,200,$.items[14].detail,detail,,ENT capacity mismatch,n-run_20260720_145015_069d69-6,Utilisation 60.5% · fill 72.1% · no-shows 0.0% · 128 open slots.,str,
+api,,,/notifications,200,$.items[14].id,id,,ENT capacity mismatch,n-run_20260720_145015_069d69-6,n-run_20260720_145015_069d69-6,str,
+api,,,/notifications,200,$.items[14].module,module,,ENT capacity mismatch,n-run_20260720_145015_069d69-6,Module 1,str,
+api,,,/notifications,200,$.items[15].createdAt,createdAt,,General Medicine capacity mismatch,n-run_20260720_145015_069d69-5,2026-07-20T14:52:14.717042+00:00,str,
+api,,,/notifications,200,$.items[15].detail,detail,,General Medicine capacity mismatch,n-run_20260720_145015_069d69-5,Utilisation 60.2% · fill 74.2% · no-shows 0.0% · 137 open slots.,str,
+api,,,/notifications,200,$.items[15].id,id,,General Medicine capacity mismatch,n-run_20260720_145015_069d69-5,n-run_20260720_145015_069d69-5,str,
+api,,,/notifications,200,$.items[15].module,module,,General Medicine capacity mismatch,n-run_20260720_145015_069d69-5,Module 1,str,
+api,,,/notifications,200,$.items[16].createdAt,createdAt,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145015_069d69-4,2026-07-20T14:52:14.697127+00:00,str,
+api,,,/notifications,200,$.items[16].detail,detail,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145015_069d69-4,Utilisation 59.0% · fill 71.1% · no-shows 0.0% · 112 open slots.,str,
+api,,,/notifications,200,$.items[16].id,id,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145015_069d69-4,n-run_20260720_145015_069d69-4,str,
+api,,,/notifications,200,$.items[16].module,module,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145015_069d69-4,Module 1,str,
+api,,,/notifications,200,$.items[17].createdAt,createdAt,,Urology capacity mismatch,n-run_20260720_145015_069d69-3,2026-07-20T14:52:14.683243+00:00,str,
+api,,,/notifications,200,$.items[17].detail,detail,,Urology capacity mismatch,n-run_20260720_145015_069d69-3,Utilisation 57.8% · fill 69.5% · no-shows 0.0% · 107 open slots.,str,
+api,,,/notifications,200,$.items[17].id,id,,Urology capacity mismatch,n-run_20260720_145015_069d69-3,n-run_20260720_145015_069d69-3,str,
+api,,,/notifications,200,$.items[17].module,module,,Urology capacity mismatch,n-run_20260720_145015_069d69-3,Module 1,str,
+api,,,/notifications,200,$.items[18].createdAt,createdAt,,Oncology capacity mismatch,n-run_20260720_145015_069d69-2,2026-07-20T14:52:14.669037+00:00,str,
+api,,,/notifications,200,$.items[18].detail,detail,,Oncology capacity mismatch,n-run_20260720_145015_069d69-2,Utilisation 56.3% · fill 68.3% · no-shows 0.0% · 117 open slots.,str,
+api,,,/notifications,200,$.items[18].id,id,,Oncology capacity mismatch,n-run_20260720_145015_069d69-2,n-run_20260720_145015_069d69-2,str,
+api,,,/notifications,200,$.items[18].module,module,,Oncology capacity mismatch,n-run_20260720_145015_069d69-2,Module 1,str,
+api,,,/notifications,200,$.items[19].createdAt,createdAt,,General Surgery capacity mismatch,n-run_20260720_145015_069d69-1,2026-07-20T14:52:14.649456+00:00,str,
+api,,,/notifications,200,$.items[19].detail,detail,,General Surgery capacity mismatch,n-run_20260720_145015_069d69-1,Utilisation 54.2% · fill 65.8% · no-shows 0.0% · 120 open slots.,str,
+api,,,/notifications,200,$.items[19].id,id,,General Surgery capacity mismatch,n-run_20260720_145015_069d69-1,n-run_20260720_145015_069d69-1,str,
+api,,,/notifications,200,$.items[19].module,module,,General Surgery capacity mismatch,n-run_20260720_145015_069d69-1,Module 1,str,
+api,,,/notifications,200,$.items[1].createdAt,createdAt,,Orthopaedics capacity mismatch,n-run_20260720_145525_f162ce-9,2026-07-20T14:58:12.043114+00:00,str,
+api,,,/notifications,200,$.items[1].detail,detail,,Orthopaedics capacity mismatch,n-run_20260720_145525_f162ce-9,Utilisation 65.4% · fill 77.8% · no-shows 0.0% · 78 open slots.,str,
+api,,,/notifications,200,$.items[1].id,id,,Orthopaedics capacity mismatch,n-run_20260720_145525_f162ce-9,n-run_20260720_145525_f162ce-9,str,
+api,,,/notifications,200,$.items[1].module,module,,Orthopaedics capacity mismatch,n-run_20260720_145525_f162ce-9,Module 1,str,
+api,,,/notifications,200,$.items[20].createdAt,createdAt,,Dermatology capacity mismatch,n-run_20260720_141011_6e6fb1-10,2026-07-20T14:11:26.764841+00:00,str,
+api,,,/notifications,200,$.items[20].id,id,,Dermatology capacity mismatch,n-run_20260720_141011_6e6fb1-10,n-run_20260720_141011_6e6fb1-10,str,
+api,,,/notifications,200,$.items[20].module,module,,Dermatology capacity mismatch,n-run_20260720_141011_6e6fb1-10,Module 1,str,
+api,,,/notifications,200,$.items[21].createdAt,createdAt,,Orthopaedics capacity mismatch,n-run_20260720_141011_6e6fb1-9,2026-07-20T14:11:26.744508+00:00,str,
+api,,,/notifications,200,$.items[21].id,id,,Orthopaedics capacity mismatch,n-run_20260720_141011_6e6fb1-9,n-run_20260720_141011_6e6fb1-9,str,
+api,,,/notifications,200,$.items[21].module,module,,Orthopaedics capacity mismatch,n-run_20260720_141011_6e6fb1-9,Module 1,str,
+api,,,/notifications,200,$.items[22].createdAt,createdAt,,Gastroenterology capacity mismatch,n-run_20260720_141011_6e6fb1-8,2026-07-20T14:11:26.689398+00:00,str,
+api,,,/notifications,200,$.items[22].id,id,,Gastroenterology capacity mismatch,n-run_20260720_141011_6e6fb1-8,n-run_20260720_141011_6e6fb1-8,str,
+api,,,/notifications,200,$.items[22].module,module,,Gastroenterology capacity mismatch,n-run_20260720_141011_6e6fb1-8,Module 1,str,
+api,,,/notifications,200,$.items[23].createdAt,createdAt,,Neurology capacity mismatch,n-run_20260720_141011_6e6fb1-7,2026-07-20T14:11:26.679934+00:00,str,
+api,,,/notifications,200,$.items[23].id,id,,Neurology capacity mismatch,n-run_20260720_141011_6e6fb1-7,n-run_20260720_141011_6e6fb1-7,str,
+api,,,/notifications,200,$.items[23].module,module,,Neurology capacity mismatch,n-run_20260720_141011_6e6fb1-7,Module 1,str,
+api,,,/notifications,200,$.items[24].createdAt,createdAt,,ENT capacity mismatch,n-run_20260720_141011_6e6fb1-6,2026-07-20T14:11:26.607762+00:00,str,
+api,,,/notifications,200,$.items[24].id,id,,ENT capacity mismatch,n-run_20260720_141011_6e6fb1-6,n-run_20260720_141011_6e6fb1-6,str,
+api,,,/notifications,200,$.items[24].module,module,,ENT capacity mismatch,n-run_20260720_141011_6e6fb1-6,Module 1,str,
+api,,,/notifications,200,$.items[2].createdAt,createdAt,,Gastroenterology capacity mismatch,n-run_20260720_145525_f162ce-8,2026-07-20T14:58:12.031978+00:00,str,
+api,,,/notifications,200,$.items[2].detail,detail,,Gastroenterology capacity mismatch,n-run_20260720_145525_f162ce-8,Utilisation 58.6% · fill 70.5% · no-shows 0.0% · 93 open slots.,str,
+api,,,/notifications,200,$.items[2].id,id,,Gastroenterology capacity mismatch,n-run_20260720_145525_f162ce-8,n-run_20260720_145525_f162ce-8,str,
+api,,,/notifications,200,$.items[2].module,module,,Gastroenterology capacity mismatch,n-run_20260720_145525_f162ce-8,Module 1,str,
+api,,,/notifications,200,$.items[3].createdAt,createdAt,,Neurology capacity mismatch,n-run_20260720_145525_f162ce-7,2026-07-20T14:58:12.011908+00:00,str,
+api,,,/notifications,200,$.items[3].detail,detail,,Neurology capacity mismatch,n-run_20260720_145525_f162ce-7,Utilisation 61.7% · fill 72.8% · no-shows 0.0% · 115 open slots.,str,
+api,,,/notifications,200,$.items[3].id,id,,Neurology capacity mismatch,n-run_20260720_145525_f162ce-7,n-run_20260720_145525_f162ce-7,str,
+api,,,/notifications,200,$.items[3].module,module,,Neurology capacity mismatch,n-run_20260720_145525_f162ce-7,Module 1,str,
+api,,,/notifications,200,$.items[4].createdAt,createdAt,,ENT capacity mismatch,n-run_20260720_145525_f162ce-6,2026-07-20T14:58:11.978839+00:00,str,
+api,,,/notifications,200,$.items[4].detail,detail,,ENT capacity mismatch,n-run_20260720_145525_f162ce-6,Utilisation 60.5% · fill 72.1% · no-shows 0.0% · 128 open slots.,str,
+api,,,/notifications,200,$.items[4].id,id,,ENT capacity mismatch,n-run_20260720_145525_f162ce-6,n-run_20260720_145525_f162ce-6,str,
+api,,,/notifications,200,$.items[4].module,module,,ENT capacity mismatch,n-run_20260720_145525_f162ce-6,Module 1,str,
+api,,,/notifications,200,$.items[5].createdAt,createdAt,,General Medicine capacity mismatch,n-run_20260720_145525_f162ce-5,2026-07-20T14:58:11.961011+00:00,str,
+api,,,/notifications,200,$.items[5].detail,detail,,General Medicine capacity mismatch,n-run_20260720_145525_f162ce-5,Utilisation 60.2% · fill 74.2% · no-shows 0.0% · 137 open slots.,str,
+api,,,/notifications,200,$.items[5].id,id,,General Medicine capacity mismatch,n-run_20260720_145525_f162ce-5,n-run_20260720_145525_f162ce-5,str,
+api,,,/notifications,200,$.items[5].module,module,,General Medicine capacity mismatch,n-run_20260720_145525_f162ce-5,Module 1,str,
+api,,,/notifications,200,$.items[6].createdAt,createdAt,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145525_f162ce-4,2026-07-20T14:58:11.948927+00:00,str,
+api,,,/notifications,200,$.items[6].detail,detail,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145525_f162ce-4,Utilisation 59.0% · fill 71.1% · no-shows 0.0% · 112 open slots.,str,
+api,,,/notifications,200,$.items[6].id,id,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145525_f162ce-4,n-run_20260720_145525_f162ce-4,str,
+api,,,/notifications,200,$.items[6].module,module,,Obstetrics & Gynaecology capacity mismatch,n-run_20260720_145525_f162ce-4,Module 1,str,
+api,,,/notifications,200,$.items[7].createdAt,createdAt,,Urology capacity mismatch,n-run_20260720_145525_f162ce-3,2026-07-20T14:58:11.936878+00:00,str,
+api,,,/notifications,200,$.items[7].detail,detail,,Urology capacity mismatch,n-run_20260720_145525_f162ce-3,Utilisation 57.8% · fill 69.5% · no-shows 0.0% · 107 open slots.,str,
+api,,,/notifications,200,$.items[7].id,id,,Urology capacity mismatch,n-run_20260720_145525_f162ce-3,n-run_20260720_145525_f162ce-3,str,
+api,,,/notifications,200,$.items[7].module,module,,Urology capacity mismatch,n-run_20260720_145525_f162ce-3,Module 1,str,
+api,,,/notifications,200,$.items[8].createdAt,createdAt,,Oncology capacity mismatch,n-run_20260720_145525_f162ce-2,2026-07-20T14:58:11.925503+00:00,str,
+api,,,/notifications,200,$.items[8].detail,detail,,Oncology capacity mismatch,n-run_20260720_145525_f162ce-2,Utilisation 56.3% · fill 68.3% · no-shows 0.0% · 117 open slots.,str,
+api,,,/notifications,200,$.items[8].id,id,,Oncology capacity mismatch,n-run_20260720_145525_f162ce-2,n-run_20260720_145525_f162ce-2,str,
+api,,,/notifications,200,$.items[8].module,module,,Oncology capacity mismatch,n-run_20260720_145525_f162ce-2,Module 1,str,
+api,,,/notifications,200,$.items[9].createdAt,createdAt,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,2026-07-20T14:58:11.912797+00:00,str,
+api,,,/notifications,200,$.items[9].detail,detail,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,Utilisation 54.2% · fill 65.8% · no-shows 0.0% · 120 open slots.,str,
+api,,,/notifications,200,$.items[9].id,id,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,n-run_20260720_145525_f162ce-1,str,
+api,,,/notifications,200,$.items[9].module,module,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,Module 1,str,
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),92.5%,rendered_text,Data quality score 92.5%
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),21:59:03,rendered_text,21:59:03
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+M2"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+M1"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+Groups enabled"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+Last received"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+Patients this month"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+Processes"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+SOP breaches"
+ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+Use cases enabled"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),92.5%,rendered_text,Data quality score 92.5%
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),21:59:03,rendered_text,21:59:03
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+M2"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+M1"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+Groups enabled"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+Last received"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+Patients this month"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+Processes"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+SOP breaches"
+ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+Use cases enabled"

@@ -1,0 +1,131 @@
+EDNS 360 -- MANAGEMENT REVIEW
+================================================================================
+July 2026 v3 dataset go-live: findings, fixes, and what to watch
+Prepared 2026-07-27
+
+--------------------------------------------------------------------------------
+HEADLINE
+--------------------------------------------------------------------------------
+Your July v3 dataset is live and verified. Getting there required finding and
+fixing 7 distinct defects -- 4 in the data pipeline that blocked the load
+entirely, 3 in how the API reads and displays already-correct data. All 7 are
+fixed. Two are worth your explicit sign-off (see OPEN ITEMS).
+
+--------------------------------------------------------------------------------
+STORYLINE 1 -- GETTING THE DATA IN TOOK 5 TRIES, EACH ONE A REAL DEFECT
+--------------------------------------------------------------------------------
+Not one flaky retry -- five distinct, real problems, each found and fixed
+before moving to the next:
+
+  1. FK_CHECKS ordering bug (original dataset, abandoned) -- the dump re-
+     enabled foreign-key checks mid-load before dependent tables were in,
+     causing a hard failure. Replaced by your v3 file.
+  2. Invalid JSON in 5 KPI-formula rows -- bare formula strings where the
+     column required valid JSON. Fixed.
+  3. 60,178 duplicate business keys (mostly slot_code) -- verified these were
+     genuinely different real records that happened to collide on their
+     generated code, not literal duplicates. Renamed, not dropped -- no data
+     lost.
+  4. 156 duplicate primary keys (billingcharge.id) -- same story, different
+     records sharing an id. Checked for orphaned foreign-key references
+     before touching anything (there were none). Reassigned new ids.
+  5. Clean import, verified end to end -- your calibrated KPI values matched
+     exactly (Credit Realisation 64.8%, Queue Wait 32.0min, Charge Capture
+     SLA 82.3%, Collection Efficiency 59.2%, Consultation Utilisation 57.9%)
+     the first time the file loaded clean.
+
+Every failed attempt was backed up and restored before the next try -- no
+downtime risk taken to get here.
+
+--------------------------------------------------------------------------------
+STORYLINE 2 -- THREE MORE BUGS SURFACED AFTER GO-LIVE, ALL IN OUR CODE
+--------------------------------------------------------------------------------
+Once the data was in, three display/logic bugs in the API itself were found
+and fixed. None of them were data problems -- the numbers underneath were
+always correct.
+
+  1. Mid-month KPIs showed BREACHED instead of PARTIAL PERIOD.
+     Root cause: a "days elapsed / days total" calculation was silently
+     reading 26/26 (100%) instead of 26/31, because it borrowed the wrong
+     date field. A KPI like Credit Realisation that legitimately reads near-
+     zero mid-month (payment lag, not a collapse) now correctly says so
+     instead of looking broken.
+
+  2. Drill-down utilisation showed 0.0% on every single card.
+     Root cause: the query filtered on a status value ('booked') that
+     literally never appears in this dataset (which uses 'completed' /
+     'no_show' / 'open'). One-line fix, verified across all 16 departments.
+
+  3. Drill-down utilisation and revenue were blending all 7 months of data
+     instead of showing July only.
+     This was the more serious one -- it silently overstated the current
+     month's numbers by pulling in Jan-Jun, which this scenario deliberately
+     modelled as better-performing than July. Neurology showed 75.5%
+     utilisation / Rs13.35Cr revenue (all 7 months); the real July-only
+     figures are 66.9% / Rs1.55Cr -- confirmed against your own ground-truth
+     numbers, which now match ours exactly, department by department.
+
+--------------------------------------------------------------------------------
+STORYLINE 3 -- KPI LIBRARY CLEANUP: 3 DUPLICATES FOUND, 1 CORRECTION MADE
+--------------------------------------------------------------------------------
+The KPI library had three near-duplicate "utilisation" metrics quietly
+computing three different things:
+
+  - GENERIC_DOCTOR_UTIL_PCT (minutes actually consulted / minutes available)
+    -- kept as the one source of truth.
+  - DOCTOR_CONSULTATION_UTIL -- identical formula, identical values. A true
+    duplicate. Retired.
+  - CONSULT_UTIL_PCT -- initially thought broken (its data didn't match the
+    formula label it claimed) and retired. This was a mistake, caught
+    against your own ground-truth data: the KPI was actually computing a
+    real, different, correct metric (attended consultations / published
+    slots) -- only its formula LABEL was wrong. Un-retired, label corrected,
+    data untouched. Worth flagging plainly: I retired something that didn't
+    need retiring, and the fix was to reverse that, not to leave it wrong.
+
+--------------------------------------------------------------------------------
+WHAT THIS MEANS FOR THE UI TODAY
+--------------------------------------------------------------------------------
+Three real, legitimate utilisation numbers now coexist for the same doctor
+or department, answering three different questions:
+
+  Slot Utilisation      ~67%   how many published appointment slots got used
+  Consultation Util.     ~58%  attended consultations as a share of all slots
+  Doctor Utilisation     ~64%  minutes actually consulted vs minutes available
+
+None of these are wrong. All three are now correctly computed and correctly
+scoped to July. But three numbers in the 58-67% range, all called some
+version of "utilisation," on different screens, will read as inconsistent to
+anyone comparing screens side by side. This is a product/labelling decision,
+not an engineering one -- worth a short conversation on which metric belongs
+on which screen, and whether the labels should be more specific (e.g. "Slot
+fill rate" vs "Doctor utilisation") to make the distinction obvious without
+having to ask.
+
+--------------------------------------------------------------------------------
+DELIVERABLES PRODUCED
+--------------------------------------------------------------------------------
+  - Two fully reconciled drill-down stories (Module 1 doctor utilisation,
+    Module 2 credit realisation), rebuilt from live data with real RCA
+    records pulled from the database, not illustrative text.
+      docs/two_drilldown_stories_20260727.txt
+  - This management review.
+      docs/management_review_20260727.txt
+  - Both, plus a formatted version of the drill-down stories, published as
+    a shareable page.
+
+--------------------------------------------------------------------------------
+OPEN ITEMS NEEDING YOUR CALL
+--------------------------------------------------------------------------------
+  1. Utilisation labelling (above) -- decide which of the 3 metrics goes
+     where, and whether to rename them for clarity.
+  2. Full recompute from canonical facts is NOT possible for this dataset --
+     our engine needs the original Excel/CSV source files to re-derive from,
+     and all 7 months' source files are missing on disk (data came in via
+     direct SQL import, bypassing the normal upload flow). Not a blocker
+     today since the precomputed data is verified correct, but means any
+     future formula change can't be "recomputed in place" -- it would need
+     either those source files or a rebuild of the SQL dump itself.
+  3. Whether to retire DOCTOR_CONSULTATION_UTIL's retirement decision review
+     -- already done, listed here only so it's visible alongside the
+     CONSULT_UTIL_PCT correction, in case you want to double check either.

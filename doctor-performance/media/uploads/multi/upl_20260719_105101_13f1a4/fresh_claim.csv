@@ -1,0 +1,3 @@
+claim_code,payer_code,doctor_code,service_date,submitted_amount,approved_amount,paid_amount,denied_amount,short_paid_amount,outstanding_amount
+CLM-VERIFY-001,PAY002,DOC0000014,2026-07-15,50000,45000,40000,5000,5000,5000
+CLM-VERIFY-002,PAY002,DOC0000014,2026-07-16,30000,28000,25000,2000,3000,3000

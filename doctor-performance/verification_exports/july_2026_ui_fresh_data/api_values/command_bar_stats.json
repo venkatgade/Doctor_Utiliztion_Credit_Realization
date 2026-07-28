@@ -1,0 +1,134 @@
+{
+  "stats": [
+    {
+      "key": "transactions",
+      "label": "Patients this month",
+      "value": "8,765",
+      "icon": "db",
+      "tone": "blue"
+    },
+    {
+      "key": "lastReceived",
+      "label": "Last received",
+      "value": "25 Jul 26",
+      "icon": "clock",
+      "tone": "neutral"
+    },
+    {
+      "key": "groups",
+      "label": "Groups enabled",
+      "value": "09",
+      "icon": "layers",
+      "tone": "teal"
+    },
+    {
+      "key": "useCases",
+      "label": "Use cases enabled",
+      "value": "02",
+      "icon": "grid",
+      "tone": "violet"
+    },
+    {
+      "key": "processes",
+      "label": "Processes",
+      "value": "33",
+      "icon": "flow",
+      "tone": "green",
+      "byGroup": {
+        "group_01": 15,
+        "group_05": 18
+      }
+    },
+    {
+      "key": "sopBreaches",
+      "label": "SOP breaches",
+      "value": "285",
+      "icon": "alert",
+      "tone": "coral",
+      "byScope": {
+        "payer": 76,
+        "doctor": 161,
+        "specialty": 32,
+        "department": 16
+      }
+    }
+  ],
+  "meta": {
+    "snapshot": {
+      "runId": "run_payout_sync_20260725_110653",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-07-31",
+      "asOfDate": "2026-07-25",
+      "dataAsOfDate": "2026-07-25"
+    },
+    "audit": {
+      "enabled": true,
+      "summary": "These command-bar figures are read from live stored data. The explanation rules below describe exactly which entities and filters produce each displayed number.",
+      "rules": [
+        {
+          "path": "stats[key=transactions].value",
+          "label": "Patients this month",
+          "basisType": "direct",
+          "sourceBasis": "Distinct OPConsultation.patient_identifier values in the latest consultation month.",
+          "sourceEntities": [
+            "OPConsultation"
+          ],
+          "sourceFields": [
+            "occurred_at",
+            "patient_identifier"
+          ]
+        },
+        {
+          "path": "stats[key=lastReceived].value",
+          "label": "Last received",
+          "basisType": "direct",
+          "sourceBasis": "Latest BillingCharge.charge_captured_at value in the loaded dataset.",
+          "sourceEntities": [
+            "BillingCharge"
+          ],
+          "sourceFields": [
+            "charge_captured_at"
+          ]
+        },
+        {
+          "path": "stats[key=groups].value",
+          "label": "Groups enabled",
+          "basisType": "direct",
+          "sourceBasis": "Count of OperatingModelGroup register rows.",
+          "sourceEntities": [
+            "OperatingModelGroup"
+          ],
+          "sourceFields": [
+            "id"
+          ]
+        },
+        {
+          "path": "stats[key=processes].value",
+          "label": "Processes",
+          "basisType": "hybrid",
+          "sourceBasis": "Authoritative G1 + G5 process counts from the operating-model register override map.",
+          "sourceEntities": [
+            "OperatingModelGroup",
+            "OperatingModelProcess"
+          ],
+          "sourceFields": [
+            "REGISTER_GROUP_PROCESS_COUNTS"
+          ]
+        },
+        {
+          "path": "stats[key=sopBreaches].value",
+          "label": "SOP breaches",
+          "basisType": "direct",
+          "sourceBasis": "Current SituationOccurrence rows restricted to the G1/G5 situation codes.",
+          "sourceEntities": [
+            "SituationOccurrence"
+          ],
+          "sourceFields": [
+            "situation_definition",
+            "scope_type"
+          ]
+        }
+      ]
+    }
+  }
+}

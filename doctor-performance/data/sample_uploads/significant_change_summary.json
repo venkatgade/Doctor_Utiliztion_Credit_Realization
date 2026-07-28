@@ -1,0 +1,161 @@
+{
+  "generatedOn": "2026-07-20",
+  "scenario": "significant generic UI shift",
+  "files": {
+    "significant_doctor_session.csv": 34,
+    "significant_op_consultation.csv": 83,
+    "significant_billing_charge.csv": 83,
+    "significant_claim.csv": 83,
+    "significant_payment.csv": 83,
+    "significant_remittance_allocation.csv": 83,
+    "significant_change_expected_impact.csv": 83
+  },
+  "totals": {
+    "sessions": 34,
+    "consultations": 83,
+    "charges": 83,
+    "claims": 83,
+    "payments": 83,
+    "allocations": 83,
+    "netBillable": 4343480.0,
+    "submitted": 4343480.0,
+    "paid": 3180625.4,
+    "denied": 156714.5,
+    "outstanding": 1006140.1,
+    "allocated": 2862601.27
+  },
+  "profiles": [
+    {
+      "doctor": "DOC0000001",
+      "department": "D002",
+      "specialty": "S001",
+      "payer": "PAY002",
+      "session_count": 12,
+      "consults_per_session": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "wait_pattern": [
+        12,
+        15,
+        18,
+        10,
+        14,
+        16,
+        11,
+        13,
+        17,
+        12,
+        9,
+        15,
+        18,
+        10,
+        14,
+        16,
+        11
+      ],
+      "amount_pattern": [
+        18000,
+        22000,
+        26000,
+        20000,
+        24000
+      ],
+      "denial_mode": "stress",
+      "base_day": 1,
+      "note": "low utilisation, slow payer, high outstanding"
+    },
+    {
+      "doctor": "DOC0000002",
+      "department": "D003",
+      "specialty": "S002",
+      "payer": "PAY003",
+      "session_count": 10,
+      "consults_per_session": [
+        4,
+        4,
+        5,
+        4,
+        5,
+        4,
+        4,
+        5,
+        4,
+        5
+      ],
+      "wait_pattern": [
+        42,
+        48,
+        55,
+        46,
+        52,
+        44,
+        50,
+        58,
+        45,
+        53,
+        47,
+        51
+      ],
+      "amount_pattern": [
+        45000,
+        52000,
+        61000,
+        49000,
+        56000
+      ],
+      "denial_mode": "healthy",
+      "base_day": 2,
+      "note": "high utilisation, high realised revenue"
+    },
+    {
+      "doctor": "DOC0000008",
+      "department": "D009",
+      "specialty": "S008",
+      "payer": "PAY005",
+      "session_count": 8,
+      "consults_per_session": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "wait_pattern": [
+        20,
+        24,
+        30,
+        22,
+        26,
+        28,
+        19,
+        23,
+        27,
+        21
+      ],
+      "amount_pattern": [
+        70000,
+        82000,
+        95000,
+        76000,
+        88000
+      ],
+      "denial_mode": "mixed",
+      "base_day": 3,
+      "note": "moderate utilisation, big oncology tickets, mixed collections"
+    }
+  ]
+}

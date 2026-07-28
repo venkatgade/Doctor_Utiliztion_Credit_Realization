@@ -1,0 +1,15 @@
+﻿METRIC,CURRENT,TARGET,BASIS
+-- Use case 1: doctor utilisation --,,,
+Slot utilisation,78.4%,85%,"booked / published slots, period-scoped"
+No-show rate,12.6% of booked,<9%,no-show slots / booked slots
+Walk-in share,9.3%,n/a,consultations with no slot / all consultations
+Appointment share,90.7%,n/a,the complement of walk-in
+Doctor-attributed revenue,₹21.49Cr,n/a,"SUM(net_billable_amount), period-scoped"
+Revenue leakage,₹2.23Cr,0,billed value of charges captured outside the 60-min SLA
+-- Use case 2: credit realisation --,,,
+Open AR,₹23.77Cr,n/a,"SUM(outstanding_amount), ALL claims -- a balance"
+AR above 90 days,7.9%,<10%,aged open AR / all dated open AR
+DSO,52.6 days,45,AR balance / trailing 90-day daily billing rate
+Credit realisation (matured),81.3%,95%,"remittance allocated / claim value, matured cohort"
+Collection efficiency,62.98%,95%,cash allocated in period / value falling due in period
+Denial + short-pay leakage (matured),20.38%,<2%,"(denied + short-paid) / submitted, matured cohort"

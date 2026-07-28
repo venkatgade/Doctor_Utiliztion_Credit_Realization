@@ -1,0 +1,55 @@
+﻿check,parent_value,sum_of_children,delta,result
+OPD published_slots: enterprise vs sum(specialty),23875,23875,0,PASS
+OPD published_slots: enterprise vs sum(doctor),23875,23875,0,PASS
+OPD booked_slots: enterprise vs sum(specialty),18722,18722,0,PASS
+OPD booked_slots: enterprise vs sum(doctor),18722,18722,0,PASS
+OPD no_show_slots: enterprise vs sum(specialty),2363,2363,0,PASS
+OPD no_show_slots: enterprise vs sum(doctor),2363,2363,0,PASS
+OPD opd_consultations_total: enterprise vs sum(specialty),18029,18029,0,PASS
+OPD opd_consultations_total: enterprise vs sum(doctor),18029,18029,0,PASS
+OPD appointment_consultations: enterprise vs sum(specialty),16359,16359,0,PASS
+OPD appointment_consultations: enterprise vs sum(doctor),16359,16359,0,PASS
+OPD walk_in_consultations: enterprise vs sum(specialty),1670,1670,0,PASS
+OPD walk_in_consultations: enterprise vs sum(doctor),1670,1670,0,PASS
+OPD opd_charge_lines: enterprise vs sum(specialty),51787,51787,0,PASS
+OPD opd_charge_lines: enterprise vs sum(doctor),51787,51787,0,PASS
+OPD opd_gross_revenue: enterprise vs sum(specialty),64630113.66,64630113.66,0.0,PASS
+OPD opd_gross_revenue: enterprise vs sum(doctor),64630113.66,64630113.66,0.0,PASS
+OPD opd_net_revenue: enterprise vs sum(specialty),61391315.43,61391315.43,0.0,PASS
+OPD opd_net_revenue: enterprise vs sum(doctor),61391315.43,61391315.43,0.0,PASS
+OPD opd_patient_responsibility: enterprise vs sum(specialty),29531648.49,29531648.49,0.0,PASS
+OPD opd_patient_responsibility: enterprise vs sum(doctor),29531648.49,29531648.49,0.0,PASS
+OPD opd_payer_responsibility: enterprise vs sum(specialty),31859666.94,31859666.94,0.0,PASS
+OPD opd_payer_responsibility: enterprise vs sum(doctor),31859666.94,31859666.94,0.0,PASS
+OPD attended + walk-in = total consultations,18029,18029,0,PASS
+OPD booked + open = published slots,23875,23875,0,PASS
+OPD attended + no-show = booked slots,18722,18722,0,PASS
+OPD gross - discount = net revenue,61391315.43,61391315.43,0.0,PASS
+OPD patient + payer responsibility = net revenue,61391315.43,61391315.43,0.0,PASS
+Claim identity: submitted = approved + disallowed + denied (adjudicated),47883365.9,47883365.9,0.0,PASS
+Claim identity: approved = paid + short-paid (settled claims),7066941.19,7066941.19,0.0,PASS
+Approved-but-unpaid: outstanding = approved (no cash yet),37343375.13,37343375.13,0.0,PASS
+AR identity: outstanding = submitted - disallowed - paid (claims still open),37939043.39,37939043.39,0.0,PASS
+As-of discipline: claims submitted after as-of,0,0,0,PASS
+As-of discipline: remittance allocated after as-of,0,0,0,PASS
+Credit claims: enterprise vs sum(payor type),22223,22223,0,PASS
+Credit claims: enterprise vs sum(payer),22223,22223,0,PASS
+Credit submitted_amount: enterprise vs sum(payor type),114549627.02,114549627.02,0.0,PASS
+Credit submitted_amount: enterprise vs sum(payer),114549627.02,114549627.02,-0.0,PASS
+Credit denied_amount: enterprise vs sum(payor type),350644.4,350644.4,0.0,PASS
+Credit denied_amount: enterprise vs sum(payer),350644.4,350644.4,0.0,PASS
+Credit short_paid_amount: enterprise vs sum(payor type),245023.86,245023.86,0.0,PASS
+Credit short_paid_amount: enterprise vs sum(payer),245023.86,245023.86,0.0,PASS
+Credit remittance_allocated_amount: enterprise vs sum(payor type),6821917.33,6821917.33,0.0,PASS
+Credit remittance_allocated_amount: enterprise vs sum(payer),6821917.33,6821917.33,-0.0,PASS
+Credit open_ar_all_time: enterprise vs sum(payor type),237701550.21,237701550.21,0.0,PASS
+Credit open_ar_all_time: enterprise vs sum(payer),237701550.21,237701550.21,0.0,PASS
+AR ageing: enterprise open AR vs sum(payer x bucket),237701550.21,237701550.21,0.0,PASS
+Funnel stage 1 equals enterprise claim count,22223,22223,0,PASS
+Funnel monotonic: Claim created <= Credit billed,22223,22223,0,PASS
+Funnel monotonic: Validated <= Claim created,22223,22223,0,PASS
+Funnel monotonic: Submitted <= Validated,22223,22223,0,PASS
+Funnel monotonic: Payer acknowledged <= Submitted,22223,1335,-20888,PASS
+Funnel monotonic: Adjudicated <= Payer acknowledged,1335,1335,0,PASS
+Funnel monotonic: Paid or partially paid <= Adjudicated,1335,1197,-138,PASS
+Funnel monotonic: Reconciled <= Paid or partially paid,1197,1197,0,PASS

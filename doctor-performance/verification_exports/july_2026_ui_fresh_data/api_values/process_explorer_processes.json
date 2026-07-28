@@ -1,0 +1,1373 @@
+{
+  "items": [
+    {
+      "id": "group_01_appointment_scheduling",
+      "name": "Appointment Scheduling",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Pharmacy",
+      "tx": 157488,
+      "txDisplay": "157,488",
+      "avgCyc": 34.5,
+      "avgTgt": 30.0,
+      "variancePct": 15.0,
+      "breachPct": 19.0,
+      "high": 48,
+      "med": 95,
+      "valM": 0.0,
+      "valueDisplay": "₹0",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "implemented",
+      "coverageLabel": "Real KPI wiring present"
+    },
+    {
+      "id": "group_01_appointment_confirmation",
+      "name": "Appointment Confirmation",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 45.9,
+      "avgTgt": 40.0,
+      "variancePct": 14.7,
+      "breachPct": 61.2,
+      "high": 48,
+      "med": 95,
+      "valM": 0.133,
+      "valueDisplay": "₹1.33L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_pre_visit_registration",
+      "name": "Pre-Visit Registration",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.5,
+      "avgTgt": 50.0,
+      "variancePct": 15.0,
+      "breachPct": 61.7,
+      "high": 48,
+      "med": 95,
+      "valM": 0.181,
+      "valueDisplay": "₹1.81L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "D. Singh",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_walk_in_registration",
+      "name": "Walk-in Registration",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "variancePct": 15.0,
+      "breachPct": 61.8,
+      "high": 48,
+      "med": 96,
+      "valM": 0.233,
+      "valueDisplay": "₹2.33L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "N. Sharma",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_patient_check_in",
+      "name": "Patient Check-in",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Operations",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.5,
+      "avgTgt": 70.0,
+      "variancePct": 15.0,
+      "breachPct": 62.0,
+      "high": 48,
+      "med": 95,
+      "valM": 0.292,
+      "valueDisplay": "₹2.92L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "S. Iyer",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_opd_queue_management",
+      "name": "OPD Queue Management",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Nursing",
+      "tx": 123667,
+      "txDisplay": "123,667",
+      "avgCyc": 92.0,
+      "avgTgt": 80.0,
+      "variancePct": 15.0,
+      "breachPct": 15.2,
+      "high": 7554,
+      "med": 11303,
+      "valM": 0.0,
+      "valueDisplay": "₹0",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 7554
+        }
+      ],
+      "owner": "K. Patel",
+      "coverage": "implemented",
+      "coverageLabel": "Real KPI wiring present"
+    },
+    {
+      "id": "group_01_vitals_and_triage",
+      "name": "Vitals and Triage",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Clinical",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.5,
+      "avgTgt": 90.0,
+      "variancePct": 15.0,
+      "breachPct": 62.2,
+      "high": 47,
+      "med": 95,
+      "valM": 0.276,
+      "valueDisplay": "₹2.76L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "P. Rao",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_doctor_consultation",
+      "name": "Doctor Consultation",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Diagnostics",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.5,
+      "avgTgt": 30.0,
+      "variancePct": 15.0,
+      "breachPct": 61.4,
+      "high": 47,
+      "med": 96,
+      "valM": 0.101,
+      "valueDisplay": "₹1.01L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "R. Menon",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_consultation_documentation",
+      "name": "Consultation Documentation",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Pharmacy",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 46.0,
+      "avgTgt": 40.0,
+      "variancePct": 15.0,
+      "breachPct": 61.7,
+      "high": 48,
+      "med": 96,
+      "valM": 0.145,
+      "valueDisplay": "₹1.45L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_referral_management",
+      "name": "Referral Management",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.6,
+      "avgTgt": 50.0,
+      "variancePct": 15.2,
+      "breachPct": 62.0,
+      "high": 47,
+      "med": 96,
+      "valM": 0.196,
+      "valueDisplay": "₹1.96L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_follow_up_scheduling",
+      "name": "Follow-up Scheduling",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 69.1,
+      "avgTgt": 60.0,
+      "variancePct": 15.2,
+      "breachPct": 62.0,
+      "high": 47,
+      "med": 96,
+      "valM": 0.252,
+      "valueDisplay": "₹2.52L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "D. Singh",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_daycare_registration",
+      "name": "Daycare Registration",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.6,
+      "avgTgt": 70.0,
+      "variancePct": 15.1,
+      "breachPct": 62.1,
+      "high": 47,
+      "med": 96,
+      "valM": 0.315,
+      "valueDisplay": "₹3.15L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "N. Sharma",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_01_opd_billing_closure",
+      "name": "OPD Billing Closure",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Operations",
+      "tx": 215135,
+      "txDisplay": "215,135",
+      "avgCyc": 92.2,
+      "avgTgt": 80.0,
+      "variancePct": 15.3,
+      "breachPct": 62.2,
+      "high": 47,
+      "med": 96,
+      "valM": 397.966,
+      "valueDisplay": "₹39.80Cr",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "S. Iyer",
+      "coverage": "implemented",
+      "coverageLabel": "Real KPI wiring present"
+    },
+    {
+      "id": "group_01_patient_feedback_capture",
+      "name": "Patient Feedback Capture",
+      "group": "OPD & Ambulatory Care",
+      "groupId": 1,
+      "dept": "Nursing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.8,
+      "avgTgt": 90.0,
+      "variancePct": 15.3,
+      "breachPct": 62.3,
+      "high": 48,
+      "med": 95,
+      "valM": 0.305,
+      "valueDisplay": "₹3.05L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "K. Patel",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_admission_request",
+      "name": "Admission Request",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Diagnostics",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.6,
+      "avgTgt": 30.0,
+      "variancePct": 15.3,
+      "breachPct": 61.4,
+      "high": 48,
+      "med": 95,
+      "valM": 0.11,
+      "valueDisplay": "₹1.10L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "P. Rao",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_pre_admission_clearance",
+      "name": "Pre-Admission Clearance",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Pharmacy",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 46.1,
+      "avgTgt": 40.0,
+      "variancePct": 15.3,
+      "breachPct": 61.7,
+      "high": 47,
+      "med": 95,
+      "valM": 0.158,
+      "valueDisplay": "₹1.58L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "R. Menon",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_bed_availability_check",
+      "name": "Bed Availability Check",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.6,
+      "avgTgt": 50.0,
+      "variancePct": 15.2,
+      "breachPct": 61.9,
+      "high": 47,
+      "med": 96,
+      "valM": 0.211,
+      "valueDisplay": "₹2.11L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_bed_allocation",
+      "name": "Bed Allocation",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "variancePct": 15.0,
+      "breachPct": 61.7,
+      "high": 48,
+      "med": 95,
+      "valM": 0.269,
+      "valueDisplay": "₹2.69L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_patient_admission",
+      "name": "Patient Admission",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.5,
+      "avgTgt": 70.0,
+      "variancePct": 15.0,
+      "breachPct": 61.7,
+      "high": 48,
+      "med": 95,
+      "valM": 0.216,
+      "valueDisplay": "₹2.16L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "D. Singh",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_ward_transfer",
+      "name": "Ward Transfer",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Operations",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 91.8,
+      "avgTgt": 80.0,
+      "variancePct": 14.7,
+      "breachPct": 61.6,
+      "high": 48,
+      "med": 95,
+      "valM": 0.267,
+      "valueDisplay": "₹2.67L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "N. Sharma",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_clinical_handover",
+      "name": "Clinical Handover",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Nursing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.2,
+      "avgTgt": 90.0,
+      "variancePct": 14.7,
+      "breachPct": 61.5,
+      "high": 48,
+      "med": 95,
+      "valM": 0.324,
+      "valueDisplay": "₹3.24L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "S. Iyer",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_daily_care_coordination",
+      "name": "Daily Care Coordination",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Clinical",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.4,
+      "avgTgt": 30.0,
+      "variancePct": 14.7,
+      "breachPct": 60.6,
+      "high": 48,
+      "med": 95,
+      "valM": 0.116,
+      "valueDisplay": "₹1.16L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "K. Patel",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_discharge_planning",
+      "name": "Discharge Planning",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Diagnostics",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 45.9,
+      "avgTgt": 40.0,
+      "variancePct": 14.7,
+      "breachPct": 61.0,
+      "high": 48,
+      "med": 95,
+      "valM": 0.166,
+      "valueDisplay": "₹1.66L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "P. Rao",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_discharge_order",
+      "name": "Discharge Order",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Pharmacy",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.4,
+      "avgTgt": 50.0,
+      "variancePct": 14.8,
+      "breachPct": 61.3,
+      "high": 48,
+      "med": 94,
+      "valM": 0.222,
+      "valueDisplay": "₹2.22L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "R. Menon",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_discharge_clearance",
+      "name": "Discharge Clearance",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 68.8,
+      "avgTgt": 60.0,
+      "variancePct": 14.7,
+      "breachPct": 61.3,
+      "high": 48,
+      "med": 95,
+      "valM": 0.183,
+      "valueDisplay": "₹1.83L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_patient_discharge",
+      "name": "Patient Discharge",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.4,
+      "avgTgt": 70.0,
+      "variancePct": 14.9,
+      "breachPct": 61.5,
+      "high": 48,
+      "med": 95,
+      "valM": 0.233,
+      "valueDisplay": "₹2.33L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_bed_cleaning_request",
+      "name": "Bed Cleaning Request",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 91.9,
+      "avgTgt": 80.0,
+      "variancePct": 14.9,
+      "breachPct": 61.7,
+      "high": 48,
+      "med": 95,
+      "valM": 0.288,
+      "valueDisplay": "₹2.88L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "D. Singh",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_02_bed_release_and_availability",
+      "name": "Bed Release and Availability",
+      "group": "IPD & Bed Management",
+      "groupId": 2,
+      "dept": "Operations",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.4,
+      "avgTgt": 90.0,
+      "variancePct": 14.9,
+      "breachPct": 62.0,
+      "high": 48,
+      "med": 95,
+      "valM": 0.35,
+      "valueDisplay": "₹3.50L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "N. Sharma",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_arrival",
+      "name": "Emergency Arrival",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Clinical",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.5,
+      "avgTgt": 30.0,
+      "variancePct": 15.0,
+      "breachPct": 61.1,
+      "high": 48,
+      "med": 95,
+      "valM": 0.125,
+      "valueDisplay": "₹1.25L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "S. Iyer",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_registration",
+      "name": "Emergency Registration",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Diagnostics",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 46.0,
+      "avgTgt": 40.0,
+      "variancePct": 15.0,
+      "breachPct": 61.6,
+      "high": 48,
+      "med": 96,
+      "valM": 0.178,
+      "valueDisplay": "₹1.78L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "K. Patel",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_triage_assessment",
+      "name": "Triage Assessment",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Pharmacy",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.5,
+      "avgTgt": 50.0,
+      "variancePct": 15.0,
+      "breachPct": 62.0,
+      "high": 48,
+      "med": 96,
+      "valM": 0.153,
+      "valueDisplay": "₹1.53L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "P. Rao",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_doctor_assessment",
+      "name": "Emergency Doctor Assessment",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 69.0,
+      "avgTgt": 60.0,
+      "variancePct": 15.0,
+      "breachPct": 62.0,
+      "high": 47,
+      "med": 95,
+      "valM": 0.201,
+      "valueDisplay": "₹2.01L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "R. Menon",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_critical_alert_activation",
+      "name": "Critical Alert Activation",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.6,
+      "avgTgt": 70.0,
+      "variancePct": 15.1,
+      "breachPct": 62.2,
+      "high": 47,
+      "med": 95,
+      "valM": 0.255,
+      "valueDisplay": "₹2.55L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_diagnostics",
+      "name": "Emergency Diagnostics",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 92.1,
+      "avgTgt": 80.0,
+      "variancePct": 15.1,
+      "breachPct": 62.2,
+      "high": 47,
+      "med": 96,
+      "valM": 0.313,
+      "valueDisplay": "₹3.13L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_medication",
+      "name": "Emergency Medication",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Operations",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.7,
+      "avgTgt": 90.0,
+      "variancePct": 15.2,
+      "breachPct": 62.4,
+      "high": 47,
+      "med": 96,
+      "valM": 0.379,
+      "valueDisplay": "₹3.79L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "D. Singh",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_observation_management",
+      "name": "Observation Management",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Nursing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.6,
+      "avgTgt": 30.0,
+      "variancePct": 15.3,
+      "breachPct": 61.4,
+      "high": 47,
+      "med": 96,
+      "valM": 0.135,
+      "valueDisplay": "₹1.35L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "N. Sharma",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_admission_decision",
+      "name": "Emergency Admission Decision",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Clinical",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 46.1,
+      "avgTgt": 40.0,
+      "variancePct": 15.3,
+      "breachPct": 61.8,
+      "high": 47,
+      "med": 96,
+      "valM": 0.124,
+      "valueDisplay": "₹1.24L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "S. Iyer",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_emergency_discharge",
+      "name": "Emergency Discharge",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Diagnostics",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.6,
+      "avgTgt": 50.0,
+      "variancePct": 15.2,
+      "breachPct": 62.0,
+      "high": 47,
+      "med": 96,
+      "valM": 0.169,
+      "valueDisplay": "₹1.69L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 47
+        }
+      ],
+      "owner": "K. Patel",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_icu_admission",
+      "name": "ICU Admission",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Pharmacy",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 69.1,
+      "avgTgt": 60.0,
+      "variancePct": 15.2,
+      "breachPct": 62.0,
+      "high": 47,
+      "med": 96,
+      "valM": 0.219,
+      "valueDisplay": "₹2.19L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "P. Rao",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_icu_transfer",
+      "name": "ICU Transfer",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.8,
+      "avgTgt": 70.0,
+      "variancePct": 15.4,
+      "breachPct": 62.2,
+      "high": 48,
+      "med": 95,
+      "valM": 0.277,
+      "valueDisplay": "₹2.77L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "R. Menon",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_critical_care_handover",
+      "name": "Critical Care Handover",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 92.3,
+      "avgTgt": 80.0,
+      "variancePct": 15.4,
+      "breachPct": 62.2,
+      "high": 48,
+      "med": 95,
+      "valM": 0.339,
+      "valueDisplay": "₹3.39L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_03_code_response_review",
+      "name": "Code Response Review",
+      "group": "Emergency & Critical Care",
+      "groupId": 3,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.7,
+      "avgTgt": 90.0,
+      "variancePct": 15.2,
+      "breachPct": 62.2,
+      "high": 48,
+      "med": 95,
+      "valM": 0.406,
+      "valueDisplay": "₹4.06L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_surgery_request",
+      "name": "Surgery Request",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Nursing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.5,
+      "avgTgt": 30.0,
+      "variancePct": 15.0,
+      "breachPct": 61.0,
+      "high": 47,
+      "med": 95,
+      "valM": 0.093,
+      "valueDisplay": "₹93.0K",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 47
+        }
+      ],
+      "owner": "D. Singh",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_ot_scheduling",
+      "name": "OT Scheduling",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Clinical",
+      "tx": 3830,
+      "txDisplay": "3,830",
+      "avgCyc": 46.0,
+      "avgTgt": 40.0,
+      "variancePct": 15.0,
+      "breachPct": 52.7,
+      "high": 48,
+      "med": 95,
+      "valM": 0.0,
+      "valueDisplay": "₹0",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "N. Sharma",
+      "coverage": "implemented",
+      "coverageLabel": "Real KPI wiring present"
+    },
+    {
+      "id": "group_04_pre_anaesthesia_check",
+      "name": "Pre-Anaesthesia Check",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Diagnostics",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 57.4,
+      "avgTgt": 50.0,
+      "variancePct": 14.8,
+      "breachPct": 61.4,
+      "high": 48,
+      "med": 95,
+      "valM": 0.181,
+      "valueDisplay": "₹1.81L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "S. Iyer",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_pre_operative_clearance",
+      "name": "Pre-Operative Clearance",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Pharmacy",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 68.7,
+      "avgTgt": 60.0,
+      "variancePct": 14.5,
+      "breachPct": 61.3,
+      "high": 48,
+      "med": 95,
+      "valM": 0.232,
+      "valueDisplay": "₹2.32L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "K. Patel",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_patient_ot_readiness",
+      "name": "Patient OT Readiness",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Billing",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 80.3,
+      "avgTgt": 70.0,
+      "variancePct": 14.7,
+      "breachPct": 61.5,
+      "high": 48,
+      "med": 95,
+      "valM": 0.291,
+      "valueDisplay": "₹2.91L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "P. Rao",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_ot_room_preparation",
+      "name": "OT Room Preparation",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Quality",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 91.7,
+      "avgTgt": 80.0,
+      "variancePct": 14.6,
+      "breachPct": 61.5,
+      "high": 48,
+      "med": 95,
+      "valM": 0.354,
+      "valueDisplay": "₹3.54L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "R. Menon",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_surgical_team_readiness",
+      "name": "Surgical Team Readiness",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Support Services",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 103.3,
+      "avgTgt": 90.0,
+      "variancePct": 14.8,
+      "breachPct": 61.6,
+      "high": 48,
+      "med": 95,
+      "valM": 0.275,
+      "valueDisplay": "₹2.75L",
+      "rca": [
+        {
+          "cause": "Late approval / dependency",
+          "n": 48
+        }
+      ],
+      "owner": "A. Kumar",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    },
+    {
+      "id": "group_04_patient_transfer_to_ot",
+      "name": "Patient Transfer to OT",
+      "group": "OT, Procedures & Daycare",
+      "groupId": 4,
+      "dept": "Operations",
+      "tx": 1191,
+      "txDisplay": "1,191",
+      "avgCyc": 34.4,
+      "avgTgt": 30.0,
+      "variancePct": 14.7,
+      "breachPct": 60.6,
+      "high": 48,
+      "med": 95,
+      "valM": 0.1,
+      "valueDisplay": "₹1.00L",
+      "rca": [
+        {
+          "cause": "Batch-based work queue",
+          "n": 48
+        }
+      ],
+      "owner": "M. Joseph",
+      "coverage": "registry_only",
+      "coverageLabel": "Registry only"
+    }
+  ],
+  "page": 1,
+  "pageSize": 50,
+  "total": 126,
+  "meta": {
+    "backLabel": "All groups",
+    "subheadingTemplate": "{count} processes · {tx} transactions · SLA breach {breachPct}%",
+    "metricLabels": {
+      "avgCycle": "Avg cycle",
+      "target": "Target",
+      "breach": "SLA breach"
+    },
+    "cardFootTemplate": "{high} high-risk · {value} value",
+    "cardHint": "Ask EDNS",
+    "audit": {
+      "enabled": true,
+      "summary": "Process rows come from the operating-model process register enriched with current transaction, cycle-time, breach, and value-at-risk aggregates.",
+      "rules": [
+        {
+          "path": "items[].tx",
+          "label": "Transactions",
+          "basisType": "hybrid",
+          "sourceBasis": "Current transaction volume attributed to the process.",
+          "sourceFields": [
+            "process transaction aggregates"
+          ]
+        },
+        {
+          "path": "items[].avgCycle",
+          "label": "Average cycle",
+          "basisType": "derived",
+          "sourceBasis": "Average elapsed minutes measured for the process's mapped events.",
+          "sourceFields": [
+            "process event timestamps"
+          ]
+        },
+        {
+          "path": "items[].target",
+          "label": "Target",
+          "basisType": "direct",
+          "sourceBasis": "Configured target cycle time from the operating-model register.",
+          "sourceEntities": [
+            "OperatingModelProcess"
+          ],
+          "sourceFields": [
+            "target_cycle_minutes"
+          ]
+        },
+        {
+          "path": "items[].breachPct",
+          "label": "SLA breach",
+          "basisType": "derived",
+          "sourceBasis": "Share of process transactions exceeding the configured target.",
+          "sourceFields": [
+            "items[].avgCycle",
+            "items[].target"
+          ]
+        },
+        {
+          "path": "items[].value",
+          "label": "Value at risk",
+          "basisType": "derived",
+          "sourceBasis": "Current financial exposure attributed to the process.",
+          "sourceFields": [
+            "process value-at-risk aggregates"
+          ]
+        }
+      ]
+    }
+  }
+}

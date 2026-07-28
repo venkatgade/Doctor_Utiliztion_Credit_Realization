@@ -1,0 +1,5 @@
+﻿scope,parent,claims,submitted_amount,approved_amount,claim_paid_amount,remittance_allocated_amount,denied_amount,disallowed_amount,short_paid_amount,credit_realisation_pct,leakage_pct,denial_leakage_pct,disallowance_leakage_pct,shortpay_leakage_pct,collected_in_period,fell_due_in_period,collected_on_fell_due_cohort,collection_efficiency_pct,first_pass_acceptance_pct,open_ar_all_time,ar_above_90_all_time,ar_above_90_pct,trailing_90d_billed,dso_days
+corporate,ENTERPRISE,6320,36664873.81,14296992.65,1986005.54,1986005.54,113706.28,1003110.18,100036.65,5.42,3.32,0.31,2.74,0.27,30012169.49,40050832.73,14793361.71,36.94,96.97,73567891.44,6720132.48,9.13,122425585.75,54.1
+insurer,ENTERPRISE,15903,77884753.21,30113323.67,4835911.79,4835911.79,236938.12,2119295.0,144987.21,6.21,3.21,0.3,2.72,0.19,71041691.3,98189448.44,36573362.96,37.25,96.87,164133658.77,12152553.31,7.4,284437415.37,51.9
+tpa,ENTERPRISE,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+self_pay,ENTERPRISE,17923,58998662.77,0,0,58998662.77,0,0,0,n/a (no claim filed; settled at counter),0,0,0,0,0,0,0,0,0,0.0,0,0,0,0.0

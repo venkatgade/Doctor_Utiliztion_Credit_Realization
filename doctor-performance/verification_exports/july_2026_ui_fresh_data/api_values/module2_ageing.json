@@ -1,0 +1,387 @@
+{
+  "buckets": [
+    {
+      "key": "0-30",
+      "label": "0–30 days",
+      "value": "₹37.76L",
+      "accounts": 12167,
+      "tone": "good"
+    },
+    {
+      "key": "31-60",
+      "label": "31–60 days",
+      "value": "₹18.91L",
+      "accounts": 2976,
+      "tone": "good"
+    },
+    {
+      "key": "61-90",
+      "label": "61–90 days",
+      "value": "₹19.75L",
+      "accounts": 3137,
+      "tone": "warn"
+    },
+    {
+      "key": "91-120",
+      "label": "91–120 days",
+      "value": "₹22.90L",
+      "accounts": 3301,
+      "tone": "bad"
+    },
+    {
+      "key": "121-180",
+      "label": "121–180 days",
+      "value": "₹43.69L",
+      "accounts": 7072,
+      "tone": "bad"
+    },
+    {
+      "key": "180+",
+      "label": "180+ days",
+      "value": "₹3.88Cr",
+      "accounts": 59391,
+      "tone": "bad"
+    }
+  ],
+  "heatPayers": [
+    "Aarogya Insurance",
+    "PrimeCare Insurance",
+    "SecureLife Health",
+    "National Health Assurance",
+    "Corporate 1"
+  ],
+  "heatBuckets": [
+    "0–30",
+    "31–60",
+    "61–90",
+    "91–120",
+    "121–180",
+    "180+"
+  ],
+  "heat": [
+    [
+      0.1,
+      0.08,
+      0.08,
+      0.09,
+      0.16,
+      1.04
+    ],
+    [
+      0.04,
+      0.03,
+      0.02,
+      0.03,
+      0.07,
+      0.55
+    ],
+    [
+      0.04,
+      0.02,
+      0.02,
+      0.03,
+      0.05,
+      0.49
+    ],
+    [
+      0.03,
+      0.02,
+      0.02,
+      0.02,
+      0.03,
+      0.31
+    ],
+    [
+      0.02,
+      0.01,
+      0.02,
+      0.02,
+      0.02,
+      0.29
+    ]
+  ],
+  "migration": [
+    {
+      "label": "90+ start (30d ago)",
+      "delta": "+₹4.32Cr",
+      "kind": "base",
+      "mag": 4.32
+    },
+    {
+      "label": "From 61-90",
+      "delta": "+₹22.90L",
+      "kind": "up",
+      "mag": 0.23
+    },
+    {
+      "label": "Resolved (paid/written off)",
+      "delta": "-₹0",
+      "kind": "down",
+      "mag": 0.0
+    },
+    {
+      "label": "90+ now",
+      "delta": "+₹4.55Cr",
+      "kind": "base",
+      "mag": 4.55
+    }
+  ],
+  "migrationNote": "₹22.90L migrated from 61-90 into 90+ this month. 'Resolved' is a balancing residual (paid + written off combined) -- no historical ageing snapshot is stored to split those two apart.",
+  "overdue": [
+    {
+      "account": "CLM0095850",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.4K",
+      "age": "98 days",
+      "reason": "Denied",
+      "owner": "P. Verma",
+      "recovery": 36.0,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0097768",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.3K",
+      "age": "111 days",
+      "reason": "Denied",
+      "owner": "R. Iyer",
+      "recovery": 29.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0086446",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.1K",
+      "age": "157 days",
+      "reason": "Denied",
+      "owner": "P. Verma",
+      "recovery": 6.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0095859",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.1K",
+      "age": "89 days",
+      "reason": "Denied",
+      "owner": "P. Verma",
+      "recovery": 40.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0085422",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.1K",
+      "age": "143 days",
+      "reason": "Denied",
+      "owner": "R. Iyer",
+      "recovery": 13.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0087548",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.1K",
+      "age": "159 days",
+      "reason": "Denied",
+      "owner": "D. Shah",
+      "recovery": 5.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0094880",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.1K",
+      "age": "110 days",
+      "reason": "Denied",
+      "owner": "R. Iyer",
+      "recovery": 30.0,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0086444",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.0K",
+      "age": "166 days",
+      "reason": "Denied",
+      "owner": "M. Kumar",
+      "recovery": 5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0086447",
+      "payer": "Aarogya Insurance",
+      "value": "₹4.0K",
+      "age": "158 days",
+      "reason": "Denied",
+      "owner": "D. Shah",
+      "recovery": 6.0,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0096823",
+      "payer": "Aarogya Insurance",
+      "value": "₹3.9K",
+      "age": "98 days",
+      "reason": "Denied",
+      "owner": "P. Verma",
+      "recovery": 36.0,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0103293",
+      "payer": "Aarogya Insurance",
+      "value": "₹3.7K",
+      "age": "47 days",
+      "reason": "Short-paid",
+      "owner": "A. Nithya",
+      "recovery": 61.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0094915",
+      "payer": "Aarogya Insurance",
+      "value": "₹3.7K",
+      "age": "88 days",
+      "reason": "Denied",
+      "owner": "D. Shah",
+      "recovery": 41.0,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0094887",
+      "payer": "Corporate 1",
+      "value": "₹3.7K",
+      "age": "106 days",
+      "reason": "Short-paid",
+      "owner": "A. Nithya",
+      "recovery": 32.0,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0100150",
+      "payer": "Aarogya Insurance",
+      "value": "₹3.7K",
+      "age": "67 days",
+      "reason": "Short-paid",
+      "owner": "M. Kumar",
+      "recovery": 51.5,
+      "status": "Overdue"
+    },
+    {
+      "account": "CLM0104139",
+      "payer": "Aarogya Insurance",
+      "value": "₹3.6K",
+      "age": "48 days",
+      "reason": "Short-paid",
+      "owner": "A. Nithya",
+      "recovery": 61.0,
+      "status": "Overdue"
+    }
+  ],
+  "topOverduePayers": [
+    {
+      "payer": "Aarogya Insurance",
+      "outstanding": 1.54
+    },
+    {
+      "payer": "PrimeCare Insurance",
+      "outstanding": 0.74
+    },
+    {
+      "payer": "SecureLife Health",
+      "outstanding": 0.66
+    },
+    {
+      "payer": "National Health Assurance",
+      "outstanding": 0.43
+    },
+    {
+      "payer": "Corporate 1",
+      "outstanding": 0.38
+    }
+  ],
+  "totalOutstandingCr": 5.31,
+  "scope": "all-time",
+  "scopeNote": "AR ageing reflects the full outstanding balance regardless of submission period -- it will not match current-period 'outstanding' figures shown elsewhere (e.g. the payer scorecard).",
+  "meta": {
+    "sections": {
+      "ageing": {
+        "heading": "AR ageing",
+        "rightTag": "Total outstanding ₹5.31Cr"
+      },
+      "overdue": {
+        "heading": "Top overdue payers"
+      },
+      "broken": {
+        "heading": "Broken payment commitments"
+      }
+    },
+    "snapshot": {
+      "runId": "run_payout_sync_20260725_110653",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-07-31",
+      "asOfDate": "2026-07-25",
+      "dataAsOfDate": "2026-07-25"
+    },
+    "period": "monthly",
+    "periodNote": "AR ageing is a point-in-time balance, so the reporting period does not re-bucket it.",
+    "audit": {
+      "enabled": true,
+      "summary": "AR ageing is derived from the current outstanding claim balance bucketed by age in days. It is a point-in-time snapshot, not a period-aggregated flow.",
+      "rules": [
+        {
+          "path": "buckets[].value|cards[].value",
+          "label": "Ageing bucket value",
+          "basisType": "direct",
+          "sourceBasis": "Sum of Claim.outstanding_amount for claims whose age falls within the bucket.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "outstanding_amount",
+            "submitted_at"
+          ]
+        },
+        {
+          "path": "buckets[].accounts|cards[].subValue",
+          "label": "Ageing bucket accounts",
+          "basisType": "direct",
+          "sourceBasis": "Count of claims/accounts whose age falls within the bucket.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "claim_code",
+            "submitted_at"
+          ]
+        },
+        {
+          "path": "totalOutstandingCr",
+          "label": "Total outstanding",
+          "basisType": "direct",
+          "sourceBasis": "Sum of Claim.outstanding_amount across all open claims.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "outstanding_amount"
+          ]
+        },
+        {
+          "path": "overdue.rows[].value",
+          "label": "Top overdue payer value",
+          "basisType": "direct",
+          "sourceBasis": "Outstanding amount for the payer in the overdue population.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "outstanding_amount",
+            "payer"
+          ]
+        }
+      ]
+    }
+  }
+}

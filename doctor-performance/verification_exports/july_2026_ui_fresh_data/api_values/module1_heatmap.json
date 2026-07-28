@@ -1,0 +1,193 @@
+{
+  "metric": "fill",
+  "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+  ],
+  "hours": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "grid": [
+    [
+      100,
+      100,
+      72,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      100,
+      75,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      100,
+      73,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      100,
+      74,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      100,
+      75,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      100,
+      73,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "max": 100,
+  "legend": [
+    {
+      "color": "#E1F5F1",
+      "label": "Low fill"
+    },
+    {
+      "color": "#DE4C42",
+      "label": "Over-demand"
+    }
+  ],
+  "meta": {
+    "filtersLabel": "Filters",
+    "metricLabel": "Metric",
+    "specialtyLabel": "Specialty",
+    "facilityLabel": "Facility",
+    "sessionLabel": "Session",
+    "metricOptions": [
+      {
+        "key": "fill",
+        "label": "Fill"
+      },
+      {
+        "key": "noshow",
+        "label": "No-show"
+      },
+      {
+        "key": "revenue",
+        "label": "Revenue"
+      }
+    ],
+    "sessionOptions": [
+      {
+        "key": "all",
+        "label": "All"
+      },
+      {
+        "key": "opd",
+        "label": "OPD"
+      },
+      {
+        "key": "ot",
+        "label": "OT"
+      },
+      {
+        "key": "daycare",
+        "label": "Daycare"
+      }
+    ],
+    "specialtyOptions": [
+      "All specialties",
+      "Cardiology",
+      "Dermatology",
+      "Emergency Medicine",
+      "ENT",
+      "Gastroenterology",
+      "General Medicine",
+      "General Surgery",
+      "Nephrology",
+      "Neurology",
+      "Obstetrics & Gynaecology",
+      "Oncology",
+      "Ophthalmology",
+      "Orthopaedics",
+      "Paediatrics",
+      "Pulmonology",
+      "Urology"
+    ],
+    "facilityOptions": [
+      "All facilities",
+      "Daycare & Diagnostics Centre",
+      "Main Hospital"
+    ],
+    "rightTagTemplate": "Mon–Sat · 8am–8pm · {metricLabel}",
+    "snapshot": {
+      "runId": "run_payout_sync_20260725_110653",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-07-31",
+      "asOfDate": "2026-07-25",
+      "dataAsOfDate": "2026-07-25"
+    }
+  }
+}

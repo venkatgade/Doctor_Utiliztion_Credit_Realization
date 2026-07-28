@@ -1,0 +1,22 @@
+﻿CLAIM FUNNEL
+stage,name,claims,submitted_value,conversion_from_previous_pct,rule
+1_billed,Credit billed,22223,114549627.02,100.0,every claim submitted in the period
+2_created,Claim created,22223,114549627.02,100.0,same rows -- no separate creation timestamp exists in the source model
+3_validated,Validated,22223,114549627.02,100.0,claims with a payer set (validation proxy; no validation event is stored)
+4_submitted,Submitted,22223,114549627.02,100.0,claims with submitted_at set -- the authoritative submission field
+5_acknowledged,Payer acknowledged,1335,7948611.33,6.0,submitted claims carrying a payment_posted / terminal status event
+6_adjudicated,Adjudicated,1335,7948611.33,100.0,acknowledged claims whose status is paid / partially paid / denied
+7_paid,Paid or partially paid,1197,7597966.93,89.7,adjudicated claims with paid_amount > 0
+8_reconciled,Reconciled,1197,7597966.93,100.0,claims with a RemittanceAllocation -- cash matched to the claim
+
+
+
+AUDIT TRAIL COVERAGE
+claim_month,claims,with_submitted_event,submitted_event_coverage_pct,with_payment_posted_event,with_payment_allocation,with_remittance_allocation,remittance_coverage_pct
+2026-07,22223,22223,100.0,1197,1197,1197,5.4
+2026-06,25964,25964,100.0,13369,13369,13369,51.5
+2026-05,27229,27229,100.0,21292,21292,21292,78.2
+2026-04,26245,26245,100.0,23370,23370,23370,89.0
+2026-03,26581,26581,100.0,24812,24812,24812,93.3
+2026-02,24389,24389,100.0,23452,23452,23452,96.2
+2026-01,25667,25667,100.0,24985,24985,24985,97.3

@@ -1,0 +1,285 @@
+{
+  "kpis": [
+    {
+      "tag": "BILL",
+      "label": "Credit billed",
+      "value": "₹1.07Cr",
+      "foot": "12,104 claims · month to date, day 25/31",
+      "trend": "up"
+    },
+    {
+      "tag": "REAL",
+      "label": "Realisation",
+      "value": "8.4%",
+      "foot": "target 95% · matured 85.9% · month to date, day 25/31",
+      "trend": "warn",
+      "partialPeriod": true,
+      "maturedValue": 85.9
+    },
+    {
+      "tag": "DSO",
+      "label": "Days sales outstanding",
+      "value": "121.0 days",
+      "foot": "AR balance over the trailing 90-day billing rate",
+      "trend": "down"
+    },
+    {
+      "tag": "RISK",
+      "label": "Denial + short-pay",
+      "value": "₹7.07L",
+      "foot": "₹5.31Cr outstanding · month to date, day 25/31",
+      "trend": "down",
+      "partialPeriod": true,
+      "maturedValue": "₹2.91Cr"
+    }
+  ],
+  "revenueSplit": [
+    {
+      "label": "Realised",
+      "value": 8.4,
+      "color": "#0E9F8E"
+    },
+    {
+      "label": "Outstanding",
+      "value": 497.5,
+      "color": "#DE8A2C"
+    }
+  ],
+  "ageing": [
+    {
+      "key": "0-30",
+      "label": "0–30 days",
+      "value": "₹37.76L",
+      "accounts": 12167,
+      "tone": "good"
+    },
+    {
+      "key": "31-60",
+      "label": "31–60 days",
+      "value": "₹18.91L",
+      "accounts": 2976,
+      "tone": "good"
+    },
+    {
+      "key": "61-90",
+      "label": "61–90 days",
+      "value": "₹19.75L",
+      "accounts": 3137,
+      "tone": "warn"
+    },
+    {
+      "key": "91-120",
+      "label": "91–120 days",
+      "value": "₹22.90L",
+      "accounts": 3301,
+      "tone": "bad"
+    },
+    {
+      "key": "121-180",
+      "label": "121–180 days",
+      "value": "₹43.69L",
+      "accounts": 7072,
+      "tone": "bad"
+    },
+    {
+      "key": "180+",
+      "label": "180+ days",
+      "value": "₹3.88Cr",
+      "accounts": 59391,
+      "tone": "bad"
+    }
+  ],
+  "brief": "DSO is 121.0 days, 76.0 days above the 45-day target, on ₹5.31Cr of open AR. Credit realisation for Jul 2026 is 8.4%, but that is month to date (day 25 of 31) and cash lands ~30 days after billing -- the matured trailing figure is 85.9%. Self Pay carries the largest open exposure at ₹4.61L.",
+  "briefActions": [
+    "Open payer exposure",
+    "Review overdue follow-ups",
+    "Approve top actions"
+  ],
+  "cashConversionTrend": [
+    {
+      "x": "Jun 25",
+      "v": 55.5
+    },
+    {
+      "x": "Jul 25",
+      "v": 59.0
+    },
+    {
+      "x": "Aug 25",
+      "v": 59.1
+    },
+    {
+      "x": "Sep 25",
+      "v": 60.7
+    },
+    {
+      "x": "Oct 25",
+      "v": 63.4
+    },
+    {
+      "x": "Nov 25",
+      "v": 64.0
+    },
+    {
+      "x": "Dec 25",
+      "v": 68.2
+    },
+    {
+      "x": "Jan 26",
+      "v": 72.5
+    },
+    {
+      "x": "Feb 26",
+      "v": 78.5
+    },
+    {
+      "x": "Mar 26",
+      "v": 84.4
+    },
+    {
+      "x": "Apr 26",
+      "v": 91.7
+    },
+    {
+      "x": "May 26",
+      "v": 104.7
+    },
+    {
+      "x": "Jun 26",
+      "v": 110.5
+    },
+    {
+      "x": "Jul 26",
+      "v": 121.0
+    }
+  ],
+  "agenda": [
+    {
+      "key": "payer",
+      "value": "₹1.54Cr",
+      "label": "Largest payer exposure",
+      "text": "Aarogya Insurance is the largest contributor to open AR."
+    },
+    {
+      "key": "commit",
+      "value": "78,852",
+      "label": "Overdue follow-ups",
+      "text": "₹5.11Cr sits in claims past their due date with no payment yet -- the highest-yield follow-up list."
+    },
+    {
+      "key": "cash",
+      "value": "₹11.66L",
+      "label": "Unallocated cash",
+      "text": "Cash received but not matched to claims is inflating operational DSO."
+    },
+    {
+      "key": "risk",
+      "value": "₹7.07L",
+      "label": "Revenue at risk",
+      "text": "Denied, short-paid or delayed value requiring intervention. Month to date (day 25/31); matured trailing figure is ₹2.91Cr.",
+      "partialPeriod": true,
+      "maturedValue": "₹2.91Cr"
+    }
+  ],
+  "hospitals": [
+    {
+      "name": "Main Hospital",
+      "dso": "121.0 days",
+      "realisation": "8.4%",
+      "cleanClaim": "98.9%",
+      "leakage": "6.6%",
+      "openAr": "₹5.31Cr",
+      "partialPeriod": true,
+      "maturedRealisation": "85.9%",
+      "maturedLeakage": "15.1%"
+    }
+  ],
+  "period": "monthly",
+  "periodProgress": {
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "asOfDate": "2026-07-25",
+    "daysElapsed": 25,
+    "daysTotal": 31,
+    "pctElapsed": 80.6,
+    "isPartial": true
+  },
+  "maturedComparison": {
+    "label": "Matured trailing 12m",
+    "window": "claims submitted 2025-06-25 to 2026-06-25",
+    "realisation": 85.9,
+    "billed": "₹19.22Cr",
+    "denialShortPay": "₹2.91Cr",
+    "claims": 56042
+  },
+  "meta": {
+    "runId": "run_payout_sync_20260725_110653",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "asOfDate": "2026-07-25",
+    "dataAsOfDate": "2026-07-25",
+    "period": "monthly",
+    "audit": {
+      "enabled": true,
+      "summary": "Executive credit numbers are based on current-period claim, remittance, and AR balances. The rules below map each displayed tile to its stored source basis.",
+      "rules": [
+        {
+          "path": "kpis[tag=REAL].value",
+          "label": "Credit realisation",
+          "basisType": "derived",
+          "sourceBasis": "Allocated remittance amount divided by submitted claim amount for the current cohort.",
+          "sourceEntities": [
+            "Claim",
+            "RemittanceAllocation"
+          ],
+          "sourceFields": [
+            "submitted_amount",
+            "allocated_amount",
+            "submitted_at"
+          ]
+        },
+        {
+          "path": "kpis[tag=DSO].value",
+          "label": "DSO",
+          "basisType": "derived",
+          "sourceBasis": "Current open AR balance divided by average billed per day across the reporting period.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "outstanding_amount",
+            "submitted_amount",
+            "submitted_at"
+          ]
+        },
+        {
+          "path": "kpis[tag=AR90].value",
+          "label": "AR > 90 days",
+          "basisType": "derived",
+          "sourceBasis": "Share of current outstanding amount where claim age exceeds 90 days.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "outstanding_amount",
+            "submitted_at"
+          ]
+        },
+        {
+          "path": "kpis[tag=DEN].value",
+          "label": "Denial rate",
+          "basisType": "derived",
+          "sourceBasis": "Denied amount divided by submitted amount in the current cohort.",
+          "sourceEntities": [
+            "Claim"
+          ],
+          "sourceFields": [
+            "denied_amount",
+            "submitted_amount",
+            "submitted_at"
+          ]
+        }
+      ]
+    }
+  }
+}

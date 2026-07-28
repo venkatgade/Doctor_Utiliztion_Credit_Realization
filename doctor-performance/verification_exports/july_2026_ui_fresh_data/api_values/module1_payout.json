@@ -1,0 +1,157 @@
+{
+  "kpis": [
+    {
+      "tag": "DUE",
+      "label": "Payout due",
+      "value": "₹17.65L",
+      "foot": "75 payout statements this period",
+      "trend": "up"
+    },
+    {
+      "tag": "SETTLED",
+      "label": "Approved & settled",
+      "value": "₹0",
+      "foot": "0.0% of calculated value approved",
+      "trend": "warn"
+    },
+    {
+      "tag": "HOLD",
+      "label": "Awaiting approval",
+      "value": "₹17.65L",
+      "foot": "validated but not yet approved for release",
+      "trend": "warn"
+    },
+    {
+      "tag": "EXC",
+      "label": "Payout exceptions",
+      "value": "75",
+      "foot": "₹0 still pending validation",
+      "trend": "warn"
+    }
+  ],
+  "exceptions": {
+    "heading": "Top payout exceptions",
+    "columns": [
+      {
+        "key": "doctor",
+        "label": "Doctor"
+      },
+      {
+        "key": "exception",
+        "label": "Exception"
+      },
+      {
+        "key": "value",
+        "label": "Value"
+      },
+      {
+        "key": "action",
+        "label": "Recommended action"
+      }
+    ],
+    "rows": [
+      {
+        "doctor": "Dr. Kiran Rao",
+        "exception": "Validated",
+        "value": "₹57.8K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Ishaan Mehta",
+        "exception": "Validated",
+        "value": "₹42.2K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Kiran Joshi",
+        "exception": "Validated",
+        "value": "₹40.2K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Rahul Rao",
+        "exception": "Validated",
+        "value": "₹39.1K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Rahul Iyer",
+        "exception": "Validated",
+        "value": "₹38.7K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Sanjay Nair",
+        "exception": "Validated",
+        "value": "₹38.3K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Nisha Rao",
+        "exception": "Validated",
+        "value": "₹38.1K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Kiran Reddy",
+        "exception": "Validated",
+        "value": "₹36.9K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Sanjay Rao",
+        "exception": "Validated",
+        "value": "₹34.8K",
+        "action": "Close approved payout"
+      },
+      {
+        "doctor": "Dr. Reyansh Nair",
+        "exception": "Validated",
+        "value": "₹34.5K",
+        "action": "Close approved payout"
+      }
+    ]
+  },
+  "meta": {
+    "runId": "run_payout_sync_20260725_110653",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "asOfDate": "2026-07-25",
+    "dataAsOfDate": "2026-07-25",
+    "audit": {
+      "enabled": true,
+      "summary": "Payout numbers come from real DoctorPayout rows for the run period. No API-side fabricated fallback is used.",
+      "rules": [
+        {
+          "path": "kpis[tag=DUE].value",
+          "label": "Payout due",
+          "basisType": "hybrid",
+          "sourceBasis": "Sum of approved_amount, else validated_amount, else calculated_amount across DoctorPayout rows for the run period.",
+          "sourceEntities": [
+            "DoctorPayout"
+          ],
+          "sourceFields": [
+            "approved_amount",
+            "validated_amount",
+            "calculated_amount",
+            "period_start"
+          ]
+        },
+        {
+          "path": "exceptions.rows[].value",
+          "label": "Exception value",
+          "basisType": "hybrid",
+          "sourceBasis": "Displayed payout amount for each listed DoctorPayout row using approved > validated > calculated precedence.",
+          "sourceEntities": [
+            "DoctorPayout"
+          ],
+          "sourceFields": [
+            "approved_amount",
+            "validated_amount",
+            "calculated_amount"
+          ]
+        }
+      ]
+    }
+  }
+}

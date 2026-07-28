@@ -1,0 +1,245 @@
+{
+  "full_url": "http://192.168.1.111:8444/api/v1/notifications",
+  "api_path": "/notifications",
+  "status": 200,
+  "source": "browser_network",
+  "captured_at": "2026-07-25T22:25:31+08:00",
+  "body": {
+    "items": [
+      {
+        "id": "n-run_20260720_145525_f162ce-10",
+        "title": "Dermatology capacity mismatch",
+        "detail": "Utilisation 61.5% · fill 73.5% · no-shows 0.0% · 100 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:12.062078+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-9",
+        "title": "Orthopaedics capacity mismatch",
+        "detail": "Utilisation 65.4% · fill 77.8% · no-shows 0.0% · 78 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:12.043114+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-8",
+        "title": "Gastroenterology capacity mismatch",
+        "detail": "Utilisation 58.6% · fill 70.5% · no-shows 0.0% · 93 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:12.031978+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-7",
+        "title": "Neurology capacity mismatch",
+        "detail": "Utilisation 61.7% · fill 72.8% · no-shows 0.0% · 115 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:12.011908+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-6",
+        "title": "ENT capacity mismatch",
+        "detail": "Utilisation 60.5% · fill 72.1% · no-shows 0.0% · 128 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:11.978839+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-5",
+        "title": "General Medicine capacity mismatch",
+        "detail": "Utilisation 60.2% · fill 74.2% · no-shows 0.0% · 137 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:11.961011+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-4",
+        "title": "Obstetrics & Gynaecology capacity mismatch",
+        "detail": "Utilisation 59.0% · fill 71.1% · no-shows 0.0% · 112 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:11.948927+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-3",
+        "title": "Urology capacity mismatch",
+        "detail": "Utilisation 57.8% · fill 69.5% · no-shows 0.0% · 107 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:11.936878+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-2",
+        "title": "Oncology capacity mismatch",
+        "detail": "Utilisation 56.3% · fill 68.3% · no-shows 0.0% · 117 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:11.925503+00:00"
+      },
+      {
+        "id": "n-run_20260720_145525_f162ce-1",
+        "title": "General Surgery capacity mismatch",
+        "detail": "Utilisation 54.2% · fill 65.8% · no-shows 0.0% · 120 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:58:11.912797+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-10",
+        "title": "Dermatology capacity mismatch",
+        "detail": "Utilisation 61.5% · fill 73.5% · no-shows 0.0% · 100 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.796411+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-9",
+        "title": "Orthopaedics capacity mismatch",
+        "detail": "Utilisation 65.4% · fill 77.8% · no-shows 0.0% · 78 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.779150+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-8",
+        "title": "Gastroenterology capacity mismatch",
+        "detail": "Utilisation 58.6% · fill 70.5% · no-shows 0.0% · 93 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.767648+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-7",
+        "title": "Neurology capacity mismatch",
+        "detail": "Utilisation 61.7% · fill 72.8% · no-shows 0.0% · 115 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.753169+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-6",
+        "title": "ENT capacity mismatch",
+        "detail": "Utilisation 60.5% · fill 72.1% · no-shows 0.0% · 128 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.736180+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-5",
+        "title": "General Medicine capacity mismatch",
+        "detail": "Utilisation 60.2% · fill 74.2% · no-shows 0.0% · 137 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.717042+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-4",
+        "title": "Obstetrics & Gynaecology capacity mismatch",
+        "detail": "Utilisation 59.0% · fill 71.1% · no-shows 0.0% · 112 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.697127+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-3",
+        "title": "Urology capacity mismatch",
+        "detail": "Utilisation 57.8% · fill 69.5% · no-shows 0.0% · 107 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.683243+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-2",
+        "title": "Oncology capacity mismatch",
+        "detail": "Utilisation 56.3% · fill 68.3% · no-shows 0.0% · 117 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.669037+00:00"
+      },
+      {
+        "id": "n-run_20260720_145015_069d69-1",
+        "title": "General Surgery capacity mismatch",
+        "detail": "Utilisation 54.2% · fill 65.8% · no-shows 0.0% · 120 open slots.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:52:14.649456+00:00"
+      },
+      {
+        "id": "n-run_20260720_141011_6e6fb1-10",
+        "title": "Dermatology capacity mismatch",
+        "detail": "Low consultation utilisation is concentrated in Dermatology.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:11:26.764841+00:00"
+      },
+      {
+        "id": "n-run_20260720_141011_6e6fb1-9",
+        "title": "Orthopaedics capacity mismatch",
+        "detail": "Low consultation utilisation is concentrated in Orthopaedics.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:11:26.744508+00:00"
+      },
+      {
+        "id": "n-run_20260720_141011_6e6fb1-8",
+        "title": "Gastroenterology capacity mismatch",
+        "detail": "Low consultation utilisation is concentrated in Gastroenterology.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:11:26.689398+00:00"
+      },
+      {
+        "id": "n-run_20260720_141011_6e6fb1-7",
+        "title": "Neurology capacity mismatch",
+        "detail": "Low consultation utilisation is concentrated in Neurology.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:11:26.679934+00:00"
+      },
+      {
+        "id": "n-run_20260720_141011_6e6fb1-6",
+        "title": "ENT capacity mismatch",
+        "detail": "Low consultation utilisation is concentrated in ENT.",
+        "severity": "high",
+        "module": "Module 1",
+        "time": "recent",
+        "createdAt": "2026-07-20T14:11:26.607762+00:00"
+      }
+    ],
+    "counts": {
+      "total": 90,
+      "high": 90
+    },
+    "meta": {
+      "heading": "Notifications",
+      "subheadingTemplate": "{total} active · {high} high severity",
+      "footer": "Routed by role & severity · operational only"
+    }
+  }
+}

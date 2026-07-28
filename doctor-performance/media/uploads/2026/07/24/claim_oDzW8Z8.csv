@@ -1,0 +1,2 @@
+claim_code,payer,service_date,submitted_at,due_date,submitted_amount,approved_amount,paid_amount,denied_amount,short_paid_amount,outstanding_amount,status
+PAR-CLM-1,PAY001,2026-06-05,2026-06-05T10:00:00Z,2026-07-05,12500000,10000000,7500000,1250000,2500000,3750000,partially_paid

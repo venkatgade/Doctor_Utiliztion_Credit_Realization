@@ -1,0 +1,1495 @@
+api_name,api_path,json_path,ui_label,exact_sql_or_formula,clear_logic,exactness_type
+shared,snapshot,meta.runId/meta.periodStart/meta.periodEnd/meta.asOfDate,Validation snapshot parameters,"SELECT 'run_payout_sync_20260725_110653' AS run_id, DATE('2026-07-01') AS period_start, DATE('2026-07-31') AS period_end, DATE('2026-07-25') AS as_of_date;",These are the pinned July 2026 validation parameters used by the exported fresh bundle and API snapshots.,exact SQL constant
+command_bar_stats,/api/v1/command-bar/stats,stats[key=transactions].value,Patients this month,"WITH latest_month AS (
+    SELECT strftime('%Y-%m', MAX(occurred_at)) AS ym
+    FROM edns_canonical_opconsultation
+)
+SELECT COUNT(DISTINCT patient_identifier) AS patients_this_month
+FROM edns_canonical_opconsultation
+WHERE strftime('%Y-%m', occurred_at) = (SELECT ym FROM latest_month);","Take the latest consultation month present in OP consultations, then count distinct patient_identifier in that month. This is patients, not consultations.",exact SQL
+command_bar_stats,/api/v1/command-bar/stats,stats[key=lastReceived].value,Last received,SELECT MAX(charge_captured_at) AS last_received FROM edns_canonical_billingcharge;,Find the latest charge capture timestamp in BillingCharge. The API only formats the date for display.,exact SQL
+command_bar_stats,/api/v1/command-bar/stats,stats[key=groups].value,Groups enabled,SELECT COUNT(*) AS groups_enabled FROM edns_metadata_operatingmodelgroup;,Count the operational groups in the operating-model register.,exact SQL
+command_bar_stats,/api/v1/command-bar/stats,stats[key=useCases].value,Use cases enabled,SELECT 2 AS use_cases_enabled;,This value is hard-coded to 2 in the API response. It is not calculated from a table.,application constant
+command_bar_stats,/api/v1/command-bar/stats,stats[key=processes].value / byGroup,Processes for G1 + G5,"WITH register_counts(group_sequence, process_count) AS (
+    VALUES (1,15),(2,14),(3,15),(4,16),(5,18),(6,16),(7,15),(8,10),(9,7)
+)
+SELECT
+    SUM(process_count) AS total_processes,
+    SUM(CASE WHEN group_sequence = 1 THEN process_count ELSE 0 END) AS group_01_count,
+    SUM(CASE WHEN group_sequence = 5 THEN process_count ELSE 0 END) AS group_05_count
+FROM register_counts
+WHERE group_sequence IN (1,5);","Use the authoritative register override map, not a live COUNT(*) of OperatingModelProcess rows. G1 = 15 and G5 = 18, so total = 33.",application override expressed as SQL values
+command_bar_stats,/api/v1/command-bar/stats,stats[key=sopBreaches].value / byScope,Current SOP breaches for G1/G5 situations,"WITH current_situations AS (
+    SELECT so.*
+    FROM edns_intelligence_situationoccurrence so
+    JOIN (
+        SELECT
+            situation_definition_id,
+            scope_type,
+            scope_key,
+            MAX(created_at) AS latest_created_at
+        FROM edns_intelligence_situationoccurrence
+        WHERE status <> 'dismissed'
+        GROUP BY situation_definition_id, scope_type, scope_key
+    ) latest
+      ON latest.situation_definition_id = so.situation_definition_id
+     AND latest.scope_type = so.scope_type
+     AND latest.scope_key = so.scope_key
+     AND latest.latest_created_at = so.created_at
+    WHERE so.status <> 'dismissed'
+)
+
+SELECT
+    scope_type,
+    COUNT(*) AS scope_count
+FROM current_situations cs
+JOIN edns_intelligence_situationdefinition sd ON sd.id = cs.situation_definition_id
+WHERE sd.code IN (
+    'OPD_ACCESS_RISK','OPD_CONGESTION_RISK',
+    'GENERIC_COLLECTION_RISK','PAYER_CASH_RISK','COLLECTIONS_DELAY_RISK',
+    'OUTSTANDING_SHORTPAY_RISK','CREDIT_REALISATION_RISK'
+)
+GROUP BY scope_type
+ORDER BY scope_type;","First build the live current-situations set as the latest non-dismissed row per (situation_definition, scope_type, scope_key). Then keep only the G1/G5-specific situation codes and count them, with a by-scope breakdown.",exact SQL
+control_centre_summary,/api/v1/control-centre/summary,dataset.transactions / dataset.transactionBreakdown,Transactions analysed,"SELECT
+    (SELECT COUNT(*) FROM edns_canonical_doctorsession) AS doctor_sessions,
+    (SELECT COUNT(*) FROM edns_canonical_appointmentslot) AS appointment_slots,
+    (SELECT COUNT(*) FROM edns_canonical_opconsultation) AS consultations,
+    (SELECT COUNT(*) FROM edns_canonical_billingcharge) AS billing_charges,
+    (SELECT COUNT(*) FROM edns_canonical_claim) AS claims,
+    (SELECT COUNT(*) FROM edns_canonical_paymentallocation) AS payment_allocations,
+    (SELECT COUNT(*) FROM edns_canonical_otsession) AS ot_sessions,
+    (SELECT COUNT(*) FROM edns_canonical_procedurecase) AS procedure_cases,
+    (SELECT COUNT(*) FROM edns_canonical_doctorpayout) AS doctor_payouts;","Count each canonical transaction entity separately, then sum those nine counts in the API to get dataset.transactions.",exact SQL + response summation
+control_centre_summary,/api/v1/control-centre/summary,dataset.groups / dataset.processes,Register totals,"SELECT (SELECT COUNT(*) FROM edns_metadata_operatingmodelgroup) AS groups, (SELECT COUNT(*) FROM edns_metadata_operatingmodelprocess) AS processes;",Count the group and process register rows.,exact SQL
+control_centre_summary,/api/v1/control-centre/summary,healthCards[id=sla].value,Slot utilisation,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+
+, doctor_totals AS (
+    SELECT SUM(booked_slots) AS booked_slots, SUM(published_slots) AS published_slots
+    FROM current_measure_frame
+), canonical_slots AS (
+    SELECT
+        COUNT(*) AS published_slots,
+        SUM(CASE WHEN booking_status IN ('booked','completed','no_show') THEN 1 ELSE 0 END) AS booked_slots
+    FROM edns_canonical_appointmentslot
+)
+SELECT ROUND(
+    100.0 *
+    CASE WHEN COALESCE((SELECT published_slots FROM doctor_totals),0) > 0
+         THEN COALESCE((SELECT booked_slots FROM doctor_totals),0)
+         ELSE COALESCE((SELECT booked_slots FROM canonical_slots),0)
+    END /
+    NULLIF(
+        CASE WHEN COALESCE((SELECT published_slots FROM doctor_totals),0) > 0
+             THEN COALESCE((SELECT published_slots FROM doctor_totals),0)
+             ELSE COALESCE((SELECT published_slots FROM canonical_slots),0)
+        END,
+        0
+    ),
+    1
+) AS slot_utilisation_pct;","Build the current doctor measure frame anchored to the run period. If current doctor published_slots total is greater than zero, use current doctor booked/published slots. If it is zero, fall back to canonical AppointmentSlot booked/published counts.",exact SQL
+control_centre_summary,/api/v1/control-centre/summary,healthCards[id=risk].value,High-risk situations,SELECT COUNT(*) AS high_risk_notifications FROM edns_api_notificationrecord WHERE status = 'active' AND severity = 'high';,"The current implementation counts active high-severity notifications, not SituationOccurrence rows, even though the API audit note says situations.",exact SQL with implementation caveat
+control_centre_summary,/api/v1/control-centre/summary,healthCards[id=value].value,Value at risk,"WITH current_situations AS (
+    SELECT so.*
+    FROM edns_intelligence_situationoccurrence so
+    JOIN (
+        SELECT
+            situation_definition_id,
+            scope_type,
+            scope_key,
+            MAX(created_at) AS latest_created_at
+        FROM edns_intelligence_situationoccurrence
+        WHERE status <> 'dismissed'
+        GROUP BY situation_definition_id, scope_type, scope_key
+    ) latest
+      ON latest.situation_definition_id = so.situation_definition_id
+     AND latest.scope_type = so.scope_type
+     AND latest.scope_key = so.scope_key
+     AND latest.latest_created_at = so.created_at
+    WHERE so.status <> 'dismissed'
+)
+SELECT COALESCE(SUM(impact_amount),0) AS value_at_risk FROM current_situations;",Use the live current-situations set and sum impact_amount.,exact SQL
+control_centre_summary,/api/v1/control-centre/summary,dataset.quality,Dataset quality,SELECT 95.0 AS dataset_quality;,This is a fixed estimated score in the projection layer. It is not computed from source tables.,application constant
+objectives_kpis,/api/v1/objectives/kpis,items[].value / items[].goal / items[].attainment,Objective KPI tiles,"WITH kpi_scope_counts AS (
+    SELECT kpi_id, scope_type, COUNT(*) AS n_rows
+    FROM edns_engine_kpiresult
+    GROUP BY kpi_id, scope_type
+), dominant_scope AS (
+    SELECT kpi_id, scope_type
+    FROM (
+        SELECT
+            kpi_id,
+            scope_type,
+            n_rows,
+            ROW_NUMBER() OVER (PARTITION BY kpi_id ORDER BY n_rows DESC, scope_type) AS rn
+        FROM kpi_scope_counts
+    ) ranked
+    WHERE rn = 1
+), latest_kpis AS (
+    SELECT *
+    FROM (
+        SELECT
+            kr.*,
+            ROW_NUMBER() OVER (
+                PARTITION BY kr.kpi_id, kr.scope_type, kr.scope_key
+                ORDER BY kr.period_start DESC, kr.created_at DESC, kr.id DESC
+            ) AS rn
+        FROM edns_engine_kpiresult kr
+        WHERE kr.lifecycle_state = 'published'
+    ) ranked
+    WHERE rn = 1
+)
+SELECT
+    kd.code AS kpi_code,
+    kd.name AS metric,
+    ds.scope_type AS dominant_scope_type,
+    ROUND(AVG(lk.value), 2) AS current_value,
+    ROUND(AVG(COALESCE(lk.goal,0)), 2) AS goal,
+    ROUND(AVG(COALESCE(lk.attainment,0)), 2) AS attainment,
+    COUNT(*) AS scope_count
+FROM edns_metadata_kpidefinition kd
+JOIN dominant_scope ds ON ds.kpi_id = kd.id
+JOIN latest_kpis lk ON lk.kpi_id = kd.id AND lk.scope_type = ds.scope_type
+GROUP BY kd.code, kd.name, ds.scope_type
+ORDER BY kd.name;","For each KPI definition, find which scope_type has the most rows. Then take the latest published row per (kpi, scope_type, scope_key) and average value, goal, and attainment across that dominant scope. One objective tile = one KPI.",exact SQL
+module1_executive_summary,/api/v1/module1/executive-summary,kpis[tag=REV].value,Doctor-attributed revenue,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+SELECT COALESCE(SUM(net_billed_amount),0) AS doctor_revenue_rupees FROM current_measure_frame;",Sum current doctor-scope net_billed_amount across the current measure frame.,exact SQL
+module1_executive_summary,/api/v1/module1/executive-summary,kpis[tag=CONTR].value,Hospital contribution,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+SELECT COALESCE(SUM(net_billed_amount - doctor_payout_amount),0) AS contribution_rupees FROM current_measure_frame;",Sum current doctor revenue minus current doctor payout across the current doctor frame.,exact SQL
+module1_executive_summary,/api/v1/module1/executive-summary,kpis[tag=UTIL].value,Slot utilisation,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+
+, doctor_totals AS (
+    SELECT SUM(booked_slots) AS booked_slots, SUM(published_slots) AS published_slots
+    FROM current_measure_frame
+), canonical_slots AS (
+    SELECT COUNT(*) AS published_slots,
+           SUM(CASE WHEN booking_status IN ('booked','completed','no_show') THEN 1 ELSE 0 END) AS booked_slots
+    FROM edns_canonical_appointmentslot
+)
+SELECT ROUND(
+    100.0 *
+    CASE WHEN COALESCE((SELECT published_slots FROM doctor_totals),0) > 0
+         THEN COALESCE((SELECT booked_slots FROM doctor_totals),0)
+         ELSE COALESCE((SELECT booked_slots FROM canonical_slots),0)
+    END /
+    NULLIF(
+        CASE WHEN COALESCE((SELECT published_slots FROM doctor_totals),0) > 0
+             THEN COALESCE((SELECT published_slots FROM doctor_totals),0)
+             ELSE COALESCE((SELECT published_slots FROM canonical_slots),0)
+        END,
+        0
+    ),
+    1
+) AS slot_utilisation_pct;",Use current doctor booked/published slots if current doctor published slot volume exists; otherwise fall back to canonical AppointmentSlot totals.,exact SQL
+module1_executive_summary,/api/v1/module1/executive-summary,kpis[tag=LEAK].value,Revenue leakage,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+SELECT COALESCE(SUM(CASE WHEN charge_capture_on_time_count < charge_count THEN 1 ELSE 0 END),0) * 1500.0 AS revenue_leakage_rupees FROM current_measure_frame;","Count how many doctor-scope rows have charge_capture_on_time_count less than charge_count, then multiply that count by 1500 rupees.",exact SQL + application formula
+module1_specialties,/api/v1/module1/specialties,items[].demand / cap / util / rev / ns / sessions / doctors / chargeSla / dso,Specialty card rows,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'specialty'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+
+, canonical_slots_by_specialty AS (
+    SELECT
+        sp.code AS specialty_code,
+        COUNT(a.id) AS published_slots,
+        SUM(CASE WHEN a.booking_status IN ('booked','completed','no_show') THEN 1 ELSE 0 END) AS booked_slots
+    FROM edns_canonical_appointmentslot a
+    JOIN edns_canonical_doctorsession ds ON ds.id = a.session_id
+    JOIN edns_canonical_doctor d ON d.id = ds.doctor_id
+    JOIN edns_canonical_specialty sp ON sp.id = d.specialty_id
+    GROUP BY sp.code
+), attended_by_specialty AS (
+    SELECT
+        sp.code AS specialty_code,
+        COUNT(DISTINCT oc.slot_id) AS attended_slots
+    FROM edns_canonical_opconsultation oc
+    JOIN edns_canonical_doctor d ON d.id = oc.doctor_id
+    JOIN edns_canonical_specialty sp ON sp.id = d.specialty_id
+    WHERE oc.slot_id IS NOT NULL
+      AND oc.completed_at IS NOT NULL
+    GROUP BY sp.code
+), doctor_counts AS (
+    SELECT sp.code AS specialty_code, COUNT(DISTINCT d.id) AS doctor_count
+    FROM edns_canonical_doctor d
+    JOIN edns_canonical_specialty sp ON sp.id = d.specialty_id
+    GROUP BY sp.code
+), slot_flag AS (
+    SELECT CASE WHEN COALESCE(SUM(published_slots),0) > 0 THEN 1 ELSE 0 END AS frame_has_slots
+    FROM current_measure_frame
+)
+SELECT
+    cmf.scope_key AS specialty_code,
+    COALESCE(cmf.scope_label, cmf.scope_key) AS specialty_name,
+    CASE WHEN (SELECT frame_has_slots FROM slot_flag) = 1 THEN cmf.booked_slots ELSE COALESCE(css.booked_slots,0) END AS demand,
+    CASE WHEN (SELECT frame_has_slots FROM slot_flag) = 1 THEN cmf.published_slots ELSE COALESCE(css.published_slots,0) END AS capacity,
+    ROUND(100.0 *
+        (CASE WHEN (SELECT frame_has_slots FROM slot_flag) = 1 THEN cmf.booked_slots ELSE COALESCE(css.booked_slots,0) END)
+        / NULLIF((CASE WHEN (SELECT frame_has_slots FROM slot_flag) = 1 THEN cmf.published_slots ELSE COALESCE(css.published_slots,0) END), 0),
+    1) AS utilisation_pct,
+    cmf.net_billed_amount AS revenue_rupees,
+    ROUND(100.0 *
+        (CASE WHEN (SELECT frame_has_slots FROM slot_flag) = 1 THEN cmf.no_show_count ELSE MAX(COALESCE(css.booked_slots,0) - COALESCE(abs.attended_slots,0),0) END)
+        / NULLIF((CASE WHEN (SELECT frame_has_slots FROM slot_flag) = 1 THEN cmf.booked_slots ELSE COALESCE(css.booked_slots,0) END), 0),
+    1) AS no_show_pct,
+    cmf.completed_sessions_count AS sessions,
+    COALESCE(dc.doctor_count,0) AS doctors,
+    ROUND(100.0 * cmf.charge_capture_on_time_count / NULLIF(cmf.charge_count,0), 1) AS charge_sla_pct,
+    ROUND(cmf.outstanding_amount / NULLIF(cmf.claim_submitted_amount / 30.0, 0), 1) AS dso_days
+FROM current_measure_frame cmf
+LEFT JOIN canonical_slots_by_specialty css ON css.specialty_code = cmf.scope_key
+LEFT JOIN attended_by_specialty abs ON abs.specialty_code = cmf.scope_key
+LEFT JOIN doctor_counts dc ON dc.specialty_code = cmf.scope_key
+ORDER BY cmf.net_billed_amount DESC;","For each specialty, revenue and most KPIs come from the current specialty measure frame. Demand, capacity, and no-show use that frame only if current specialty published_slots total is nonzero; otherwise they fall back to canonical AppointmentSlot and attended consultation counts.",exact SQL
+module1_doctors,/api/v1/module1/doctors,items[].sess / att / ns / rev / pay / contr / out / util / roomUtil / otUtil / chargeSla / startAdherence / margin,Doctor scorecard rows,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+
+WITH latest_contract AS (
+    SELECT *
+    FROM (
+        SELECT dc.*, ROW_NUMBER() OVER (PARTITION BY dc.doctor_id ORDER BY dc.effective_from DESC, dc.id DESC) AS rn
+        FROM edns_canonical_doctorcontract dc
+    ) ranked
+    WHERE rn = 1
+)
+SELECT
+    cmf.scope_key AS doctor_code,
+    COALESCE(cmf.scope_label, d.name, cmf.scope_key) AS doctor_name,
+    sp.name AS specialty_name,
+    f.name AS facility_name,
+    cmf.completed_sessions_count AS sessions,
+    cmf.attended_slots AS attended_slots,
+    cmf.no_show_count AS no_show_slots,
+    ROUND(100.0 * cmf.no_show_count / NULLIF(cmf.booked_slots,0), 1) AS no_show_rate_pct,
+    cmf.net_billed_amount AS revenue_rupees,
+    cmf.doctor_payout_amount AS payout_rupees,
+    cmf.net_billed_amount - cmf.doctor_payout_amount AS contribution_rupees,
+    cmf.outstanding_amount AS outstanding_rupees,
+    ROUND(100.0 * cmf.productive_consultation_minutes / NULLIF(cmf.available_doctor_minutes,0), 1) AS utilisation_pct,
+    ROUND(100.0 * cmf.ot_actual_minutes / NULLIF(cmf.ot_staffed_minutes,0), 1) AS ot_utilisation_pct,
+    ROUND(100.0 * cmf.charge_capture_on_time_count / NULLIF(cmf.charge_count,0), 1) AS charge_sla_pct,
+    ROUND(100.0 * cmf.session_started_on_time_count / NULLIF(cmf.completed_sessions_count,0), 1) AS start_adherence_pct,
+    ROUND(100.0 * (cmf.net_billed_amount - cmf.doctor_payout_amount) / NULLIF(cmf.net_billed_amount,0), 1) AS margin_pct,
+    ROUND(100.0 * cmf.allocated_receipt_amount / NULLIF(cmf.claim_submitted_amount,0), 1) AS realised_pct,
+    lc.contract_type
+FROM current_measure_frame cmf
+LEFT JOIN edns_canonical_doctor d ON d.code = cmf.scope_key
+LEFT JOIN edns_canonical_specialty sp ON sp.id = d.specialty_id
+LEFT JOIN edns_canonical_facility f ON f.id = d.facility_id
+LEFT JOIN latest_contract lc ON lc.doctor_id = d.id
+ORDER BY cmf.net_billed_amount DESC;",Each doctor row is built from the current doctor measure frame. Derived fields are calculated directly from those current doctor values.,exact SQL
+module1_rooms,/api/v1/module1/rooms,kpis[*],Room tab KPI tiles,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'doctor'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'net_billed_amount' THEN value ELSE 0 END) AS net_billed_amount,
+        SUM(CASE WHEN measure_code = 'doctor_payout_amount' THEN value ELSE 0 END) AS doctor_payout_amount,
+        SUM(CASE WHEN measure_code = 'booked_slots' THEN value ELSE 0 END) AS booked_slots,
+        SUM(CASE WHEN measure_code = 'published_slots' THEN value ELSE 0 END) AS published_slots,
+        SUM(CASE WHEN measure_code = 'attended_slots' THEN value ELSE 0 END) AS attended_slots,
+        SUM(CASE WHEN measure_code = 'no_show_count' THEN value ELSE 0 END) AS no_show_count,
+        SUM(CASE WHEN measure_code = 'charge_capture_on_time_count' THEN value ELSE 0 END) AS charge_capture_on_time_count,
+        SUM(CASE WHEN measure_code = 'charge_count' THEN value ELSE 0 END) AS charge_count,
+        SUM(CASE WHEN measure_code = 'productive_consultation_minutes' THEN value ELSE 0 END) AS productive_consultation_minutes,
+        SUM(CASE WHEN measure_code = 'available_doctor_minutes' THEN value ELSE 0 END) AS available_doctor_minutes,
+        SUM(CASE WHEN measure_code = 'completed_sessions_count' THEN value ELSE 0 END) AS completed_sessions_count,
+        SUM(CASE WHEN measure_code = 'session_started_on_time_count' THEN value ELSE 0 END) AS session_started_on_time_count,
+        SUM(CASE WHEN measure_code = 'ot_actual_minutes' THEN value ELSE 0 END) AS ot_actual_minutes,
+        SUM(CASE WHEN measure_code = 'ot_staffed_minutes' THEN value ELSE 0 END) AS ot_staffed_minutes,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'allocated_receipt_amount' THEN value ELSE 0 END) AS allocated_receipt_amount,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'gross_billed_amount' THEN value ELSE 0 END) AS gross_billed_amount
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+
+SELECT
+    ROUND(100.0 * SUM(productive_consultation_minutes) / NULLIF(SUM(available_doctor_minutes),0), 1) AS consultation_room_utilisation_pct,
+    (SELECT COUNT(DISTINCT location_code) FROM edns_canonical_doctorsession WHERE location_code <> '') AS consultation_rooms,
+    (SELECT COUNT(DISTINCT room_code) FROM edns_canonical_otsession) AS operation_theatres,
+    ROUND(100.0 * (SELECT COUNT(*) FROM edns_canonical_appointmentslot WHERE booking_status = 'booked') / NULLIF((SELECT COUNT(*) FROM edns_canonical_appointmentslot),0), 1) AS slot_load_vs_capacity_pct,
+    ROUND(100.0 * (SELECT COUNT(*) FROM edns_canonical_opconsultation WHERE slot_id IS NULL) / NULLIF((SELECT COUNT(*) FROM edns_canonical_opconsultation),0), 1) AS walk_in_rate_pct
+FROM current_measure_frame;","Room tile numbers combine doctor measure-frame consultation utilisation with canonical counts from doctor sessions, OT sessions, appointment slots, and consultations.",exact SQL
+module1_rooms,/api/v1/module1/rooms,processes.rows[],Procedure and OT process rows,"WITH procedure_rows AS (
+    SELECT
+        room_code,
+        planned_minutes,
+        actual_minutes,
+        (julianday(actual_start_at) - julianday(planned_start_at)) * 24.0 * 60.0 AS start_delay_minutes,
+        CASE WHEN (julianday(actual_start_at) - julianday(planned_start_at)) * 24.0 * 60.0 > 15 THEN 1 ELSE 0 END AS late_start,
+        CASE WHEN actual_minutes > planned_minutes THEN actual_minutes - planned_minutes ELSE 0 END AS overrun_minutes
+    FROM edns_canonical_procedurecase
+), room_staffing AS (
+    SELECT room_code, SUM(staffed_minutes) AS staffed_minutes
+    FROM edns_canonical_otsession
+    GROUP BY room_code
+), room_actual AS (
+    SELECT room_code, SUM(actual_minutes) AS actual_minutes
+    FROM edns_canonical_procedurecase
+    GROUP BY room_code
+)
+SELECT 'procedure-execution' AS process_key,
+       ROUND(AVG(actual_minutes),1) AS avg_cycle_minutes,
+       ROUND(AVG(planned_minutes),1) AS target_minutes,
+       ROUND(100.0 * SUM(late_start) / NULLIF(COUNT(*),0), 1) AS sla_breach_pct,
+       SUM(late_start) AS high_risk_count,
+       SUM(overrun_minutes) * 100.0 AS value_rupees
+FROM procedure_rows
+UNION ALL
+SELECT 'ot-room-utilisation',
+       ROUND(AVG(COALESCE(ra.actual_minutes,0)),1),
+       ROUND(AVG(rs.staffed_minutes),1),
+       ROUND(MAX(0, 100.0 - (100.0 * SUM(COALESCE(ra.actual_minutes,0)) / NULLIF(SUM(rs.staffed_minutes),0))), 1),
+       SUM(CASE WHEN COALESCE(ra.actual_minutes,0) < rs.staffed_minutes * 0.6 THEN 1 ELSE 0 END),
+       SUM(CASE WHEN rs.staffed_minutes > COALESCE(ra.actual_minutes,0) THEN rs.staffed_minutes - COALESCE(ra.actual_minutes,0) ELSE 0 END) * 100.0
+FROM room_staffing rs
+LEFT JOIN room_actual ra ON ra.room_code = rs.room_code;",Procedure execution uses actual versus planned procedure times and late starts. OT room utilisation uses staffed OT minutes versus actual procedure minutes aggregated by room. The Consultation Rooms process row also uses current doctor-frame consultation utilisation plus OP billing value.,exact SQL + one additional application row
+module1_payout,/api/v1/module1/payout,kpis[*],Payout KPI tiles,"WITH period_payouts AS (
+    SELECT *
+    FROM edns_canonical_doctorpayout
+    WHERE period_start = DATE('2026-07-01')
+), top_200_due AS (
+    SELECT COALESCE(SUM(COALESCE(approved_amount, validated_amount, calculated_amount, 0)),0) AS payout_due
+    FROM (
+        SELECT *
+        FROM period_payouts
+        ORDER BY approved_amount DESC, validated_amount DESC, calculated_amount DESC
+        LIMIT 200
+    ) ranked
+), totals AS (
+    SELECT
+        COALESCE(SUM(calculated_amount),0) AS calculated_total,
+        COALESCE(SUM(validated_amount),0) AS validated_total,
+        COALESCE(SUM(approved_amount),0) AS approved_total,
+        COUNT(*) AS statement_count,
+        SUM(CASE WHEN approved_amount > validated_amount OR validated_amount < calculated_amount OR approved_amount = 0 THEN 1 ELSE 0 END) AS exception_count
+    FROM period_payouts
+)
+SELECT
+    payout_due,
+    approved_total,
+    MAX(validated_total - approved_total, 0) AS awaiting_approval,
+    exception_count,
+    statement_count,
+    MAX(calculated_total - validated_total, 0) AS pending_validation
+FROM totals, top_200_due;",DUE is the sum of the top 200 July payout rows using approved > validated > calculated precedence. The other tiles use all July payout rows.,exact SQL
+module1_payout,/api/v1/module1/payout,exceptions.rows[],Top payout exceptions table,"SELECT
+    COALESCE(d.name, dp.payout_code) AS doctor,
+    CASE WHEN COALESCE(dp.approved_amount,0) > COALESCE(dp.validated_amount,0)
+         THEN 'Missing validation'
+         ELSE REPLACE(dp.status, '_', ' ')
+    END AS exception_label,
+    COALESCE(dp.approved_amount, dp.validated_amount, dp.calculated_amount, 0) AS value_rupees,
+    CASE WHEN COALESCE(dp.approved_amount,0) > COALESCE(dp.validated_amount,0)
+         THEN 'Complete payout validation'
+         ELSE 'Close approved payout'
+    END AS action
+FROM edns_canonical_doctorpayout dp
+LEFT JOIN edns_canonical_doctor d ON d.id = dp.doctor_id
+WHERE dp.period_start = DATE('2026-07-01')
+ORDER BY dp.approved_amount DESC, dp.validated_amount DESC, dp.calculated_amount DESC
+LIMIT 10;","Take the top 10 July payout rows by approved, then validated, then calculated amount. Exception label and action are derived from the same row values.",exact SQL
+module2_runtime,derived helper,maturity_lag_days,Module 2 maturity lag days,"WITH lag_rows AS (
+    SELECT
+        CAST(julianday(DATE(ra.allocated_at)) - julianday(DATE(c.submitted_at)) AS INTEGER) AS lag_days
+    FROM edns_canonical_remittanceallocation ra
+    JOIN edns_canonical_claim c ON c.id = ra.claim_id
+    WHERE c.submitted_at IS NOT NULL
+      AND ra.allocated_at IS NOT NULL
+      AND CAST(julianday(DATE(ra.allocated_at)) - julianday(DATE(c.submitted_at)) AS INTEGER) >= 0
+), ranked AS (
+    SELECT
+        lag_days,
+        ROW_NUMBER() OVER (ORDER BY lag_days) AS rn,
+        COUNT(*) OVER () AS total_n
+    FROM lag_rows
+), picked AS (
+    SELECT lag_days
+    FROM ranked
+    WHERE rn = CASE
+        WHEN total_n = 0 THEN 1
+        ELSE MIN(total_n, CAST(total_n * 0.90 AS INTEGER) + 1)
+    END
+)
+SELECT CASE
+    WHEN NOT EXISTS (SELECT 1 FROM lag_rows) THEN 30
+    WHEN (SELECT lag_days FROM picked LIMIT 1) + 1 < 7 THEN 7
+    WHEN (SELECT lag_days FROM picked LIMIT 1) + 1 > 90 THEN 90
+    ELSE (SELECT lag_days FROM picked LIMIT 1) + 1
+END AS maturity_lag_days","Compute all non-negative day gaps between remittance allocation date and claim submitted date. Sort them, take the row at index floor(n*0.90) in zero-based terms, add 1 day, then clamp to the range 7 to 90. If there are no rows, use 30.",exact SQL for runtime helper
+module2_executive,/api/v1/module2/executive,kpis[tag=BILL].value,Credit billed,"SELECT COALESCE(SUM(submitted_amount),0) AS credit_billed_rupees
+FROM edns_canonical_claim
+WHERE DATE(submitted_at) >= DATE('2026-07-01')
+  AND DATE(submitted_at) <= DATE('2026-07-31');",Sum submitted_amount for July claims.,exact SQL
+module2_executive,/api/v1/module2/executive,kpis[tag=REAL].value,Realisation,"WITH current_month_claims AS (
+    SELECT id, submitted_amount
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+)
+SELECT ROUND(
+    100.0 *
+    (SELECT COALESCE(SUM(allocated_amount),0) FROM edns_canonical_remittanceallocation WHERE claim_id IN (SELECT id FROM current_month_claims))
+    /
+    NULLIF((SELECT COALESCE(SUM(submitted_amount),0) FROM current_month_claims), 0),
+    1
+) AS realisation_pct;",Take July claims as the denominator cohort. Numerator is remittance allocated against those same July claims.,exact SQL
+module2_executive,/api/v1/module2/executive,kpis[tag=DSO].value,Days sales outstanding,"WITH open_ar AS (
+    SELECT COALESCE(SUM(outstanding_amount),0) AS value
+    FROM edns_canonical_claim
+), billed_90_days AS (
+    SELECT COALESCE(SUM(submitted_amount),0) AS value
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) > DATE('2026-07-25', '-90 days')
+      AND DATE(submitted_at) <= DATE('2026-07-25')
+)
+SELECT ROUND(open_ar.value / NULLIF(billed_90_days.value / 90.0, 0), 1) AS dso_days
+FROM open_ar, billed_90_days;",DSO uses current total open AR balance divided by the average billed-per-day over the trailing 90 days.,exact SQL
+module2_executive,/api/v1/module2/executive,kpis[tag=RISK].value,Denial + short-pay,"SELECT COALESCE(SUM(denied_amount),0) + COALESCE(SUM(short_paid_amount),0) AS denial_shortpay_rupees
+FROM edns_canonical_claim
+WHERE DATE(submitted_at) >= DATE('2026-07-01')
+  AND DATE(submitted_at) <= DATE('2026-07-31');",Sum July denied_amount plus July short_paid_amount from Claim.,exact SQL
+module2_executive,/api/v1/module2/executive,maturedComparison.* / partialPeriod companion values,Matured comparison window,"/* First run the maturity_lag_days helper query, then substitute its result below. */
+WITH matured_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-25', '-' || (:maturity_lag_days + 365) || ' days')
+      AND DATE(submitted_at) <= DATE('2026-07-25', '-' || :maturity_lag_days || ' days')
+)
+SELECT
+    COUNT(*) AS matured_claims,
+    COALESCE(SUM(submitted_amount),0) AS matured_billed_rupees,
+    COALESCE(SUM(denied_amount),0) + COALESCE(SUM(short_paid_amount),0) AS matured_denial_shortpay_rupees,
+    ROUND(100.0 * (SELECT COALESCE(SUM(allocated_amount),0) FROM edns_canonical_remittanceallocation WHERE claim_id IN (SELECT id FROM matured_claims)) / NULLIF(COALESCE(SUM(submitted_amount),0), 0), 1) AS matured_realisation_pct
+FROM matured_claims;","Build a trailing 365-day claim cohort that ends maturity_lag_days before the as-of date, so enough time has passed for cash to land. This is the “matured” comparison shown beside current partial-period flow metrics.",exact SQL + runtime parameter
+module2_kpis,/api/v1/module2/kpis,items[key=credit_realisation|dso|ar_above_90|first_pass_acceptance|denial_shortpay_leakage|collection_efficiency].value,Module 2 KPI current values,"/* Use the same base queries already shown above:
+   1. current-month July claims
+   2. trailing-90-day billed for DSO
+   3. all open AR for DSO / AR>90
+   4. maturity_lag_days helper for matured comparison
+   5. denied/short-paid and due-date filters from Claim
+   The exact formulas are:
+   credit_realisation = allocated_receipt_amount_for_July_claims / July_submitted_amount
+   dso = all_open_AR / (trailing_90_day_submitted_amount / 90)
+   ar_above_90 = open_AR_with_due_date_older_than_90_days / open_AR_with_due_date
+   first_pass_acceptance = decided_current_month_claims_without_query_or_denial / decided_current_month_claims
+   denial_shortpay_leakage = (July_denied_amount + July_short_paid_amount) / July_submitted_amount
+   collection_efficiency = due_paid_amount_for_July_due_claims / due_claim_amount_for_July_due_claims
+*/
+SELECT 'See formulas above' AS reference;",These KPI cards are computed directly from Claim and RemittanceAllocation facts. The live code does not read KpiResult for these card values.,exact formula mapping
+module2_payers,/api/v1/module2/payers,items[].billed / approved / paid / outstanding / tat / denial / shortPay / score,Payer scorecard rows,"WITH base_rows AS (
+    SELECT
+        mr.scope_key,
+        mr.scope_label,
+        mr.period_start,
+        md.code AS measure_code,
+        mr.value,
+        mr.created_at,
+        mr.id,
+        ROW_NUMBER() OVER (
+            PARTITION BY mr.measure_id, mr.scope_type, mr.scope_key, mr.period_start
+            ORDER BY mr.created_at DESC, mr.id DESC
+        ) AS rn_same_period
+    FROM edns_engine_measureresult mr
+    JOIN edns_metadata_measuredefinition md ON md.id = mr.measure_id
+    WHERE mr.lifecycle_state = 'published'
+      AND mr.scope_type = 'payer'
+), dedup_period_rows AS (
+    SELECT scope_key, scope_label, period_start, measure_code, value
+    FROM base_rows
+    WHERE rn_same_period = 1
+), period_pivot AS (
+    SELECT
+        scope_key,
+        MAX(scope_label) AS scope_label,
+        period_start,
+        SUM(CASE WHEN measure_code = 'claim_submitted_amount' THEN value ELSE 0 END) AS claim_submitted_amount,
+        SUM(CASE WHEN measure_code = 'claim_approved_amount' THEN value ELSE 0 END) AS claim_approved_amount,
+        SUM(CASE WHEN measure_code = 'claim_paid_amount' THEN value ELSE 0 END) AS claim_paid_amount,
+        SUM(CASE WHEN measure_code = 'outstanding_amount' THEN value ELSE 0 END) AS outstanding_amount,
+        SUM(CASE WHEN measure_code = 'claim_denied_amount' THEN value ELSE 0 END) AS claim_denied_amount,
+        SUM(CASE WHEN measure_code = 'claim_short_paid_amount' THEN value ELSE 0 END) AS claim_short_paid_amount,
+        SUM(CASE WHEN measure_code = 'payment_tat_days' THEN value ELSE 0 END) AS payment_tat_days
+    FROM dedup_period_rows
+    GROUP BY scope_key, period_start
+), target_rows AS (
+    SELECT *
+    FROM period_pivot
+    WHERE period_start = DATE('2026-07-01')
+), fallback_keys AS (
+    SELECT DISTINCT pp.scope_key
+    FROM period_pivot pp
+    WHERE pp.scope_key NOT IN (SELECT scope_key FROM target_rows)
+), fallback_rows AS (
+    SELECT *
+    FROM (
+        SELECT
+            pp.*,
+            ROW_NUMBER() OVER (PARTITION BY pp.scope_key ORDER BY pp.period_start DESC) AS rn
+        FROM period_pivot pp
+        JOIN fallback_keys fk ON fk.scope_key = pp.scope_key
+    ) ranked
+    WHERE rn = 1
+), current_measure_frame AS (
+    SELECT * FROM target_rows
+    UNION ALL
+    SELECT * FROM fallback_rows
+)
+
+SELECT
+    scope_key AS payer_code,
+    COALESCE(scope_label, scope_key) AS payer_name,
+    claim_submitted_amount AS billed_rupees,
+    claim_approved_amount AS approved_rupees,
+    claim_paid_amount AS paid_rupees,
+    outstanding_amount AS outstanding_rupees,
+    ROUND(payment_tat_days,1) AS pay_tat_days,
+    ROUND(100.0 * claim_denied_amount / NULLIF(claim_submitted_amount,0), 1) AS denial_pct,
+    ROUND(100.0 * claim_paid_amount / NULLIF(claim_submitted_amount,0), 1) AS realised_pct,
+    ROUND(100.0 * claim_short_paid_amount / NULLIF(claim_approved_amount,0), 1) AS short_pay_pct,
+    MAX(0, ROUND(100.0 - (((outstanding_amount / NULLIF(claim_submitted_amount,0)) * 60.0) + ((claim_denied_amount / NULLIF(claim_submitted_amount,0)) * 40.0)), 1)) AS score
+FROM current_measure_frame
+ORDER BY outstanding_amount DESC;","Read the current payer measure frame anchored to July. Billed/approved/paid/outstanding/TAT are current payer measure values; denial %, realised %, short-pay %, and score are derived from those same payer-frame values.",exact SQL
+module2_ageing,/api/v1/module2/ageing,buckets[].value / buckets[].accounts,AR ageing buckets,"WITH aged_claims AS (
+    SELECT
+        claim_code,
+        outstanding_amount,
+        MAX(0, CAST(julianday(DATE('2026-07-25')) - julianday(due_date) AS INTEGER)) AS age_days
+    FROM edns_canonical_claim
+    WHERE due_date IS NOT NULL
+      AND outstanding_amount > 0
+)
+SELECT
+    CASE
+        WHEN age_days <= 30 THEN '0-30'
+        WHEN age_days <= 60 THEN '31-60'
+        WHEN age_days <= 90 THEN '61-90'
+        WHEN age_days <= 120 THEN '91-120'
+        WHEN age_days <= 180 THEN '121-180'
+        ELSE '180+'
+    END AS bucket_key,
+    COUNT(*) AS accounts,
+    COALESCE(SUM(outstanding_amount),0) AS outstanding_rupees
+FROM aged_claims
+GROUP BY bucket_key
+ORDER BY CASE bucket_key WHEN '0-30' THEN 1 WHEN '31-60' THEN 2 WHEN '61-90' THEN 3 WHEN '91-120' THEN 4 WHEN '121-180' THEN 5 ELSE 6 END;","Take all claims that still have positive outstanding and a due_date. Age each one as of 2026-07-25, clip negative ages to 0, bucket them, then count claims and sum outstanding by bucket.",exact SQL
+module2_ageing,/api/v1/module2/ageing,totalOutstandingCr,Total outstanding AR,"SELECT COALESCE(SUM(outstanding_amount),0) AS total_outstanding_rupees FROM edns_canonical_claim WHERE due_date IS NOT NULL AND outstanding_amount > 0;",Sum open outstanding amount across all claims that participate in ageing.,exact SQL
+module2_ageing,/api/v1/module2/ageing,topOverduePayers[*] / overdue[*],Top overdue payers and overdue accounts,"SELECT
+    COALESCE(p.name, 'Unknown') AS payer_name,
+    COALESCE(SUM(c.outstanding_amount),0) AS payer_outstanding_rupees
+FROM edns_canonical_claim c
+LEFT JOIN edns_canonical_payer p ON p.id = c.payer_id
+WHERE c.due_date IS NOT NULL
+  AND c.outstanding_amount > 0
+GROUP BY COALESCE(p.name, 'Unknown')
+ORDER BY payer_outstanding_rupees DESC;
+
+SELECT *
+FROM edns_canonical_claim
+WHERE due_date IS NOT NULL
+  AND outstanding_amount > 0
+ORDER BY outstanding_amount DESC
+LIMIT 15;","TopOverduePayers are payer sums over the ageing population. The overdue worklist is the top 15 individual ageing claims by outstanding amount, with age/risk/action added in application code.",exact SQL + row decoration in app
+module2_funnel,/api/v1/module2/funnel,nodes[key=billed],Funnel stage: billed,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'billed' = 'billed' THEN 1
+    WHEN 'billed' = 'created' THEN 1
+    WHEN 'billed' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'billed' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'billed' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'billed' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'billed' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'billed' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;",July Claim rows. Count claims and sum submitted_amount.,exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=created],Funnel stage: created,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'created' = 'billed' THEN 1
+    WHEN 'created' = 'created' THEN 1
+    WHEN 'created' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'created' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'created' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'created' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'created' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'created' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;",Same July Claim rows as billed. There is no separate claim-created timestamp.,exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=validated],Funnel stage: validated,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'validated' = 'billed' THEN 1
+    WHEN 'validated' = 'created' THEN 1
+    WHEN 'validated' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'validated' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'validated' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'validated' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'validated' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'validated' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;",July Claim rows where payer_id is not null.,exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=submitted],Funnel stage: submitted,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'submitted' = 'billed' THEN 1
+    WHEN 'submitted' = 'created' THEN 1
+    WHEN 'submitted' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'submitted' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'submitted' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'submitted' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'submitted' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'submitted' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;",July Claim rows that have ClaimStatusEvent.status_code = 'submitted'.,exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=acknowledged],Funnel stage: acknowledged,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'acknowledged' = 'billed' THEN 1
+    WHEN 'acknowledged' = 'created' THEN 1
+    WHEN 'acknowledged' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'acknowledged' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'acknowledged' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'acknowledged' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'acknowledged' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'acknowledged' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;","Submitted July claims that also have a downstream payer-side ClaimStatusEvent in {'payment_posted','partially_paid','paid','denied'}.",exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=adjudicated],Funnel stage: adjudicated,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'adjudicated' = 'billed' THEN 1
+    WHEN 'adjudicated' = 'created' THEN 1
+    WHEN 'adjudicated' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'adjudicated' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'adjudicated' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'adjudicated' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'adjudicated' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'adjudicated' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;","Acknowledged July claims whose current Claim.status is in {'partially_paid','paid','denied'}.",exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=paid],Funnel stage: paid,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'paid' = 'billed' THEN 1
+    WHEN 'paid' = 'created' THEN 1
+    WHEN 'paid' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'paid' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'paid' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'paid' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'paid' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'paid' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;","Acknowledged July claims whose current Claim.status is in {'partially_paid','paid'} and paid_amount > 0.",exact SQL
+module2_funnel,/api/v1/module2/funnel,nodes[key=reconciled],Funnel stage: reconciled,"WITH current_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), submitted_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code = 'submitted'
+), acknowledged_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_claimstatusevent
+    WHERE status_code IN ('payment_posted','partially_paid','paid','denied')
+), reconciled_ids AS (
+    SELECT DISTINCT claim_id
+    FROM edns_canonical_remittanceallocation
+)
+SELECT COUNT(*) AS stage_count, COALESCE(SUM(submitted_amount),0) AS stage_value_rupees
+FROM current_claims
+WHERE 1 = CASE
+    WHEN 'reconciled' = 'billed' THEN 1
+    WHEN 'reconciled' = 'created' THEN 1
+    WHEN 'reconciled' = 'validated' THEN CASE WHEN payer_id IS NOT NULL THEN 1 ELSE 0 END
+    WHEN 'reconciled' = 'submitted' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) THEN 1 ELSE 0 END
+    WHEN 'reconciled' = 'acknowledged' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) THEN 1 ELSE 0 END
+    WHEN 'reconciled' = 'adjudicated' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid','denied') THEN 1 ELSE 0 END
+    WHEN 'reconciled' = 'paid' THEN CASE WHEN id IN (SELECT claim_id FROM submitted_ids) AND id IN (SELECT claim_id FROM acknowledged_ids) AND status IN ('partially_paid','paid') AND COALESCE(paid_amount,0) <> 0 THEN 1 ELSE 0 END
+    WHEN 'reconciled' = 'reconciled' THEN CASE WHEN id IN (SELECT claim_id FROM reconciled_ids) THEN 1 ELSE 0 END
+    ELSE 0
+END;",July Claim rows that have at least one RemittanceAllocation.,exact SQL
+module2_denials,/api/v1/module2/denials,stats[key=denied|shortpay|expected|actual],Denial and short-pay headline stats,"WITH current_month_claims AS (
+    SELECT *
+    FROM edns_canonical_claim
+    WHERE DATE(submitted_at) >= DATE('2026-07-01')
+      AND DATE(submitted_at) <= DATE('2026-07-31')
+), current_totals AS (
+    SELECT
+        COALESCE(SUM(denied_amount),0) AS total_denied,
+        COALESCE(SUM(short_paid_amount),0) AS total_short_paid
+    FROM current_month_claims
+), historical_recovery AS (
+    SELECT
+        COUNT(*) AS leaked_claims,
+        COUNT(DISTINCT CASE WHEN ra.id IS NOT NULL THEN c.id END) AS recovered_claims
+    FROM edns_canonical_claim c
+    LEFT JOIN edns_canonical_remittanceallocation ra ON ra.claim_id = c.id
+    WHERE COALESCE(c.denied_amount,0) > 0 OR COALESCE(c.short_paid_amount,0) > 0
+), actual_recovery AS (
+    SELECT COALESCE(SUM(ra.allocated_amount),0) AS actual_recovery_rupees
+    FROM edns_canonical_remittanceallocation ra
+    JOIN current_month_claims c ON c.id = ra.claim_id
+    WHERE COALESCE(c.denied_amount,0) > 0 OR COALESCE(c.short_paid_amount,0) > 0
+)
+SELECT
+    ct.total_denied,
+    ct.total_short_paid,
+    (ct.total_denied + ct.total_short_paid) * (1.0 * hr.recovered_claims / NULLIF(hr.leaked_claims,0)) AS expected_recovery_rupees,
+    ar.actual_recovery_rupees
+FROM current_totals ct, historical_recovery hr, actual_recovery ar;",Denied and short-paid are July flow values. Expected recovery is July at-risk value multiplied by the network historical recovery rate on every claim that was ever denied or short-paid. Actual recovery is remittance actually allocated to July denied/short-paid claims.,exact SQL
+module2_denials,/api/v1/module2/denials,pareto[*],Pareto by payer,"SELECT
+    COALESCE(p.name,'Unknown') AS payer_name,
+    COALESCE(SUM(c.denied_amount),0) + COALESCE(SUM(c.short_paid_amount),0) AS at_risk_rupees
+FROM edns_canonical_claim c
+LEFT JOIN edns_canonical_payer p ON p.id = c.payer_id
+WHERE DATE(c.submitted_at) >= DATE('2026-07-01')
+  AND DATE(c.submitted_at) <= DATE('2026-07-31')
+GROUP BY COALESCE(p.name,'Unknown')
+ORDER BY at_risk_rupees DESC;",Group July claims by payer and sum denied + short-paid value.,exact SQL
+module2_denials,/api/v1/module2/denials,worklist[*],Denial worklist base rows,"SELECT *
+FROM edns_canonical_claim
+WHERE DATE(submitted_at) >= DATE('2026-07-01')
+  AND DATE(submitted_at) <= DATE('2026-07-31')
+  AND (COALESCE(denied_amount,0) > 0 OR COALESCE(short_paid_amount,0) > 0)
+ORDER BY outstanding_amount DESC
+LIMIT 200;","Take July claims that have denied_amount > 0 or short_paid_amount > 0, then sort by outstanding_amount descending. The API adds age bucket, risk, owner, and next action in application code.",exact SQL + row decoration in app
+module2_collection,/api/v1/module2/collection,queue[*] / items[*],Collection queue base rows,SELECT * FROM edns_canonical_claim WHERE outstanding_amount > 0 ORDER BY outstanding_amount DESC LIMIT 500;,"Take the top 500 open-AR claims by outstanding amount. The API adds age bucket, risk, owner, and next action to each row.",exact SQL + row decoration in app
+module2_collection,/api/v1/module2/collection,collectors[*],Collector aggregates,"There is no pure stable SQL equivalent. The API first takes the top 500 open-AR claims, then assigns each one to MODULE2_COLLECTORS[hash(claim_code) % 5] in Python, then sums submitted_amount as portfolio, paid_amount as cash, and outstanding_amount as openAr per synthetic owner.","Collector names are synthetic buckets, not stored in the database. The money is real; the owner assignment is a Python hash-based grouping.","application formula, not pure SQL"
+process_explorer_groups,/api/v1/process-explorer/groups,items[].nProc / items[].processCount / summary.processCount,Authoritative process counts by group,"WITH register_counts(group_sequence, process_count) AS (
+    VALUES (1,15),(2,14),(3,15),(4,16),(5,18),(6,16),(7,15),(8,10),(9,7)
+)
+SELECT group_sequence, process_count
+FROM register_counts
+ORDER BY group_sequence;","These counts intentionally come from the authoritative override map, not from counting OperatingModelProcess rows.",application override expressed as SQL values
+process_explorer_groups,/api/v1/process-explorer/groups,items[group=1].tx / breachPct / high / medium / valM,Group 1 OPD and ambulatory real metrics,"WITH slot_agg AS (
+    SELECT
+        COUNT(*) AS total_slots,
+        SUM(CASE WHEN booking_status = 'open' THEN 1 ELSE 0 END) AS open_slots
+    FROM edns_canonical_appointmentslot
+), consult_agg AS (
+    SELECT
+        COUNT(*) AS total_consults,
+        SUM(CASE WHEN queue_wait_minutes > 30 THEN 1 ELSE 0 END) AS high,
+        SUM(CASE WHEN queue_wait_minutes > 15 AND queue_wait_minutes <= 30 THEN 1 ELSE 0 END) AS medium,
+        SUM(CASE WHEN queue_wait_minutes > 15 THEN 1 ELSE 0 END) AS breached
+    FROM edns_canonical_opconsultation
+), charge_agg AS (
+    SELECT COUNT(*) AS total_charges, COALESCE(SUM(net_billable_amount),0) AS value_rupees
+    FROM edns_canonical_billingcharge
+    WHERE consultation_id IS NOT NULL
+)
+SELECT
+    slot_agg.total_slots + consult_agg.total_consults AS tx,
+    ROUND(100.0 * consult_agg.breached / NULLIF(consult_agg.total_consults,0), 2) AS breach_pct,
+    consult_agg.high,
+    consult_agg.medium,
+    charge_agg.value_rupees AS value_rupees
+FROM slot_agg, consult_agg, charge_agg;","Group 1 uses real canonical overrides: transactions = slots + consultations, breach = consultations with queue_wait_minutes > 15 divided by consultations, value = OP consultation billing value.",exact SQL
+process_explorer_groups,/api/v1/process-explorer/groups,items[group=4].tx / breachPct / high / medium / valM,"Group 4 OT, procedure, daycare real metrics","WITH case_rows AS (
+    SELECT
+        (julianday(actual_start_at) - julianday(planned_start_at)) * 24.0 * 60.0 AS delay_minutes,
+        actual_minutes
+    FROM edns_canonical_procedurecase
+), case_agg AS (
+    SELECT
+        COUNT(*) AS total_cases,
+        SUM(CASE WHEN delay_minutes > 30 THEN 1 ELSE 0 END) AS high,
+        SUM(CASE WHEN delay_minutes > 15 AND delay_minutes <= 30 THEN 1 ELSE 0 END) AS medium,
+        SUM(CASE WHEN delay_minutes > 15 THEN 1 ELSE 0 END) AS breached,
+        COALESCE(SUM(actual_minutes),0) AS total_actual_minutes
+    FROM case_rows
+), session_agg AS (
+    SELECT COUNT(*) AS total_sessions, COALESCE(SUM(staffed_minutes),0) AS total_staffed_minutes
+    FROM edns_canonical_otsession
+)
+SELECT
+    case_agg.total_cases + session_agg.total_sessions AS tx,
+    ROUND(100.0 * case_agg.breached / NULLIF(case_agg.total_cases,0), 1) AS breach_pct,
+    case_agg.high,
+    case_agg.medium,
+    0.0 AS value_rupees
+FROM case_agg, session_agg;",Group 4 uses OTSession + ProcedureCase only. Breach is based on procedure start delay > 15 minutes. Value at risk is intentionally left 0 because no honest financial link exists.,exact SQL + business rule
+process_explorer_groups,/api/v1/process-explorer/groups,items[group=5].tx / breachPct / high / medium / valM,Group 5 diagnostics real metrics,"WITH diag AS (
+    SELECT
+        SUM(CASE WHEN service_code LIKE '%LAB%' THEN 1 ELSE 0 END) AS lab_count,
+        SUM(CASE WHEN service_code LIKE '%RAD%' THEN 1 ELSE 0 END) AS rad_count,
+        COALESCE(SUM(CASE WHEN service_code LIKE '%LAB%' THEN net_billable_amount ELSE 0 END),0) AS lab_value_rupees,
+        COALESCE(SUM(CASE WHEN service_code LIKE '%RAD%' THEN net_billable_amount ELSE 0 END),0) AS rad_value_rupees
+    FROM edns_canonical_billingcharge
+)
+SELECT
+    lab_count + rad_count AS tx,
+    0.0 AS breach_pct,
+    0 AS high,
+    0 AS medium,
+    lab_value_rupees + rad_value_rupees AS value_rupees
+FROM diag;","Diagnostics currently use BillingCharge service_code containing LAB or RAD. There is no real diagnostics process-time source, so breach/high/medium remain 0.",exact SQL + business rule
+process_explorer_groups,/api/v1/process-explorer/groups,items[group=7].tx / breachPct / high / medium / valM / patients.*,Group 7 revenue cycle real metrics,"WITH claim_agg AS (
+    SELECT
+        COUNT(*) AS total_claims,
+        COALESCE(SUM(submitted_amount),0) AS submitted_amount_rupees,
+        SUM(CASE WHEN denied_amount > 0 THEN 1 ELSE 0 END) AS denied_count,
+        COALESCE(SUM(denied_amount),0) AS denied_amount_rupees,
+        SUM(CASE WHEN status = 'denied' THEN 1 ELSE 0 END) AS hard_denied_count,
+        SUM(CASE WHEN short_paid_amount > 0 AND status <> 'denied' THEN 1 ELSE 0 END) AS short_paid_count,
+        COALESCE(SUM(short_paid_amount),0) AS short_paid_amount_rupees,
+        SUM(CASE WHEN status = 'partially_paid' THEN 1 ELSE 0 END) AS open_count,
+        COALESCE(SUM(CASE WHEN status = 'partially_paid' THEN outstanding_amount ELSE 0 END),0) AS open_amount_rupees,
+        SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS closed_count,
+        COALESCE(SUM(CASE WHEN status = 'paid' THEN paid_amount ELSE 0 END),0) AS closed_amount_rupees
+    FROM edns_canonical_claim
+), charge_agg AS (
+    SELECT COUNT(*) AS total_charges, COALESCE(SUM(net_billable_amount),0) AS billed_value_rupees
+    FROM edns_canonical_billingcharge
+), patient_agg AS (
+    SELECT
+        COUNT(DISTINCT charge__consultation__patient_identifier) AS total_patients,
+        COUNT(DISTINCT CASE WHEN status = 'denied' THEN charge__consultation__patient_identifier END) AS hard_denied_patients,
+        COUNT(DISTINCT CASE WHEN short_paid_amount > 0 AND status <> 'denied' THEN charge__consultation__patient_identifier END) AS short_paid_patients,
+        COUNT(DISTINCT CASE WHEN status = 'partially_paid' THEN charge__consultation__patient_identifier END) AS open_patients,
+        COUNT(DISTINCT CASE WHEN status = 'paid' THEN charge__consultation__patient_identifier END) AS closed_patients
+    FROM edns_canonical_claim
+)
+SELECT
+    claim_agg.total_claims + charge_agg.total_charges AS tx,
+    ROUND(100.0 * claim_agg.denied_count / NULLIF(claim_agg.total_claims,0), 1) AS breach_pct,
+    claim_agg.hard_denied_count AS high,
+    claim_agg.short_paid_count AS medium,
+    claim_agg.denied_amount_rupees + claim_agg.short_paid_amount_rupees + claim_agg.open_amount_rupees AS value_rupees,
+    patient_agg.total_patients,
+    patient_agg.hard_denied_patients,
+    patient_agg.short_paid_patients,
+    patient_agg.open_patients,
+    patient_agg.closed_patients
+FROM claim_agg, charge_agg, patient_agg;",Revenue cycle group transactions = all claims + all billing charges. Breach is claims with denied_amount > 0 divided by all claims. High = status denied. Medium = short-paid but not denied. Value at risk = denied + short-paid + partially-paid outstanding. Patient fields are distinct patients reached through claim -> charge -> consultation -> patient_identifier.,exact SQL
+process_explorer_groups,/api/v1/process-explorer/groups,items[group=2|3|6|8|9].*,Registry-only group metrics,"SELECT sequence, code, name, transaction_volume, breach_pct, high_risk_count, value_at_risk_m FROM edns_metadata_operatingmodelgroup WHERE sequence IN (2,3,6,8,9) ORDER BY sequence;","These five groups are still served from the operating-model register fields, not recomputed from canonical transaction tables.",exact SQL over register state
+process_explorer_processes,/api/v1/process-explorer/processes,items[],Process explorer process rows,"SELECT p.code, p.name, g.sequence AS group_sequence, g.name AS group_name, p.department_name, p.owner_name, p.transaction_volume, p.average_cycle_minutes, p.target_cycle_minutes, p.breach_pct, p.high_risk_count, p.medium_risk_count, p.value_at_risk_m FROM edns_metadata_operatingmodelprocess p JOIN edns_metadata_operatingmodelgroup g ON g.id = p.group_id ORDER BY g.sequence, p.sequence;","The process explorer starts from OperatingModelProcess rows. For groups 1, 4, 5, and 7, selected process names are overridden in memory with the real canonical aggregates shown in the group-level logic above.",exact SQL + targeted in-app overrides

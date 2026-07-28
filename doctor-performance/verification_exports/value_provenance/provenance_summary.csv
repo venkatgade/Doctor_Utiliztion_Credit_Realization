@@ -1,0 +1,6 @@
+﻿provenance,values,meaning
+measured,65,Aggregate of raw canonical rows. Reproducible with the SQL in this workbook.
+configured target,8,"Business target or threshold. Product configuration, not a measurement."
+policy rule,4,Documented classification rule applied to measured inputs.
+schema,1,Counted from the model definitions rather than from data rows.
+derived,1,Arithmetic over measured values only.

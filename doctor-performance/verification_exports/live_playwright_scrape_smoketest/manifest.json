@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-07-25T21:59:04+08:00",
+  "appUrl": "http://192.168.1.111/icthealth/#/",
+  "apiBaseUrl": "http://192.168.1.111:8444/api/v1",
+  "headless": true,
+  "timeoutMs": 30000,
+  "login": {
+    "username_selector": "input:not([type=\"password\"])",
+    "password_selector": "input[type=\"password\"]",
+    "submit_selector": "button[type=\"submit\"]"
+  },
+  "tokenCaptured": true,
+  "tokenSource": "auth_response",
+  "browserApiResponsesCaptured": 6,
+  "apiResponseFiles": 33,
+  "combinedCsvRows": 123,
+  "uiRows": 24,
+  "clickedTabs": [],
+  "outputs": {
+    "combinedCsv": "combined_live_numbers.csv",
+    "rawApiDir": "raw_api",
+    "uiSnapshotsDir": "ui_snapshots"
+  }
+}

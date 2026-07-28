@@ -1,0 +1,130 @@
+{
+  "kpis": [
+    {
+      "tag": "REV",
+      "label": "Doctor-attributed revenue",
+      "value": "₹1.70Cr",
+      "foot": "current month billed revenue",
+      "trend": "up"
+    },
+    {
+      "tag": "CONTR",
+      "label": "Hospital contribution",
+      "value": "₹1.52Cr",
+      "foot": "89.6% retention",
+      "trend": "up"
+    },
+    {
+      "tag": "UTIL",
+      "label": "Slot utilisation",
+      "value": "81.0%",
+      "foot": "29,991 unused slots",
+      "trend": "warn"
+    },
+    {
+      "tag": "LEAK",
+      "label": "Revenue leakage",
+      "value": "₹1.12L",
+      "foot": "from charge-capture delay",
+      "trend": "down"
+    }
+  ],
+  "revenueTrend": [
+    {
+      "label": "Jun 26",
+      "Revenue": 0.0,
+      "Contribution": 0.0,
+      "Payout": 0.0
+    },
+    {
+      "label": "Jul 26",
+      "Revenue": 16.95,
+      "Contribution": 15.19,
+      "Payout": 1.76
+    }
+  ],
+  "utilisationMix": [
+    {
+      "label": "Attended",
+      "value": 69.9,
+      "color": "#0E9F8E"
+    },
+    {
+      "label": "No-show",
+      "value": 11.0,
+      "color": "#DE4C42"
+    },
+    {
+      "label": "Unused",
+      "value": 19.1,
+      "color": "#DE8A2C"
+    }
+  ],
+  "meta": {
+    "runId": "run_payout_sync_20260725_110653",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "asOfDate": "2026-07-25",
+    "dataAsOfDate": "2026-07-25",
+    "audit": {
+      "enabled": true,
+      "summary": "Module 1 executive numbers come from current doctor-scope measure rows, with canonical slot counts used only if the current measure frame has zero slot volume.",
+      "rules": [
+        {
+          "path": "kpis[tag=REV].value",
+          "label": "Doctor-attributed revenue",
+          "basisType": "direct",
+          "sourceBasis": "Sum of current-period doctor-scope net_billed_amount.",
+          "sourceEntities": [
+            "MeasureResult"
+          ],
+          "sourceFields": [
+            "net_billed_amount"
+          ]
+        },
+        {
+          "path": "kpis[tag=CONTR].value",
+          "label": "Hospital contribution",
+          "basisType": "derived",
+          "sourceBasis": "Current-period net_billed_amount minus doctor_payout_amount.",
+          "sourceEntities": [
+            "MeasureResult"
+          ],
+          "sourceFields": [
+            "net_billed_amount",
+            "doctor_payout_amount"
+          ]
+        },
+        {
+          "path": "kpis[tag=UTIL].value",
+          "label": "Slot utilisation",
+          "basisType": "hybrid",
+          "sourceBasis": "Booked slots divided by published slots for the current doctor frame, with canonical AppointmentSlot/OPConsultation fallback only when slot measures are absent.",
+          "sourceEntities": [
+            "MeasureResult",
+            "AppointmentSlot",
+            "OPConsultation"
+          ],
+          "sourceFields": [
+            "booked_slots",
+            "published_slots",
+            "attended_slots"
+          ]
+        },
+        {
+          "path": "kpis[tag=LEAK].value",
+          "label": "Revenue leakage",
+          "basisType": "derived",
+          "sourceBasis": "Derived charge-capture delay proxy from rows where charge_capture_on_time_count is below charge_count.",
+          "sourceEntities": [
+            "MeasureResult"
+          ],
+          "sourceFields": [
+            "charge_capture_on_time_count",
+            "charge_count"
+          ]
+        }
+      ]
+    }
+  }
+}

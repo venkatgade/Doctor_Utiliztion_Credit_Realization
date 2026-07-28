@@ -1,0 +1,37 @@
+﻿USE CASE 1 -- DOCTOR REVENUE & UTILISATION
+"Reporting period 2026-07-01 to 2026-07-31, as of 2026-07-25 (day 25 of 31)"
+
+THE HEADLINE
+,The OPD ran at 78.4% of published capacity and billed ₹21.49Cr.
+,"Three measurable leaks sit behind that: ₹6.14Cr of capacity never sold,"
+,"₹2.82Cr booked and not attended, and ₹2.23Cr billed late enough to be at risk."
+
+WHAT THE DATA SHOWS,figure,where to verify it
+Published slots,"23,875",OPD enterprise -> published_slots
+Booked,"18,722  (78.4% utilisation)",OPD enterprise -> slot_utilisation_pct
+"Open, never booked","5,153",OPD enterprise -> open_slots
+Booked but not attended,"2,363  (12.6% of booked)",OPD enterprise -> no_show_slots
+OPD consultations,"18,029",OPD enterprise -> opd_consultations_total
+Arrived without an appointment,"1,670  (9.3%)",OPD enterprise -> walk_in_share_pct
+Average revenue per consultation,₹11.9K,"₹21.49Cr / 18,029 consultations"
+
+"THE OPPORTUNITY, SIZED",value,how it is derived
+Idle capacity,₹6.14Cr,"5,153 open slots x ₹11.9K average revenue per consultation"
+No-show loss,₹2.82Cr,"2,363 no-shows x the same average revenue"
+Charge-capture exposure,₹2.23Cr,"billed value of 18,843 charges captured more than 60 minutes after the consultation"
+Combined addressable,₹11.19Cr,sum of the three above
+
+WHERE TO ACT FIRST
+,General Surgery carries the worst no-show rate (12.4% of booked) AND the largest
+,"charge-capture leak (₹3.62L across 444 charges) -- the same specialty on both, so one"
+,intervention addresses two of the three leaks. See OPD by specialty.
+
+THE CAVEAT THAT MATTERS
+,"9.3% of patients arrive without an appointment, so slot utilisation alone"
+,"understates true doctor load. Read utilisation next to the walk-in share, never alone."
+,"Capacity is set by each doctor's own published session minutes, so the ceiling is real."
+
+HOW THESE NUMBERS WERE CHECKED
+,Slot counts reconcile to the enterprise total from both the specialty and the doctor
+,split (see Reconciliation). Charge-capture uses the pipeline's own 60-minute SLA
+,"boundary, so this figure and the Charge Capture SLA KPI cannot disagree."

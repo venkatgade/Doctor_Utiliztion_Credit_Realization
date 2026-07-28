@@ -1,0 +1,9 @@
+﻿stage,name,claims,submitted_value,conversion_from_previous_pct,rule
+1_billed,Credit billed,22223,114549627.02,100.0,every claim submitted in the period
+2_created,Claim created,22223,114549627.02,100.0,same rows -- no separate creation timestamp exists in the source model
+3_validated,Validated,22223,114549627.02,100.0,claims with a payer set (validation proxy; no validation event is stored)
+4_submitted,Submitted,22223,114549627.02,100.0,claims with submitted_at set -- the authoritative submission field
+5_acknowledged,Payer acknowledged,1335,7948611.33,6.0,submitted claims carrying a payment_posted / terminal status event
+6_adjudicated,Adjudicated,1335,7948611.33,100.0,acknowledged claims whose status is paid / partially paid / denied
+7_paid,Paid or partially paid,1197,7597966.93,89.7,adjudicated claims with paid_amount > 0
+8_reconciled,Reconciled,1197,7597966.93,100.0,claims with a RemittanceAllocation -- cash matched to the claim

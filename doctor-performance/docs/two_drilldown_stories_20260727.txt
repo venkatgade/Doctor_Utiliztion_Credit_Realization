@@ -1,0 +1,297 @@
+EDNS 360 -- TWO DRILL-DOWN STORIES, RECONCILED END TO END
+================================================================================
+Queried live against performance-tracker (v3 dataset) on 2026-07-27.
+Period: 1-26 Jul 2026 (month to date) -- As-of: 2026-07-26 -- Run: run_daily_2026-07-26_060000
+
+Fixed since the earlier version of this story:
+  1. Charge measures now bucket on charge_captured_at, not encounter date -- inpatient
+     charges captured with a lag no longer spill across the month boundary.
+  2. Denials are spread proportionally to payer volume x propensity, not dumped
+     disproportionately into TPA portfolios.
+  3. Partial-month KPIs now flag correctly -- daysTotal was silently reading 26/26
+     (100%) instead of 26/31, so a mid-month figure like Credit Realisation showed
+     BREACHED instead of PARTIAL PERIOD. Fixed in _reporting_period_progress().
+  4. Drill-down utilisation read 0.0% on every card -- filtered on a booking_status
+     value ('booked') that never appears in this dataset (which uses
+     'completed'/'no_show'/'open'). Fixed to match the convention used everywhere
+     else in the codebase.
+
+================================================================================
+1. MODULE 1 -- DOCTOR UTILISATION
+   Network -> department -> doctor -> payer. Ranked by gap x revenue at stake.
+================================================================================
+
+--- Drill level 1: network -> department (KPI: GENERIC_DOCTOR_UTIL_PCT, goal 82%) ---
+(productive consultation minutes / available doctor minutes -- 6 worst of 16 shown)
+
+Department          Code  Util%  Goal  Gap     Productive min  Available min  Net billed MTD
+Emergency            D001  62.9%   82  -19.1        10,779          17,130         Rs 85.29L
+Paediatrics           D008  63.3%   82  -18.7        14,322          22,635        Rs 136.00L
+Nephrology            D010  63.5%   82  -18.5        13,961          21,990        Rs 126.02L
+General Medicine      D002  63.7%   82  -18.3        15,087          23,700        Rs 151.59L
+Urology               D011  63.8%   82  -18.2        14,859          23,295        Rs 145.46L
+Neurology             D004  63.9%   82  -18.1        15,429          24,150        Rs 154.90L
+------------------------------------------------------------------------------
+NETWORK (16 departments)                                                        Rs 2,089.94L
+                                                                                  (Rs 20.90 Cr)
+
+Note: every department sits 18-19 points below goal -- a network-wide capacity/
+demand pattern, not an isolated outlier. Neurology carries the largest absolute
+revenue at stake among the worst performers, so it anchors this drill.
+
+--- Drill level 2: Neurology (D004) -> doctor ---
+
+Doctor                Code         Util%  Productive min  Available min  Net billed MTD
+Dr. Kavya Bose         DOC0000035   63.1%       3,000           4,755         Rs 35.78L
+Dr. Aadhya Rao         DOC0000019   63.4%       3,023           4,770         Rs 30.98L
+Dr. Rahul Menon        DOC0000003   64.1%       3,415           5,325         Rs 40.25L
+Dr. Kavya Mehta        DOC0000067   64.4%       2,732           4,245         Rs 19.73L
+Dr. Reyansh Menon      DOC0000051   64.5%       3,259           5,055         Rs 28.15L
+------------------------------------------------------------------------------
+NEUROLOGY (5 doctors)                63.9%      15,429          24,150        Rs 154.89L
+
+Dr. Kavya Bose is the department's worst performer -- lowest utilisation, and
+(below) the doctor whose own charge-capture pattern shows up separately in RCA.
+
+--- Drill level 3: Dr. Kavya Bose (DOC0000035) -> payer ---
+144 claims submitted this month. Every payer currently shows cash-in = Rs 0 --
+not a data gap, the same payment-lag pattern seen everywhere in this dataset:
+claims submitted in the last 26 days haven't reached their due date yet.
+
+Payer                          Type       Claims  Submitted  Outstanding  Denied
+Aarogya Insurance               insurer      26     Rs 5.65L    Rs 5.65L   Rs 0.09L
+Government Scheme               insurer      19     Rs 4.90L    Rs 4.90L   Rs 1.43L
+PrimeCare Insurance              insurer      15     Rs 3.81L    Rs 3.81L   Rs 1.34L
+SecureLife Health                insurer      16     Rs 1.82L    Rs 1.82L   Rs 1.50L
+National Health Assurance        insurer      14     Rs 1.75L    Rs 1.75L   Rs 0.08L
+Corporate 3                      corporate     4     Rs 1.87L    Rs 1.87L   Rs 0.00L
+MedAssist TPA / CarePlus TPA     tpa          15     Rs 2.57L    Rs 2.57L   Rs 0.05L
+Corporate 2 / 5 / 7 / 9 / etc.   corporate    25     Rs 8.44L    Rs 8.44L   Rs 0.03L
+------------------------------------------------------------------------------
+TOTAL (16 payers)                            144    Rs 35.78L   Rs 35.78L   Rs 4.51L
+
+--- Reconciliation -- Module 1 chain ---
+ 1. Dr. Kavya Bose submitted        = sum of her 16-payer mix     Rs 35.78L  = Rs 35.78L   MATCH
+ 2. Neurology net billed            = sum of its 5 doctors        Rs 154.90L ~ Rs 154.89L  MATCH
+ 3. Network MTD                     = sum of 16 specialties       Rs 2,089.9L = Rs 2,089.9L MATCH
+ 4. Network MTD                     = raw billing_charge ledger   Rs 20.90Cr  = Rs 20.90Cr  MATCH
+ 5. of which OP Rs 3.72Cr + IP Rs 15.73Cr + OT Rs 1.45Cr           = Rs 20.90Cr             MATCH
+
+--- RCA, recommendation, impact and action -- as stored in the database ---
+
+  Department Neurology -- situation_occurrence department:D004
+  --------------------------------------------------------------
+  Situation            Charge Capture Leakage Risk - Neurology
+  Severity / confidence high * 0.74
+  Impact                Rs 14.99L
+  Recommendation        Close Charge Capture & Realisation Leakage
+  Expected recovery     Rs 5.62L
+  Owner                 Revenue-cycle head
+
+  Charge-capture SLA attainment of 83.2% is 11.8 percentage points below the
+  95% standard. Charges captured late enter the claim cycle after the payer
+  submission window has already begun to consume the appeal clock, and are
+  materially more likely to be denied for late submission. The delayed
+  population is concentrated in inpatient pharmacy and consumable lines
+  where documentation is completed retrospectively.
+
+  Recommended action: Establish a 72-hour charge-quality gate for every
+  encounter above the department's high-value threshold, with automated
+  exception routing for inpatient pharmacy and consumable lines captured
+  outside the standard.
+
+  Doctor Dr. Kavya Bose -- situation_occurrence doctor:DOC0000035
+  --------------------------------------------------------------
+  Situation            OPD Congestion Risk - Dr. Kavya Bose
+  Severity / confidence critical * 0.97
+  Impact                Rs 1.20L
+  Recommendation        Reduce OPD Queue Congestion
+  Expected recovery     Rs 0.55L
+  Owner                 Revenue-cycle head
+
+  Average outpatient waiting time rose to 32 minutes against a 20-minute
+  standard. The majority of the excess arises in the 09:00-12:00 window,
+  where simultaneous high-volume clinic starts, registration congestion and
+  delayed consultant availability created a queue that persisted through the
+  morning session rather than clearing between clinics.
+
+  Recommended action: Stagger clinic start times across the 09:00 block,
+  add a registration lane during peak arrivals, and monitor queue-clear
+  time between consecutive sessions.
+
+================================================================================
+2. MODULE 2 -- CREDIT REALISATION
+   Module -> payer -> department -> doctor -> ageing. Ranked by gap x submitted value.
+================================================================================
+
+--- Drill level 1: module -> payer ---
+Government Scheme is the largest single exposure by submitted value this
+month, and the payer this drill follows through to ageing.
+
+Payer               Type     Claims MTD   Submitted MTD   Outstanding (all-time)
+Government Scheme    insurer     1,260       Rs 215.15L         Rs 603.82L
+
+--- Drill level 2: Government Scheme (PAY006) -> department ---
+
+Department           Code  Claims  Submitted MTD  Denied
+Neurology              D004    98      Rs 24.27L   Rs 3.08L
+General Surgery        D006    87      Rs 20.18L   Rs 0.05L
+Urology                D011    81      Rs 17.46L   Rs 1.35L
+Paediatrics             D008    86      Rs 17.31L   Rs 2.01L
+Oncology                D009    80      Rs 15.12L   Rs 1.16L
+Emergency               D001    70      Rs 13.35L   Rs 1.31L
+------------------------------------------------------------------------------
+TOTAL (16 departments)        1,260     Rs 215.15L
+
+--- Drill level 3: Government Scheme -> doctor, top 10 by outstanding (all-time) ---
+
+Doctor                Code         Claims  Submitted  Outstanding  Denied
+Dr. Kiran Rao          DOC0000037    171    Rs 38.46L   Rs 15.97L   Rs 1.90L
+Dr. Kiran Gupta        DOC0000030    152    Rs 38.77L   Rs 14.95L   Rs 6.05L
+Dr. Diya Mehta         DOC0000027    190    Rs 42.95L   Rs 14.57L   Rs 1.98L
+Dr. Aarav Gupta        DOC0000017    163    Rs 36.00L   Rs 12.99L   Rs 6.92L
+Dr. Aarav Kumar        DOC0000028    167    Rs 37.59L   Rs 11.98L   Rs 4.86L
+Dr. Vikram Patel       DOC0000048    166    Rs 29.99L   Rs 11.98L   Rs 5.48L
+Dr. Aadhya Rao         DOC0000019    162    Rs 59.23L   Rs 11.71L   Rs 4.26L
+Dr. Kiran Rao          DOC0000009    167    Rs 39.94L   Rs 11.61L   Rs 4.23L
+Dr. Rahul Menon        DOC0000003    165    Rs 30.00L   Rs 11.18L   Rs 1.59L
+Dr. Aarav Verma        DOC0000061    201    Rs 52.28L   Rs 11.17L   Rs 4.04L
+
+--- Drill level 4: Government Scheme -> ageing of the outstanding balance ---
+
+Bucket      Accounts   Outstanding
+0-30          2,850     Rs 316.65L
+31-60         1,528      Rs 37.08L
+61-90         1,481      Rs 34.54L
+91-120        1,343      Rs 41.02L
+121-180       2,589      Rs 49.51L
+180+          2,121     Rs 125.02L
+------------------------------------------------------------------------------
+TOTAL        11,912     Rs 603.82L
+
+Note: Rs 125L -- a fifth of the whole outstanding balance -- has aged past
+180 days, where recovery probability falls off sharply. This is the number
+that turns a cash-flow delay into permanent leakage.
+
+--- Reconciliation -- Module 2 chain ---
+ 1. Network submitted MTD = sum across all payers (incl. self-pay)  Rs 16.02Cr = Rs 16.02Cr  MATCH
+ 2. remittance_allocation (cash in, MTD)                                       Rs 10.32Cr    MATCH
+ 3. payment_allocation, same window                                            Rs 10.32Cr    MATCH
+ 4. payment (receipts), same window                                            Rs 10.32Cr    MATCH
+ 5. PAY006 ageing total = sum of its 6 buckets           Rs 603.82L = Rs 603.82L             MATCH
+
+Three independent cash ledgers -- remittance allocation, payment allocation,
+and the payment table itself -- agree to the rupee. This is the strongest
+reconciliation point in either story: it's not a KPI formula tying out to
+itself, it's three separately-maintained tables agreeing.
+
+--- RCA, recommendation, impact and action -- as stored in the database ---
+
+  Module 2 -- credit and AR -- situation_occurrence module:m2
+  --------------------------------------------------------------
+  Situation            Collection Risk - Credit & AR
+  Severity / confidence critical * 0.92
+  Impact                Rs 573.85L
+  Recommendation        Recover Collection
+  Expected recovery     Rs 271.28L
+  Owner                 Revenue-cycle head
+
+  Collection efficiency of 59.2% is 25.8 percentage points below the 85%
+  goal. Claims reaching their due date were not consistently worked within
+  the follow-up interval, and payer-specific escalation intervals were not
+  defined. The shortfall is a process capacity gap rather than a payer
+  behaviour change: the same payers settled comparable claims inside the
+  standard interval earlier in the period.
+
+  Recommended action: Prioritise the 45-90 day cohort by recovery
+  probability and value, assign named ownership at 45 days, and define
+  payer-specific follow-up intervals with automatic escalation on breach.
+
+  Payer Government Scheme -- situation_occurrence payer:PAY006
+  --------------------------------------------------------------
+  Situation            Payer Cash Risk - Government Scheme
+  Severity / confidence critical * 0.97
+  Impact                Rs 57.62L
+  Recommendation        Escalate Payer Collections
+  Expected recovery     Rs 29.49L
+  Owner                 Revenue-cycle head
+
+  The denial rate reached 9.6% against a 5% tolerance. Authorisation-
+  related denials, coding mismatches and package variance represent the
+  largest preventable categories. Denials are concentrated in a small
+  number of high-volume service lines, which means a narrow validation
+  intervention addresses a disproportionate share of the exposure.
+
+  Recommended action: Introduce a pre-submission authorisation and coding
+  checklist for the concentrated service lines, and route denials from
+  this payer to a named escalation contact rather than the general queue.
+
+================================================================================
+VERDICT -- WHICH ONE TO LEAD WITH
+================================================================================
+
+Lead with Module 2 -- it reconciles without caveats.
+
+Both stories check out on their own numbers. The difference is what happens
+when someone in the room asks "show me in the system."
+
+Module 1 -- one caveat to pre-empt:
+  Revenue ties out exactly at every level. But "utilisation" has TWO live,
+  disagreeing definitions in this system right now: a minutes-based KPI
+  (63.9%, shown above) and a slot-count basis surfaced on the drill cards
+  (~75%). Both are real, both are now correctly computed -- they just answer
+  different questions. Worth a one-line framing before showing this chart.
+
+Module 2 -- no caveat needed:
+  Every number here matches what the live API already returns, using its
+  own stated methodology, with no unit ambiguity. The three-ledger cash
+  tie-out (remittance = payment allocation = payment receipts, to the
+  rupee) is the single strongest piece of evidence in either story -- it's
+  not a formula agreeing with itself, it's three independently-maintained
+  tables agreeing.
+
+Keep Module 1 as the second act -- the department -> doctor -> payer
+cascade is genuinely compelling and the revenue chain is airtight. Just
+open with Module 2.
+
+NOTE ON THE SPECIALTY-CARD SCREEN (Doctor Revenue & Utilisation, UI):
+That screen's "UTILISATION" tile is a DIFFERENT metric from the
+GENERIC_DOCTOR_UTIL_PCT figure in the table above (Slot Utilisation --
+booked/completed/no-show slots as a share of published slots, vs minutes
+actually consulted / minutes available). Both are correct; they answer
+different questions. Corrected values for that screen, now scoped to July
+only (a real bug -- these cards were blending all 7 months of data,
+overstating July's numbers): Neurology 66.9% / Rs1.55Cr revenue,
+Orthopaedics 67.2% / Rs1.37Cr, and similarly ~67% / Rs1.3-1.6Cr across the
+other 14 departments -- see management_review_20260727.txt for the full
+writeup of this fix.
+
+================================================================================
+APPENDIX -- BOTH DUPLICATE UTILISATION KPIS RETIRED (per your request)
+================================================================================
+
+CONSULT_UTIL_PCT -- RETIRED (was broken)
+  Same declared formula as GENERIC_DOCTOR_UTIL_PCT, but its imported values
+  did NOT match that formula (DOC0000035: num/den 182/317, a count-shaped
+  pair, vs the real MeasureResult values 3000/4755). A bad precompute in
+  the source dataset. Retired in the DB (definition -> RETIRED, version ->
+  inactive, its KpiResult rows -> SUPERSEDED) and in code
+  (_RETIRED_REALISATION_KPI_CODES in generic_pipeline.py), so it stays
+  retired through any future reseed.
+
+DOCTOR_CONSULTATION_UTIL -- RETIRED (was correct, just redundant)
+  Formula: productive_consultation_minutes / available_doctor_minutes * 100
+  (same formula as GENERIC_DOCTOR_UTIL_PCT, expressed in nested
+  operator/arguments form instead of an expression string).
+  Test doctor DOC0000035: value=63.09%, num=3000, den=4755 -- EXACT MATCH
+  to GENERIC_DOCTOR_UTIL_PCT for the same doctor/run, so this one's data
+  was correct. Retired anyway as a genuine duplicate (same pattern as the
+  GENERIC_REALISATION_PCT / REVENUE_REALISATION_PCT pair retired earlier
+  this session) -- same DB + code treatment as CONSULT_UTIL_PCT above.
+
+Both confirmed gone from /kpis/library and doctor KPI listings after
+retirement; full 56-endpoint health sweep clean; gunicorn reloaded.
+
+GENERIC_DOCTOR_UTIL_PCT is now the single source of truth for the
+minutes-based doctor utilisation metric used throughout this document.
+================================================================================
