@@ -779,7 +779,7 @@ Send the access token on every other request: `Authorization: Bearer <access tok
 
 **`GET /api/v1/me`** — current signed-in user, for topbar chrome (avatar initials, name, role):
 ```json
-{"id": "3", "name": "Anand", "initials": "AN", "email": "anand@experienceflow.ai", "role": "Operations head", "roleKey": "operations_head"}
+{"id": "3", "name": "Anand", "initials": "AN", "email": "user@example.com", "role": "Operations head", "roleKey": "operations_head"}
 ```
 `role`/`roleKey` are derived from `is_superuser` today (`Administrator`/`administrator` vs `Operations head`/`operations_head`) — there is no dedicated role/persona model yet, so every non-superuser account reads as the same generic role.
 

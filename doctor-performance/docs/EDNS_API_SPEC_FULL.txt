@@ -68,7 +68,7 @@ Current signed-in user, for topbar chrome (avatar initials, name, role).
   "id": "3",
   "name": "Anand",
   "initials": "AN",
-  "email": "anand@experienceflow.ai",
+  "email": "user@example.com",
   "role": "Operations head",
   "roleKey": "operations_head"
 }
