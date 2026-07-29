@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-07-25T22:29:00+08:00",
-  "appUrl": "http://192.168.1.111/icthealth/#/",
-  "apiBaseUrl": "http://192.168.1.111:8444/api/v1",
+  "appUrl": "http://localhost/icthealth/#/",
+  "apiBaseUrl": "http://localhost:8444/api/v1",
   "headless": true,
   "timeoutMs": 30000,
   "login": {
@@ -23,17 +23,17 @@
   "visitedUiStates": [
     {
       "page_name": "dashboard_after_login",
-      "page_url": "http://192.168.1.111/icthealth/#/",
+      "page_url": "http://localhost/icthealth/#/",
       "row_count": "73",
       "captured_at": "2026-07-25T22:25:31+08:00",
-      "state_excerpt": "{\"href\": \"http://192.168.1.111/icthealth/#/\", \"headings\": [\"Enterprise health today\", \"Business objective performance\", \"Operational group performance\"], \"visibleNumbers\": [\"EDNS 360\", \"M1\", \"M2\", \"773,465 transactions · 9 groups · 126 processes · 1 facilities · 1015 timestamp milestones\", \"95.0%\", \"22:25:31\", \"90\", \"8,765\", \"25 Jul 26\", \"09\", \"02\", \"33\", \"285\", \"23\", \"1,375 results across 125 sco"
+      "state_excerpt": "{\"href\": \"http://localhost/icthealth/#/\", \"headings\": [\"Enterprise health today\", \"Business objective performance\", \"Operational group performance\"], \"visibleNumbers\": [\"EDNS 360\", \"M1\", \"M2\", \"773,465 transactions · 9 groups · 126 processes · 1 facilities · 1015 timestamp milestones\", \"95.0%\", \"22:25:31\", \"90\", \"8,765\", \"25 Jul 26\", \"09\", \"02\", \"33\", \"285\", \"23\", \"1,375 results across 125 sco"
     },
     {
       "page_name": "view_Add_KPIs_Add_to_Control_Centre",
-      "page_url": "http://192.168.1.111/icthealth/#/",
+      "page_url": "http://localhost/icthealth/#/",
       "row_count": "74",
       "captured_at": "2026-07-25T22:25:32+08:00",
-      "state_excerpt": "{\"href\": \"http://192.168.1.111/icthealth/#/\", \"headings\": [\"Enterprise health today\", \"Business objective performance\", \"Operational group performance\"], \"visibleNumbers\": [\"EDNS 360\", \"M1\", \"M2\", \"773,465 transactions · 9 groups · 126 processes · 1 facilities · 1015 timestamp milestones\", \"95.0%\", \"22:25:32\", \"90\", \"8,765\", \"25 Jul 26\", \"09\", \"02\", \"33\", \"285\", \"23\", \"1,375 results across 125 sco"
+      "state_excerpt": "{\"href\": \"http://localhost/icthealth/#/\", \"headings\": [\"Enterprise health today\", \"Business objective performance\", \"Operational group performance\"], \"visibleNumbers\": [\"EDNS 360\", \"M1\", \"M2\", \"773,465 transactions · 9 groups · 126 processes · 1 facilities · 1015 timestamp milestones\", \"95.0%\", \"22:25:32\", \"90\", \"8,765\", \"25 Jul 26\", \"09\", \"02\", \"33\", \"285\", \"23\", \"1,375 results across 125 sco"
     }
   ],
   "outputs": {

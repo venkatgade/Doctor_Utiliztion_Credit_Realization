@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/api/v1/objectives/kpis?page=1&pageSize=100",
+  "full_url": "http://localhost:8444/api/v1/objectives/kpis?page=1&pageSize=100",
   "api_path": "/objectives/kpis?page=1&pageSize=100",
   "status": 200,
   "source": "browser_network",

@@ -1174,7 +1174,7 @@ Implemented behavior:
 
 Direct answers to the frontend team's "EDNS 360 -- Data Upload & Recompute API" checklist.
 Everything below was implemented AND verified live against the real deployment
-(`http://192.168.1.111:8444`), not just locally.
+(`http://localhost:8444`), not just locally.
 
 [x] Multi-file upload: implemented. Field name is `files` (repeated), as preferred. Send the
     existing single `file` field for one file, or `files` repeated 2..N times for many -- not
@@ -1251,14 +1251,14 @@ Everything below was implemented AND verified live against the real deployment
     reported the login screen itself failing with "Cannot reach the server" -- a message that
     fires when the browser's `fetch` never gets an HTTP response at all. Root cause: the
     frontend is served over **https**, calling the API at plain **http**
-    `192.168.1.111:8444` -- browsers silently block this as mixed content, no CORS error shown,
+    `localhost:8444` -- browsers silently block this as mixed content, no CORS error shown,
     no request even reaching the server, which is why `curl`/Postman (neither enforces
     mixed-content policy) worked the whole time while every real browser session failed.
     Fixed: TLS added to nginx (self-signed cert, new `8443:443` port mapping). New base URL:
-    **`https://192.168.1.111:8443`**. Verified live: login and a core-endpoint sweep all `200`
+    **`https://localhost:8443`**. Verified live: login and a core-endpoint sweep all `200`
     with correct data and correct CORS headers over https. Since the cert is self-signed (not
     CA-issued), a fresh browser profile will silently fail the same way until the cert is
-    explicitly trusted -- visit `https://192.168.1.111:8443/api/v1/health/` directly once,
+    explicitly trusted -- visit `https://localhost:8443/api/v1/health/` directly once,
     click through the "not secure" warning, *then* point the frontend at it. The plain-http URL
     (`:8444`) is untouched and still works for any client that doesn't enforce mixed-content.
 

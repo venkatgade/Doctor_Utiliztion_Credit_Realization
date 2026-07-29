@@ -1,6 +1,6 @@
 # Sample uploads — Doctor Utilisation & Credit Realisation
 
-Verified end-to-end against the live deployment (`http://192.168.1.111:8444`) on 2026-07-19.
+Verified end-to-end against the live deployment (`http://localhost:8444`) on 2026-07-19.
 
 ## Files
 
@@ -14,27 +14,27 @@ Both reference codes (`PAY001`, `DOC0000001`, `F001`, `D002`, `S001`) that alrea
 ## Usage
 
 ```bash
-TOKEN=$(curl -s -X POST http://192.168.1.111:8444/api/v1/auth/token \
+TOKEN=$(curl -s -X POST http://localhost:8444/api/v1/auth/token \
   -H "Content-Type: application/json" \
   -d '{"username":"<user>","password":"<password>"}' | python3 -c "import sys,json;print(json.load(sys.stdin)['access'])")
 
 # Credit Realisation
-UPLOAD_ID=$(curl -s -X POST http://192.168.1.111:8444/api/v1/uploads/operational-data \
+UPLOAD_ID=$(curl -s -X POST http://localhost:8444/api/v1/uploads/operational-data \
   -H "Authorization: Bearer $TOKEN" \
   -F "sourceSystemCode=sample_credit_realisation" \
   -F "file=@claim.csv" | python3 -c "import sys,json;print(json.load(sys.stdin)['uploadId'])")
 
-curl -s -X POST http://192.168.1.111:8444/api/v1/computation-runs \
+curl -s -X POST http://localhost:8444/api/v1/computation-runs \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d "{\"uploadId\":\"$UPLOAD_ID\",\"modules\":[\"module2\"],\"periodStart\":\"2026-06-01\",\"periodEnd\":\"2026-06-30\",\"asOfDate\":\"2026-06-30\",\"mode\":\"incremental\"}"
 
 # Doctor Utilisation
-UPLOAD_ID=$(curl -s -X POST http://192.168.1.111:8444/api/v1/uploads/operational-data \
+UPLOAD_ID=$(curl -s -X POST http://localhost:8444/api/v1/uploads/operational-data \
   -H "Authorization: Bearer $TOKEN" \
   -F "sourceSystemCode=sample_doctor_utilisation" \
   -F "file=@doctor_utilisation_sample.zip" | python3 -c "import sys,json;print(json.load(sys.stdin)['uploadId'])")
 
-curl -s -X POST http://192.168.1.111:8444/api/v1/computation-runs \
+curl -s -X POST http://localhost:8444/api/v1/computation-runs \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d "{\"uploadId\":\"$UPLOAD_ID\",\"modules\":[\"module1\"],\"periodStart\":\"2026-06-01\",\"periodEnd\":\"2026-06-30\",\"asOfDate\":\"2026-06-30\",\"mode\":\"incremental\"}"
 ```

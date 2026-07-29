@@ -9,7 +9,7 @@ Features:
 - exports raw JSON responses plus one combined CSV
 
 Usage:
-  python3 scripts/live_playwright_scraper.py     --app-url http://192.168.1.111/icthealth/#/     --api-base-url http://192.168.1.111:8444/api/v1     --username "$LIVE_APP_USERNAME"     --password "$LIVE_APP_PASSWORD"
+  python3 scripts/live_playwright_scraper.py     --app-url http://localhost/icthealth/#/     --api-base-url http://localhost:8444/api/v1     --username "$LIVE_APP_USERNAME"     --password "$LIVE_APP_PASSWORD"
 
 Credentials may also be provided through:
   LIVE_APP_USERNAME
@@ -171,8 +171,8 @@ class ApiRecord:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Scrape live EDNS UI numbers and API payloads using Playwright.")
-    parser.add_argument("--app-url", default="http://192.168.1.111/icthealth/#/", help="Frontend application URL.")
-    parser.add_argument("--api-base-url", default="http://192.168.1.111:8444/api/v1", help="Backend API base URL.")
+    parser.add_argument("--app-url", default="http://localhost/icthealth/#/", help="Frontend application URL.")
+    parser.add_argument("--api-base-url", default="http://localhost:8444/api/v1", help="Backend API base URL.")
     parser.add_argument("--username", default=os.getenv("LIVE_APP_USERNAME"), help="Live app username.")
     parser.add_argument("--password", default=os.getenv("LIVE_APP_PASSWORD"), help="Live app password.")
     parser.add_argument(

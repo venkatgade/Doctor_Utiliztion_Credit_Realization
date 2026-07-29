@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/me",
+  "full_url": "http://localhost:8444/me",
   "api_path": "/me",
   "status": 404,
   "source": "explicit_api_get",

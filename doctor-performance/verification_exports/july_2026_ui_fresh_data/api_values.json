@@ -1,6 +1,6 @@
 {
   "exportedAt": "2026-07-25T12:22:58.732630+00:00",
-  "baseUrl": "http://192.168.1.111:8444",
+  "baseUrl": "http://localhost:8444",
   "runSnapshot": {
     "runId": "run_payout_sync_20260725_110653",
     "periodStart": "2026-07-01",

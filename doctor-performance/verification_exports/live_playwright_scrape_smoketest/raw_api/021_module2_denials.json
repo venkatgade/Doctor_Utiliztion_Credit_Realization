@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/module2/denials",
+  "full_url": "http://localhost:8444/module2/denials",
   "api_path": "/module2/denials",
   "status": 404,
   "source": "explicit_api_get",

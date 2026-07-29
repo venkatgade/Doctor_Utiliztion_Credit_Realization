@@ -1,7 +1,7 @@
 Live Playwright scrape output
 Generated: 2026-07-25T21:59:04+08:00
-App URL: http://192.168.1.111/icthealth/#/
-API base URL: http://192.168.1.111:8444/api/v1
+App URL: http://localhost/icthealth/#/
+API base URL: http://localhost:8444/api/v1
 
 Files:
 - combined_live_numbers.csv : combined API-derived rows + rendered UI rows

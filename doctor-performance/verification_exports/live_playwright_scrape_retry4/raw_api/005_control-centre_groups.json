@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/control-centre/groups",
+  "full_url": "http://localhost:8444/control-centre/groups",
   "api_path": "/control-centre/groups",
   "status": 404,
   "source": "explicit_api_get",

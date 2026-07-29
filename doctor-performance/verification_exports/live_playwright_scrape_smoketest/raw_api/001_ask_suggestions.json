@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/api/v1/ask/suggestions",
+  "full_url": "http://localhost:8444/api/v1/ask/suggestions",
   "api_path": "/ask/suggestions",
   "status": 200,
   "source": "browser_network",

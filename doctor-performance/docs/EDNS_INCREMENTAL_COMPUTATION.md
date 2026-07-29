@@ -134,7 +134,7 @@ M2M linking (`assessment.change_records`) was also batched: one `.add(*change_re
 
 Re-measured, identical 500-row scenario, same live MySQL instance: **5.94s**. **63× faster.** `taskCount` correctly `30`. Full 29-test suite reran clean after the fix; live deployment rebuilt and reverified.
 
-### Reference numbers (this deployment, real MySQL at `192.168.1.111`, 2026-07-19)
+### Reference numbers (this deployment, real MySQL at `localhost`, 2026-07-19)
 
 | Scenario | Rows | Wall time | Notes |
 |---|---|---|---|

@@ -98,43 +98,43 @@ api,,,/notifications,200,$.items[9].createdAt,createdAt,,General Surgery capacit
 api,,,/notifications,200,$.items[9].detail,detail,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,Utilisation 54.2% · fill 65.8% · no-shows 0.0% · 120 open slots.,str,
 api,,,/notifications,200,$.items[9].id,id,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,n-run_20260720_145525_f162ce-1,str,
 api,,,/notifications,200,$.items[9].module,module,,General Surgery capacity mismatch,n-run_20260720_145525_f162ce-1,Module 1,str,
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),92.5%,rendered_text,Data quality score 92.5%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),21:59:03,rendered_text,21:59:03
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),92.5%,rendered_text,Data quality score 92.5%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),21:59:03,rendered_text,21:59:03
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
 M2"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
 M1"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
 Groups enabled"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
 Last received"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
 Patients this month"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
 Processes"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
 SOP breaches"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
 Use cases enabled"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),92.5%,rendered_text,Data quality score 92.5%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),21:59:03,rendered_text,21:59:03
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),92.5%,rendered_text,Data quality score 92.5%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),21:59:03,rendered_text,21:59:03
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
 M2"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
 M1"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
 Groups enabled"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
 Last received"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
 Patients this month"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
 Processes"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
 SOP breaches"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
 Use cases enabled"

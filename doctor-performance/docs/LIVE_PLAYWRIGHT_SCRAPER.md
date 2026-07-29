@@ -15,8 +15,8 @@ export LIVE_APP_USERNAME='your-username'
 export LIVE_APP_PASSWORD='your-password'
 
 python3 scripts/live_playwright_scraper.py \
-  --app-url http://192.168.1.111/icthealth/#/ \
-  --api-base-url http://192.168.1.111:8444/api/v1 \
+  --app-url http://localhost/icthealth/#/ \
+  --api-base-url http://localhost:8444/api/v1 \
   --output-dir verification_exports/live_playwright_scrape
 ```
 
@@ -24,8 +24,8 @@ Optional:
 
 ```bash
 python3 scripts/live_playwright_scraper.py \
-  --app-url https://192.168.1.111:8443/icthealth/#/ \
-  --api-base-url https://192.168.1.111:8443/api/v1 \
+  --app-url https://localhost:8443/icthealth/#/ \
+  --api-base-url https://localhost:8443/api/v1 \
   --headless \
   --screenshot
 ```

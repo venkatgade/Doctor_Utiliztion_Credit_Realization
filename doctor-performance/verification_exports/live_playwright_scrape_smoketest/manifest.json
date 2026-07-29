@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-07-25T21:59:04+08:00",
-  "appUrl": "http://192.168.1.111/icthealth/#/",
-  "apiBaseUrl": "http://192.168.1.111:8444/api/v1",
+  "appUrl": "http://localhost/icthealth/#/",
+  "apiBaseUrl": "http://localhost:8444/api/v1",
   "headless": true,
   "timeoutMs": 30000,
   "login": {

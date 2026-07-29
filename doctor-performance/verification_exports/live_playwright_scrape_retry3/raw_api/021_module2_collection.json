@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/module2/collection",
+  "full_url": "http://localhost:8444/module2/collection",
   "api_path": "/module2/collection",
   "status": 404,
   "source": "explicit_api_get",

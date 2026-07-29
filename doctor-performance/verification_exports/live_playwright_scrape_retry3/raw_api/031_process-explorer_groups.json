@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/process-explorer/groups",
+  "full_url": "http://localhost:8444/process-explorer/groups",
   "api_path": "/process-explorer/groups",
   "status": 404,
   "source": "explicit_api_get",

@@ -18,7 +18,7 @@ import urllib.request
 
 logger = logging.getLogger("edns_agents.ollama")
 
-OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://192.168.1.111:11434")
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 # No GPU on this host -- llama3.2 (3B) cold-loads in ~15s vs. much longer for the 8B/32B
 # models available here. keep_alive below keeps it resident so only the first call after
 # an idle period pays that cost; everything after is sub-second.

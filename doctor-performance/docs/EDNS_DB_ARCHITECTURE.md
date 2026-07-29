@@ -471,7 +471,7 @@ Verified on workbook-driven upload:
 - action creation and action completion feedback
 - learned recommendation snapshot updated after completion
 
-### 14.3 Live Deployment (`performance-web`/`performance-nginx`, MySQL at `192.168.1.111`)
+### 14.3 Live Deployment (`performance-web`/`performance-nginx`, MySQL at `localhost`)
 
 The running deployment was previously crash-looping on every request (`ModuleNotFoundError: No module named 'rest_framework_simplejwt'` — its image predated the dependency and auth fixes) and its `performance-tracker` MySQL database had zero tables (never successfully migrated, for the same reason). Rebuilt the image from current `requirements-doctor.txt`, restarted, and confirmed against the real MySQL backend:
 - all migrations (including `edns_incremental`) applied cleanly to MySQL
@@ -479,7 +479,7 @@ The running deployment was previously crash-looping on every request (`ModuleNot
 - `GET /api/v1/platform/status` → `401` without a token, `200` with one (previously `500` unconditionally)
 - Incremental engine exercised live against MySQL: insert for Payer A, unrelated insert for Payer B (confirmed zero cross-contamination), unchanged re-upload (confirmed zero `MeasureResult`/`KpiResult` rows created), update (confirmed old row → `superseded`, new row `published`, Payer B untouched) — identical behavior to the SQLite test suite.
 - CORS enabled (`django-cors-headers`). **Superseded — see §18.12**: the original hardcoded allowlist (`http://localhost:5175`/`http://127.0.0.1:5175` only) silently blocked every other origin with no `Access-Control-Allow-Origin` header on preflight; `CORS_ALLOW_ALL_ORIGINS` now defaults `true` instead.
-- Base URL: `http://192.168.1.111:8444` (nginx, proxying to `performance-web:8333`) — **HTTPS added 2026-07-20, see §18.14 below.**
+- Base URL: `http://localhost:8444` (nginx, proxying to `performance-web:8333`) — **HTTPS added 2026-07-20, see §18.14 below.**
 
 ### 14.4 Synthetic Dataset Load and Real-Scale Performance (2026-07-19)
 
@@ -729,7 +729,7 @@ M2M linking (`assessment.change_records`) was also batched: one `.add(*change_re
 
 Re-measured, identical 500-row scenario, same live MySQL instance: **5.94s**. **63× faster.** `taskCount` correctly `30`. Full 29-test suite reran clean after the fix; live deployment rebuilt and reverified.
 
-**Reference numbers (this deployment, real MySQL at `192.168.1.111`, 2026-07-19)**
+**Reference numbers (this deployment, real MySQL at `localhost`, 2026-07-19)**
 
 | Scenario | Rows | Wall time | Notes |
 |---|---|---|---|
@@ -999,7 +999,7 @@ Agent execution uses the local knowledge-agent runtime only; recommendation text
 
 ### 18.12 Frontend multi-file upload contract — backend confirmations
 
-Direct answers to the frontend team's "EDNS 360 — Data Upload & Recompute API" checklist, all verified live against the real deployment (`http://192.168.1.111:8444`):
+Direct answers to the frontend team's "EDNS 360 — Data Upload & Recompute API" checklist, all verified live against the real deployment (`http://localhost:8444`):
 
 - **Multi-file upload**: implemented. Field name is `files` (repeated), as preferred.
 - **Upload response** includes `filesReceived` + per-file `files[]` and `rejections[]` on the multi-file path only; single-`file` response unchanged.
@@ -1030,12 +1030,12 @@ A live web server restart is required after any `edns_engine/demo_pipeline.py`/`
 
 After the CORS fixes above (§18.12) were verified correct via `curl` and Postman on every origin tested, the frontend team still reported failures from real browsers — including the login screen itself (`POST /auth/token`) failing with the frontend's generic "Cannot reach the server" message. That message fires when the browser's `fetch` never gets an HTTP response at all, before CORS or auth even come into play.
 
-Root cause: the frontend is served over **https**, calling the API at `http://192.168.1.111:8444` — plain **http**. Browsers silently block this as mixed (active) content; no CORS error is shown, no request even reaches the server, which is exactly why `curl`/Postman (neither enforces mixed-content policy) worked the whole time while every real browser session failed identically. This was diagnosed by ruling out, in order: stale browser-cached preflight (server confirmed correct via fresh `curl` requests with the exact origins involved), then confirming the protocol mismatch directly.
+Root cause: the frontend is served over **https**, calling the API at `http://localhost:8444` — plain **http**. Browsers silently block this as mixed (active) content; no CORS error is shown, no request even reaches the server, which is exactly why `curl`/Postman (neither enforces mixed-content policy) worked the whole time while every real browser session failed identically. This was diagnosed by ruling out, in order: stale browser-cached preflight (server confirmed correct via fresh `curl` requests with the exact origins involved), then confirming the protocol mismatch directly.
 
-Fixed: TLS added to nginx (`proxy/default.conf` gained a second `server` block on port 443, self-signed cert at `proxy/certs/server.{crt,key}`, mounted read-only via `docker-compose.local2.yml`; `8443:443` port mapping added). New base URL: **`https://192.168.1.111:8443`**. Verified live: login (`POST /auth/token`) and a sweep of core endpoints (`bootstrap`, `me`, `objectives/kpis`, `control-centre/summary`, `module1/doctors`, `module2/payers`, `quality/summary`) all return `200` with correct data and correct CORS headers over https.
+Fixed: TLS added to nginx (`proxy/default.conf` gained a second `server` block on port 443, self-signed cert at `proxy/certs/server.{crt,key}`, mounted read-only via `docker-compose.local2.yml`; `8443:443` port mapping added). New base URL: **`https://localhost:8443`**. Verified live: login (`POST /auth/token`) and a sweep of core endpoints (`bootstrap`, `me`, `objectives/kpis`, `control-centre/summary`, `module1/doctors`, `module2/payers`, `quality/summary`) all return `200` with correct data and correct CORS headers over https.
 
-**Operational caveat, self-signed cert**: since this isn't a CA-issued certificate, a browser hitting it will silently fail the same way (untrusted cert) until the cert is explicitly trusted for that browser profile — visit `https://192.168.1.111:8443/api/v1/health/` directly once, click through the "not secure" warning ("Advanced → Proceed"), *then* point the frontend's API base URL at it. This is a real, separate follow-up gotcha worth flagging to anyone testing this fresh, not an implementation gap.
+**Operational caveat, self-signed cert**: since this isn't a CA-issued certificate, a browser hitting it will silently fail the same way (untrusted cert) until the cert is explicitly trusted for that browser profile — visit `https://localhost:8443/api/v1/health/` directly once, click through the "not secure" warning ("Advanced → Proceed"), *then* point the frontend's API base URL at it. This is a real, separate follow-up gotcha worth flagging to anyone testing this fresh, not an implementation gap.
 
 `CORS_PREFLIGHT_MAX_AGE` was also dropped from django-cors-headers' default 86400s (24h) to 60s while CORS config was still being iterated on, precisely because a browser that caches a bad preflight answer keeps failing for a full day after the server-side fix — the exact confusing "server is fine, browser still broken" split symptom seen during this pass.
 
-The plain-http base URL (`http://192.168.1.111:8444`) is untouched and still works for any client that doesn't enforce mixed-content (curl, Postman, a plain-http-served frontend) — this is additive, not a replacement.
+The plain-http base URL (`http://localhost:8444`) is untouched and still works for any client that doesn't enforce mixed-content (curl, Postman, a plain-http-served frontend) — this is additive, not a replacement.

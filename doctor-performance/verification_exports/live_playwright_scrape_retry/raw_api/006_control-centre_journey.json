@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/control-centre/journey",
+  "full_url": "http://localhost:8444/control-centre/journey",
   "api_path": "/control-centre/journey",
   "status": 404,
   "source": "explicit_api_get",

@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/module1/heatmap",
+  "full_url": "http://localhost:8444/module1/heatmap",
   "api_path": "/module1/heatmap",
   "status": 404,
   "source": "explicit_api_get",

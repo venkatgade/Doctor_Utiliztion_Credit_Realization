@@ -1,11 +1,11 @@
 {
-  "full_url": "http://192.168.1.111:8444/api/v1/auth/token",
+  "full_url": "http://localhost:8444/api/v1/auth/token",
   "api_path": "/auth/token",
   "status": 200,
   "source": "browser_network",
   "captured_at": "2026-07-25T22:28:57+08:00",
   "body": {
-    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc4NjE5OTMzNywiaWF0IjoxNzg0OTg5NzM3LCJqdGkiOiIzMGZmMDEwZDY0YjE0ZmU3YTVhOTkxM2JjNzY4NDMwNyIsInVzZXJfaWQiOiIyIn0.zeSkC72HqbUyv89lbQLzlB2HttR4xzFGT7ujBf4YnhM",
-    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg1MDE4NTM3LCJpYXQiOjE3ODQ5ODk3MzcsImp0aSI6ImM4NjJhY2YxZjk3ZjQyZjI5NDViMzY1ODcxY2RhMjc1IiwidXNlcl9pZCI6IjIifQ.MjhGnNgjaXVQR-54tMmj1i8lkGNAmopM4RfFWMHsxZc"
+    "refresh": "REDACTED_JWT",
+    "access": "REDACTED_JWT"
   }
 }

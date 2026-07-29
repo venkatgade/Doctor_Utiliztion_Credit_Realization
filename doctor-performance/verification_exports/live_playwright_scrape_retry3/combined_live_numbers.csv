@@ -2940,80 +2940,80 @@ api,,,/objectives/kpis?page=1&pageSize=100,200,$.items[9].value,value,dso_days,D
 api,,,/objectives/kpis?page=1&pageSize=100,200,$.page,page,,,,1,int,
 api,,,/objectives/kpis?page=1&pageSize=100,200,$.pageSize,pageSize,,,,100,int,
 api,,,/objectives/kpis?page=1&pageSize=100,200,$.total,total,,,,23,int,
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),95.0%,rendered_text,Data quality score 95.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),22:25:31,rendered_text,22:25:31
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1),01,rendered_text,01
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1),02,rendered_text,02
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(1),03,rendered_text,03
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(1),04,rendered_text,04
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(1),05,rendered_text,05
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(1),06,rendered_text,06
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(1),07,rendered_text,07
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(1),08,rendered_text,08
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(1),09,rendered_text,09
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(1) > div.kv:nth-of-type(3),23,rendered_text,23
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(2) > div.kv:nth-of-type(3),81.0%,rendered_text,81.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(3) > div.kv:nth-of-type(3),90,rendered_text,90
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(4) > div.kv:nth-of-type(3),₹178.45Cr,rendered_text,₹178.45Cr
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num.on:nth-of-type(2),1,rendered_text,1
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(3),2,rendered_text,2
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(4),3,rendered_text,3
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),6.6%,rendered_text,6.6%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),8.44%,rendered_text,8.44%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 78.0%,rendered_text,vs Goal 78.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),25,rendered_text,25
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),59.40%,rendered_text,59.40%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 15,rendered_text,vs Goal 15
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),71.9%,rendered_text,71.9%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),75.66%,rendered_text,75.66%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 95.0%,rendered_text,vs Goal 95.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 80.0%,rendered_text,vs Goal 80.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 85.0%,rendered_text,vs Goal 85.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),1.7%,rendered_text,1.7%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),381.19%,rendered_text,381.19%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 6.0%,rendered_text,vs Goal 6.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 0.0%,rendered_text,vs Goal 0.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,0 high-risk,0 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(5),SLA breach 0%,rendered_text,"0 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),95.0%,rendered_text,Data quality score 95.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),22:25:31,rendered_text,22:25:31
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1),01,rendered_text,01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1),02,rendered_text,02
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(1),03,rendered_text,03
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(1),04,rendered_text,04
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(1),05,rendered_text,05
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(1),06,rendered_text,06
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(1),07,rendered_text,07
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(1),08,rendered_text,08
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(1),09,rendered_text,09
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(1) > div.kv:nth-of-type(3),23,rendered_text,23
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(2) > div.kv:nth-of-type(3),81.0%,rendered_text,81.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(3) > div.kv:nth-of-type(3),90,rendered_text,90
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(4) > div.kv:nth-of-type(3),₹178.45Cr,rendered_text,₹178.45Cr
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num.on:nth-of-type(2),1,rendered_text,1
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(3),2,rendered_text,2
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(4),3,rendered_text,3
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),6.6%,rendered_text,6.6%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),8.44%,rendered_text,8.44%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 78.0%,rendered_text,vs Goal 78.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),25,rendered_text,25
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),59.40%,rendered_text,59.40%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 15,rendered_text,vs Goal 15
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),71.9%,rendered_text,71.9%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),75.66%,rendered_text,75.66%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 95.0%,rendered_text,vs Goal 95.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 80.0%,rendered_text,vs Goal 80.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 85.0%,rendered_text,vs Goal 85.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),1.7%,rendered_text,1.7%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),381.19%,rendered_text,381.19%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 6.0%,rendered_text,vs Goal 6.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 0.0%,rendered_text,vs Goal 0.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,0 high-risk,0 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(5),SLA breach 0%,rendered_text,"0 high-risk
 SLA breach 0%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,1282 high-risk,1282 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(5),SLA breach 40.8%,rendered_text,"1282 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,1282 high-risk,1282 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(5),SLA breach 40.8%,rendered_text,"1282 high-risk
 SLA breach 40.8%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,1325 high-risk,1325 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(5),SLA breach 65%,rendered_text,"1325 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,1325 high-risk,1325 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(5),SLA breach 65%,rendered_text,"1325 high-risk
 SLA breach 65%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,664 high-risk,664 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(5),SLA breach 62%,rendered_text,"664 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,664 high-risk,664 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(5),SLA breach 62%,rendered_text,"664 high-risk
 SLA breach 62%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,666 high-risk,666 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(5),SLA breach 61.7%,rendered_text,"666 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,666 high-risk,666 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(5),SLA breach 61.7%,rendered_text,"666 high-risk
 SLA breach 61.7%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,668 high-risk,668 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"668 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,668 high-risk,668 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"668 high-risk
 SLA breach 61.6%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,669 high-risk,669 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"669 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,669 high-risk,669 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"669 high-risk
 SLA breach 61.6%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,670 high-risk,670 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(5),SLA breach 61.5%,rendered_text,"670 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,670 high-risk,670 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(5),SLA breach 61.5%,rendered_text,"670 high-risk
 SLA breach 61.5%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,7554 high-risk,7554 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(5),SLA breach 15.25%,rendered_text,"7554 high-risk
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,7554 high-risk,7554 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(5),SLA breach 15.25%,rendered_text,"7554 high-risk
 SLA breach 15.25%"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
 M2"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
 M1"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
 Groups enabled"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
 Last received"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,Jul 01,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,Jul 01,rendered_text,"Jul 01
 Next
 80
 85
@@ -3021,7 +3021,7 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,80,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,80,rendered_text,"Jul 01
 Next
 80
 85
@@ -3029,7 +3029,7 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,85,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,85,rendered_text,"Jul 01
 Next
 80
 85
@@ -3037,7 +3037,7 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,90,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,90,rendered_text,"Jul 01
 Next
 80
 85
@@ -3045,7 +3045,7 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,95,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,95,rendered_text,"Jul 01
 Next
 80
 85
@@ -3053,7 +3053,7 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,100,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,100,rendered_text,"Jul 01
 Next
 80
 85
@@ -3061,7 +3061,7 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,105,rendered_text,"Jul 01
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,105,rendered_text,"Jul 01
 Next
 80
 85
@@ -3069,96 +3069,96 @@ Next
 95
 100
 105"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
 Patients this month"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
 Processes"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
 SOP breaches"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),1–9,rendered_text,"Showing 1–9 of 23 KPIs
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),1–9,rendered_text,"Showing 1–9 of 23 KPIs
 1
 2
 3"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),23,rendered_text,"Showing 1–9 of 23 KPIs
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),23,rendered_text,"Showing 1–9 of 23 KPIs
 1
 2
 3"
-ui,dashboard_after_login,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+ui,dashboard_after_login,http://localhost/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
 Use cases enabled"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),95.0%,rendered_text,Data quality score 95.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),22:29:00,rendered_text,22:29:00
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1),01,rendered_text,01
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1),02,rendered_text,02
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(1),03,rendered_text,03
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(1),04,rendered_text,04
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(1),05,rendered_text,05
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(1),06,rendered_text,06
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(1),07,rendered_text,07
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(1),08,rendered_text,08
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(1),09,rendered_text,09
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(1) > div.kv:nth-of-type(3),23,rendered_text,23
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(2) > div.kv:nth-of-type(3),81.0%,rendered_text,81.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(3) > div.kv:nth-of-type(3),90,rendered_text,90
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(4) > div.kv:nth-of-type(3),₹178.45Cr,rendered_text,₹178.45Cr
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num.on:nth-of-type(2),1,rendered_text,1
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(3),2,rendered_text,2
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(4),3,rendered_text,3
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),6.6%,rendered_text,6.6%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),8.44%,rendered_text,8.44%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 78.0%,rendered_text,vs Goal 78.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),25,rendered_text,25
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),59.40%,rendered_text,59.40%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 15,rendered_text,vs Goal 15
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),71.9%,rendered_text,71.9%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),75.66%,rendered_text,75.66%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 95.0%,rendered_text,vs Goal 95.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 80.0%,rendered_text,vs Goal 80.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 85.0%,rendered_text,vs Goal 85.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),1.7%,rendered_text,1.7%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),381.19%,rendered_text,381.19%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 6.0%,rendered_text,vs Goal 6.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 0.0%,rendered_text,vs Goal 0.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,0 high-risk,0 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(5),SLA breach 0%,rendered_text,"0 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),95.0%,rendered_text,Data quality score 95.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),22:29:00,rendered_text,22:29:00
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1),01,rendered_text,01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1),02,rendered_text,02
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(1),03,rendered_text,03
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(1),04,rendered_text,04
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(1),05,rendered_text,05
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(1),06,rendered_text,06
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(1),07,rendered_text,07
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(1),08,rendered_text,08
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(1),09,rendered_text,09
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(1) > div.kv:nth-of-type(3),23,rendered_text,23
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(2) > div.kv:nth-of-type(3),81.0%,rendered_text,81.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(3) > div.kv:nth-of-type(3),90,rendered_text,90
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(4) > div.kv:nth-of-type(3),₹178.45Cr,rendered_text,₹178.45Cr
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num.on:nth-of-type(2),1,rendered_text,1
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(3),2,rendered_text,2
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(4),3,rendered_text,3
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),6.6%,rendered_text,6.6%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),8.44%,rendered_text,8.44%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 78.0%,rendered_text,vs Goal 78.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),25,rendered_text,25
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),59.40%,rendered_text,59.40%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 15,rendered_text,vs Goal 15
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),71.9%,rendered_text,71.9%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),75.66%,rendered_text,75.66%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 95.0%,rendered_text,vs Goal 95.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 80.0%,rendered_text,vs Goal 80.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 85.0%,rendered_text,vs Goal 85.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),1.7%,rendered_text,1.7%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),381.19%,rendered_text,381.19%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 6.0%,rendered_text,vs Goal 6.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 0.0%,rendered_text,vs Goal 0.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,0 high-risk,0 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(5),SLA breach 0%,rendered_text,"0 high-risk
 SLA breach 0%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,1282 high-risk,1282 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(5),SLA breach 40.8%,rendered_text,"1282 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,1282 high-risk,1282 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(5),SLA breach 40.8%,rendered_text,"1282 high-risk
 SLA breach 40.8%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,1325 high-risk,1325 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(5),SLA breach 65%,rendered_text,"1325 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,1325 high-risk,1325 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(5),SLA breach 65%,rendered_text,"1325 high-risk
 SLA breach 65%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,664 high-risk,664 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(5),SLA breach 62%,rendered_text,"664 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,664 high-risk,664 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(5),SLA breach 62%,rendered_text,"664 high-risk
 SLA breach 62%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,666 high-risk,666 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(5),SLA breach 61.7%,rendered_text,"666 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,666 high-risk,666 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(5),SLA breach 61.7%,rendered_text,"666 high-risk
 SLA breach 61.7%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,668 high-risk,668 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"668 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,668 high-risk,668 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"668 high-risk
 SLA breach 61.6%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,669 high-risk,669 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"669 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,669 high-risk,669 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"669 high-risk
 SLA breach 61.6%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,670 high-risk,670 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(5),SLA breach 61.5%,rendered_text,"670 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,670 high-risk,670 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(5),SLA breach 61.5%,rendered_text,"670 high-risk
 SLA breach 61.5%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,7554 high-risk,7554 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(5),SLA breach 15.25%,rendered_text,"7554 high-risk
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,7554 high-risk,7554 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(5),SLA breach 15.25%,rendered_text,"7554 high-risk
 SLA breach 15.25%"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
 M2"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
 M1"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
 Groups enabled"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
 Last received"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,Jul 01,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,Jul 01,rendered_text,"Jul 01
 Next
 80
 85
@@ -3166,7 +3166,7 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,80,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,80,rendered_text,"Jul 01
 Next
 80
 85
@@ -3174,7 +3174,7 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,85,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,85,rendered_text,"Jul 01
 Next
 80
 85
@@ -3182,7 +3182,7 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,90,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,90,rendered_text,"Jul 01
 Next
 80
 85
@@ -3190,7 +3190,7 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,95,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,95,rendered_text,"Jul 01
 Next
 80
 85
@@ -3198,7 +3198,7 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,100,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,100,rendered_text,"Jul 01
 Next
 80
 85
@@ -3206,7 +3206,7 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,105,rendered_text,"Jul 01
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,105,rendered_text,"Jul 01
 Next
 80
 85
@@ -3214,97 +3214,97 @@ Next
 95
 100
 105"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
 Patients this month"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
 Processes"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
 SOP breaches"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),1–9,rendered_text,"Showing 1–9 of 23 KPIs
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),1–9,rendered_text,"Showing 1–9 of 23 KPIs
 1
 2
 3"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),23,rendered_text,"Showing 1–9 of 23 KPIs
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),23,rendered_text,"Showing 1–9 of 23 KPIs
 1
 2
 3"
-ui,route_dashboard,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+ui,route_dashboard,http://localhost/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
 Use cases enabled"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div > div.recharts-wrapper > div.recharts-tooltip-wrapper.recharts-tooltip-wrapper-left > div > div:nth-of-type(1),Jun 2001,rendered_text,Jun 2001
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),95.0%,rendered_text,Data quality score 95.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),22:25:32,rendered_text,22:25:32
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1),01,rendered_text,01
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1),02,rendered_text,02
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(1),03,rendered_text,03
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(1),04,rendered_text,04
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(1),05,rendered_text,05
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(1),06,rendered_text,06
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(1),07,rendered_text,07
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(1),08,rendered_text,08
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(1),09,rendered_text,09
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(1) > div.kv:nth-of-type(3),23,rendered_text,23
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(2) > div.kv:nth-of-type(3),81.0%,rendered_text,81.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(3) > div.kv:nth-of-type(3),90,rendered_text,90
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(4) > div.kv:nth-of-type(3),₹178.45Cr,rendered_text,₹178.45Cr
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num.on:nth-of-type(2),1,rendered_text,1
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(3),2,rendered_text,2
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(4),3,rendered_text,3
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),6.6%,rendered_text,6.6%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),8.44%,rendered_text,8.44%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 78.0%,rendered_text,vs Goal 78.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),25,rendered_text,25
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),59.40%,rendered_text,59.40%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 15,rendered_text,vs Goal 15
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),71.9%,rendered_text,71.9%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),75.66%,rendered_text,75.66%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 95.0%,rendered_text,vs Goal 95.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 80.0%,rendered_text,vs Goal 80.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 85.0%,rendered_text,vs Goal 85.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),1.7%,rendered_text,1.7%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),381.19%,rendered_text,381.19%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 6.0%,rendered_text,vs Goal 6.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 0.0%,rendered_text,vs Goal 0.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,0 high-risk,0 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(5),SLA breach 0%,rendered_text,"0 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div > div.recharts-wrapper > div.recharts-tooltip-wrapper.recharts-tooltip-wrapper-left > div > div:nth-of-type(1),Jun 2001,rendered_text,Jun 2001
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > aside.sidebar > div.dataset-card:nth-of-type(2) > div.dq:nth-of-type(4),95.0%,rendered_text,Data quality score 95.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#root > div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.tb-clock:nth-of-type(3),22:25:32,rendered_text,22:25:32
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(1),01,rendered_text,01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1),02,rendered_text,02
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(1),03,rendered_text,03
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(1),04,rendered_text,04
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(1),05,rendered_text,05
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(1),06,rendered_text,06
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(1),07,rendered_text,07
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(1),08,rendered_text,08
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(1),09,rendered_text,09
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(1) > div.kv:nth-of-type(3),23,rendered_text,23
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(2) > div.kv:nth-of-type(3),81.0%,rendered_text,81.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(3) > div.kv:nth-of-type(3),90,rendered_text,90
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.kgrid:nth-of-type(2) > div.kpi.clickable:nth-of-type(4) > div.kv:nth-of-type(3),₹178.45Cr,rendered_text,₹178.45Cr
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num.on:nth-of-type(2),1,rendered_text,1
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(3),2,rendered_text,2
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5) > div.pager-ctrls > button.pager-num:nth-of-type(4),3,rendered_text,3
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > aside.sidebar > div.brand:nth-of-type(1) > div:nth-of-type(2) > div.bt:nth-of-type(1),EDNS 360,rendered_text,EDNS 360
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.app:nth-of-type(1) > div.main > div.topbar:nth-of-type(1) > div.bellwrap:nth-of-type(5) > button.bell,90,rendered_text,90
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),6.6%,rendered_text,6.6%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),8.44%,rendered_text,8.44%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile.pinned:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 78.0%,rendered_text,vs Goal 78.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),25,rendered_text,25
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),59.40%,rendered_text,59.40%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 15,rendered_text,vs Goal 15
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),71.9%,rendered_text,71.9%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),75.66%,rendered_text,75.66%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 95.0%,rendered_text,vs Goal 95.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 80.0%,rendered_text,vs Goal 80.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),0.0%,rendered_text,0.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(6) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 85.0%,rendered_text,vs Goal 85.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),1.7%,rendered_text,1.7%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),381.19%,rendered_text,381.19%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 6.0%,rendered_text,vs Goal 6.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),0.00%,rendered_text,0.00%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 0.0%,rendered_text,vs Goal 0.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),93.4%,rendered_text,93.4%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),113.87%,rendered_text,113.87%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,,,div.kpigrid:nth-of-type(4) > div.kpitile:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),vs Goal 82.0%,rendered_text,vs Goal 82.0%
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,0 high-risk,0 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(5) > div:nth-of-type(5),SLA breach 0%,rendered_text,"0 high-risk
 SLA breach 0%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,1282 high-risk,1282 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(5),SLA breach 40.8%,rendered_text,"1282 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,1282 high-risk,1282 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(4) > div:nth-of-type(5),SLA breach 40.8%,rendered_text,"1282 high-risk
 SLA breach 40.8%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,1325 high-risk,1325 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(5),SLA breach 65%,rendered_text,"1325 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,1325 high-risk,1325 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(7) > div:nth-of-type(5),SLA breach 65%,rendered_text,"1325 high-risk
 SLA breach 65%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,664 high-risk,664 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(5),SLA breach 62%,rendered_text,"664 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,664 high-risk,664 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(3) > div:nth-of-type(5),SLA breach 62%,rendered_text,"664 high-risk
 SLA breach 62%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,666 high-risk,666 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(5),SLA breach 61.7%,rendered_text,"666 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,666 high-risk,666 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(8) > div:nth-of-type(5),SLA breach 61.7%,rendered_text,"666 high-risk
 SLA breach 61.7%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,668 high-risk,668 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"668 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,668 high-risk,668 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(9) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"668 high-risk
 SLA breach 61.6%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,669 high-risk,669 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"669 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,669 high-risk,669 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(6) > div:nth-of-type(5),SLA breach 61.6%,rendered_text,"669 high-risk
 SLA breach 61.6%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,670 high-risk,670 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(5),SLA breach 61.5%,rendered_text,"670 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,670 high-risk,670 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(5),SLA breach 61.5%,rendered_text,"670 high-risk
 SLA breach 61.5%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,7554 high-risk,7554 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(5),SLA breach 15.25%,rendered_text,"7554 high-risk
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,7554 high-risk,7554 high-risk,div#scrollArea > div.page:nth-of-type(2) > div.grid-3:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(5),SLA breach 15.25%,rendered_text,"7554 high-risk
 SLA breach 15.25%"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Credit Realisation & AR,Credit Realisation & AR,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(4),M2,rendered_text,"Credit Realisation & AR
 M2"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Doctor Revenue & Utilisation,Doctor Revenue & Utilisation,div#root > div.app:nth-of-type(1) > aside.sidebar > nav.nav > div.nav-item:nth-of-type(3),M1,rendered_text,"Doctor Revenue & Utilisation
 M1"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Groups enabled,Groups enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-teal:nth-of-type(3),09,rendered_text,"09
 Groups enabled"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Last received,Last received,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-neutral:nth-of-type(2),25 Jul 26,rendered_text,"25 Jul 26
 Last received"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,Jul 01,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,Jul 01,rendered_text,"Jul 01
 Next
 80
 85
@@ -3312,7 +3312,7 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,80,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,80,rendered_text,"Jul 01
 Next
 80
 85
@@ -3320,7 +3320,7 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,85,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,85,rendered_text,"Jul 01
 Next
 80
 85
@@ -3328,7 +3328,7 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,90,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,90,rendered_text,"Jul 01
 Next
 80
 85
@@ -3336,7 +3336,7 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,95,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,95,rendered_text,"Jul 01
 Next
 80
 85
@@ -3344,7 +3344,7 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,100,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,100,rendered_text,"Jul 01
 Next
 80
 85
@@ -3352,7 +3352,7 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,105,rendered_text,"Jul 01
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Next,Next,div.kpitile:nth-of-type(8) > div:nth-of-type(4) > div.recharts-responsive-container > div > div.recharts-wrapper,105,rendered_text,"Jul 01
 Next
 80
 85
@@ -3360,19 +3360,19 @@ Next
 95
 100
 105"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Patients this month,Patients this month,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-blue:nth-of-type(1),"8,765",rendered_text,"8,765
 Patients this month"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Processes,Processes,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-green:nth-of-type(5),33,rendered_text,"33
 Processes"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,SOP breaches,SOP breaches,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-coral:nth-of-type(6),285,rendered_text,"285
 SOP breaches"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),1–9,rendered_text,"Showing 1–9 of 23 KPIs
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),1–9,rendered_text,"Showing 1–9 of 23 KPIs
 1
 2
 3"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),23,rendered_text,"Showing 1–9 of 23 KPIs
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Showing 1–9 of 23 KPIs,Showing 1–9 of 23 KPIs,div#scrollArea > div.page:nth-of-type(2) > div.pager:nth-of-type(5),23,rendered_text,"Showing 1–9 of 23 KPIs
 1
 2
 3"
-ui,view_Add_KPIs_Add_to_Control_Centre,http://192.168.1.111/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
+ui,view_Add_KPIs_Add_to_Control_Centre,http://localhost/icthealth/#/,,,,rendered_value,Use cases enabled,Use cases enabled,div#scrollArea > div.cmdbar-shell:nth-of-type(1) > div.cmdbar > div.cmd-stats:nth-of-type(2) > div.cmd-stat.tone-violet:nth-of-type(4),02,rendered_text,"02
 Use cases enabled"

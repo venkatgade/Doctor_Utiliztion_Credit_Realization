@@ -1,5 +1,5 @@
 {
-  "full_url": "http://192.168.1.111:8444/api/v1/notifications",
+  "full_url": "http://localhost:8444/api/v1/notifications",
   "api_path": "/notifications",
   "status": 200,
   "source": "browser_network",
